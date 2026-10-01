@@ -1,5 +1,8 @@
 # Runbook — running the prompts (Saanvi)
 
+> **Starting from zero?** Open Claude Code in any folder and paste the prompt from
+> [`SETUP_PROMPT.md`](SETUP_PROMPT.md). It installs and checks everything below for you.
+
 All 31 prompts (P00–P30) run **on your laptop only**, one after another, through Claude Code
 (Opus 5.5). Each prompt is a GitHub issue assigned to you. Claude reads the issue, does the work on a
 branch, documents it and opens a PR. You review and merge. Nafees follows along on GitHub.
@@ -38,7 +41,7 @@ review the PR on GitHub, wait for the green "no-ai-attribution" check
 Merge pull request → "Create a merge commit"   (closes the issue automatically)
    ↓
 /clear               ← fresh session for the next prompt
-/run-prompt 1
+/run-prompt next     ← picks the next open prompt automatically (or give a number)
 ```
 
 - Always go **in order**. `/run-prompt` refuses to start if the previous prompt's issue is still open.

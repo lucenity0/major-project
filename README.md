@@ -35,6 +35,7 @@ flowchart LR
 
 - 📋 **Progress:** the pinned *Experiment tracker* issue ([label:tracker](../../issues?q=label%3Atracker)) and the [milestones](../../milestones)
 - 🗺️ **What each prompt feeds:** [docs/prompt_map.md](docs/prompt_map.md) (experiment, paper table/figure, RQ/H, gate, checkpoint)
+- 🚀 **New machine setup (Saanvi):** paste [SETUP_PROMPT.md](SETUP_PROMPT.md) into Claude Code
 - 🏃 **Running prompts:** [RUNBOOK.md](RUNBOOK.md) · rules for Claude: [CLAUDE.md](CLAUDE.md)
 - 📝 **Writing the paper:** [paper/](paper/)
 

@@ -1,6 +1,6 @@
 ---
 description: Run one protocol prompt (P00–P30) end to end — issue → branch → execute → log → PR
-argument-hint: <prompt number 0-30>
+argument-hint: <prompt number 0-30 | next>
 ---
 
 Run protocol prompt **$ARGUMENTS** of the study on this machine. Follow the steps below in order.
@@ -9,9 +9,16 @@ one machine, standalone study, hard stops.
 
 ## 0. Resolve the prompt
 
-1. Parse `$ARGUMENTS` as an integer 0–30. If it is missing or invalid, ask Saanvi which prompt to run and stop.
+1. `git switch main && git pull --ff-only`
+2. Work out which prompt to run:
+   - If `$ARGUMENTS` is an integer 0–30, use it.
+   - If it is empty or `next`, run
+     `gh issue list --label prompt --state open --limit 100 --json number,title,labels`.
+     Then pick the lowest-numbered open prompt in manifest order. If that issue carries `status:blocked`,
+     report the blocking question from its thread and stop. Otherwise say "Next up: PNN — <title>" and continue.
+   - Anything else: ask Saanvi which prompt to run and stop.
+
    Let `KEY` = `P` + two digits (e.g. `5` → `P05`).
-2. `git switch main && git pull --ff-only`
 3. From `prompts/manifest.json` read the entry for `KEY` (title, slug, branch, depends_on, needs_human,
    gate, checkpoint, paper_tables, results_dir). From `prompts/issues.json` read `ISSUE = issues[KEY]` and
    `TRACKER = issues["tracker"]`.
@@ -114,4 +121,4 @@ If any of these triggers:
 Report in a few lines: what was done, the headline numbers, any caveats, and the PR URL. Then tell her:
 1. Open the PR and wait for the green **no-ai-attribution** check (`gh pr checks <n>`).
 2. Merge with **"Create a merge commit"**. This closes the issue automatically.
-3. `/clear`, then `/run-prompt <next number>`.
+3. `/clear`, then `/run-prompt next`.
