@@ -11,6 +11,22 @@ project:
 datasets:
   primary: ch_sims          # official train/validation/test splits only, never re-shuffled (P01)
   external: cmu_mosei       # external validation only, after the CH-SIMS method and thresholds are frozen (P28)
+  ch_sims:                  # CH-SIMS v1 exactly as released; paths relative to the project root (P01)
+    label_csv: data/raw/CH-SIMS/label.csv
+    features_pkl: data/raw/CH-SIMS/Processed/unaligned_39.pkl
+    raw_zip: data/raw/CH-SIMS/Raw.zip
+    raw_dir: data/raw/CH-SIMS/Raw   # Raw.zip extracted as-is: Raw/<video_id>/<clip_id>.mp4
+    source:
+      release: MMSA dataset release of CH-SIMS (v1), thuiar/MMSA README section "2. Datasets"
+      readme: https://github.com/thuiar/MMSA/blob/master/README.md#2-datasets
+      folder: https://drive.google.com/drive/folders/1oplJ15kdS_OK0wHXycI8p77jnmwAHhbG
+      file_ids:             # Google Drive file IDs inside that folder
+        label.csv: 1R0WUJui1utRBi-gtJK-2MxGiZrwKcDmv
+        Processed/unaligned_39.pkl: 1l_Nb9h3BRa3S-N76YcSQ3ixakr0gn6Qr
+        Raw.zip: 1PW6a-4zWMocrBGQERpRexfj0D2ydwq9u
+      published_sha256:     # from the MMSA README
+        Processed/unaligned_39.pkl: c9e20c13ec0454d98bb9c1e520e490c75146bfa2dfeeea78d84de047dbdd442f
+      downloaded: "2026-10-01"
 
 reproducibility:
   seed: 0                   # seed of a single-seed run (multi-seed runs pass each seed to Run explicitly)
