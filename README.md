@@ -25,12 +25,12 @@ Saanvi's laptop with Claude Code (Opus 5.5) via `/run-prompt <N>`.
 flowchart LR
   I[Issue PNN<br/>verbatim prompt] --> R["/run-prompt N<br/>(Saanvi's laptop)"]
   R --> B[branch pNN-slug<br/>code + results]
-  B --> L[paper/experiment_log/PNN.md<br/>paper/tables rows]
-  L --> P[PR · Closes #issue]
+  B --> L["paper/experiment_log/PNN.md<br/>paper/tables rows"]
+  L --> P["PR · Closes #issue"]
   P --> C{no-ai-attribution<br/>check}
   C -->|green| M[Saanvi merges<br/>merge commit]
   M --> N[next prompt]
-  R -. hard stop / gate fails .-> X[status:blocked<br/>@lucenity0 decides]
+  R -. hard stop / gate fails .-> X["status:blocked<br/>@lucenity0 decides"]
 ```
 
 - 📋 **Progress:** the pinned *Experiment tracker* issue ([label:tracker](../../issues?q=label%3Atracker)) and the [milestones](../../milestones)
