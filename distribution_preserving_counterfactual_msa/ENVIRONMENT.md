@@ -73,4 +73,5 @@ fingerprint must never change.
 
 | Date | Prompt | Change | Reason |
 |---|---|---|---|
-| — | — | none yet | — |
+| 2026-10-01 | P02 | Added `transformers==5.18.0` and its dependencies (see `requirements-lock.txt`). Pretrained artifacts: `google-bert/bert-base-chinese` @ `8f23c25`, `openai/whisper-small` @ `973afd2`, in the Hugging Face cache outside the repo. | Alignment checks: re-tokenizing transcripts, recomputing BERT features, ASR. |
+| 2026-10-01 | P02 | `av==19.0.0` (PyAV) was installed and then removed. | Windows Smart App Control blocks its DLLs ("An Application Control policy has blocked this file"). The same policy makes every ffmpeg/ffprobe launch take about 5 s, so media is decoded with ffmpeg, many clips per call. |
