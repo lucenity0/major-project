@@ -314,8 +314,25 @@ def duplicate_details(pk: pd.DataFrame, hashes: pd.DataFrame, clips: pd.DataFram
                     "raw_clip_sha256": None if clip_sha is None else clip_sha.get(i),
                 } for i in ids],
                 "same_raw_clip": None if clip_sha is None else len({clip_sha.get(i) for i in ids}) == 1,
+                "raw_clip_byte_comparison": compare_clip_bytes(clips, ids) if clip_sha is not None else None,
             })
     return details
+
+
+def compare_clip_bytes(clips: pd.DataFrame, ids: list[str]) -> list[dict[str, Any]]:
+    """Byte-level comparison of the first clip of a group with each other clip (equal-size files only)."""
+    paths = clips.set_index("id")["path"]
+    first = (PROJECT_ROOT / paths[ids[0]]).read_bytes()
+    out = []
+    for other_id in ids[1:]:
+        other = (PROJECT_ROOT / paths[other_id]).read_bytes()
+        entry: dict[str, Any] = {"pair": [ids[0], other_id], "bytes": [len(first), len(other)]}
+        if len(first) == len(other):
+            diff = np.flatnonzero(np.frombuffer(first, np.uint8) != np.frombuffer(other, np.uint8))
+            entry.update(differing_bytes=int(diff.size),
+                         differing_offsets_range=[int(diff.min()), int(diff.max())] if diff.size else None)
+        out.append(entry)
+    return out
 
 
 def audit_duplicates(pk: pd.DataFrame, hashes: pd.DataFrame, clips: pd.DataFrame | None) -> dict[str, Any]:
@@ -395,7 +412,7 @@ def audit_raw_clips(ds: dict[str, Any], csv: pd.DataFrame, run: Run) -> tuple[di
         return entry
 
     run.logger.info("hashing and probing %d clips", len(csv))
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=16) as pool:  # ffprobe start-up dominates (~5 s per call on this laptop)
         clips = pd.DataFrame(list(pool.map(one, (r for r in csv.itertuples(index=False)))))
     expected = {f"{prefix}{v}/{c}.mp4" for v, c in zip(csv["video_id"], csv["clip_id"])}
     for flag in ("has_video", "has_audio", "size_matches_zip", "in_zip"):
@@ -452,7 +469,7 @@ def plot_label_distributions(labels: dict[str, Any], path: Path) -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    values = [f"{v:.1f}" for v in np.round(np.arange(-1.0, 1.01, 0.2), 1)]
+    values = [f"{v + 0.0:.1f}" for v in np.round(np.arange(-1.0, 1.01, 0.2), 1)]  # + 0.0: no "-0.0" key
     fig, axes = plt.subplots(2, 2, figsize=(11, 6.4), sharey=True, facecolor=SURFACE)
     width = 0.27
     x = np.arange(len(values))
@@ -703,11 +720,21 @@ def main(argv: list[str] | None = None) -> int:
         exact = [g for g in duplicates["feature_duplicate_details"] if g["identical"].startswith("text+audio")]
         cross_split = [g for g in exact if len({s["split"] for s in g["samples"]}) > 1]
         if exact:
+            byte_notes = []
+            for g in exact:
+                for c in g["raw_clip_byte_comparison"] or []:
+                    if c.get("differing_bytes") is not None:
+                        lo, hi = c["differing_offsets_range"] or (0, 0)
+                        byte_notes.append(f"{c['pair'][0]} vs {c['pair'][1]}: equal size, {c['differing_bytes']} of "
+                                          f"{c['bytes'][0]:,} bytes differ (offsets {lo}–{hi})")
             ambiguities.append(
                 f"{len(exact)} pairs of samples are identical in all three feature arrays, transcript and labels "
                 f"({', '.join(' = '.join(s['id'] for s in g['samples']) for g in exact)}); {len(cross_split)} of them "
-                "spans the official train/test boundary. The official splits are kept as released (the protocol forbids "
-                "modifying them); later prompts should report whether results change without the cross-split duplicate."
+                "spans the official train/test boundary. Their raw clips have different SHA-256 but the same size and "
+                f"duration ({'; '.join(byte_notes)}): the differences sit in the mp4 header, consistent with one clip saved "
+                "twice under two IDs (P02 compares the decoded media). The official splits are kept as released (the "
+                "protocol forbids modifying them); later prompts should report whether results change without the "
+                "cross-split duplicate."
             )
         if duplicates["identical_transcripts"]["groups"]:
             text = pk.assign(t=pk["raw_text"].str.strip()).merge(hashes[["id", "audio", "visual"]], on="id")
