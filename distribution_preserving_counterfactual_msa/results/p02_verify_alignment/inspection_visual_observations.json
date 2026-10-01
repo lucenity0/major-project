@@ -1,0 +1,21 @@
+{
+  "observer": "Claude (claude-opus-5-5), viewing the frame contact sheets; NOT a human judgement",
+  "date": "2026-10-01",
+  "method": "Frames at 25/50/75% of each of the 30 inspected clips (contact sheets in the git-ignored cache data/processed/p02_verify_alignment/). Recorded per the pre-registered inspection: does a face appear, and is it plausibly the speaker? Observation only; it does not change the SR1 outcome.",
+  "summary": "A human face is visible in all three frames of all 30 clips, typically one centred person facing the camera, consistent with a single speaker. Many clips have burned-in subtitles, so a human could cross-check the transcripts visually. Several clips are letter- or pillar-boxed.",
+  "notes": {
+    "video_0047$_$0028": "One face is pixelated in the original broadcast footage; the speaking person is visible behind it.",
+    "video_0005$_$0003, video_0023$_$0022, video_0001$_$0009, video_0002$_$0025": "Visual features are degenerate (P01 definition) although a clear frontal face is visible. Consistent with a feature-extraction failure rather than a missing face."
+  },
+  "face_visible": {
+    "video_0002$_$0001": true, "video_0006$_$0007": true, "video_0009$_$0034": true, "video_0016$_$0001": true,
+    "video_0024$_$0003": true, "video_0024$_$0095": true, "video_0038$_$0017": true, "video_0045$_$0056": true,
+    "video_0054$_$0002": true, "video_0054$_$0077": true,
+    "video_0001$_$0021": true, "video_0005$_$0003": true, "video_0023$_$0022": true, "video_0027$_$0002": true,
+    "video_0039$_$0004": true, "video_0045$_$0098": true, "video_0048$_$0032": true, "video_0051$_$0059": true,
+    "video_0054$_$0025": true, "video_0055$_$0010": true,
+    "video_0001$_$0009": true, "video_0001$_$0017": true, "video_0002$_$0025": true, "video_0012$_$0011": true,
+    "video_0030$_$0004": true, "video_0032$_$0002": true, "video_0037$_$0015": true, "video_0041$_$0021": true,
+    "video_0046$_$0055": true, "video_0047$_$0028": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "note": "POST-HOC review by Claude (claude-opus-5-5) of the 13 I6 (ASR) ERROR samples, after the gate run. Not pre-registered; does not change the SR1 outcome. The transcripts and ASR outputs it compares are in the git-ignored cache (data/processed/p02_verify_alignment/asr_whisper_small.json) and are not reproduced here.",
+  "rule_weakness": "The I6 ERROR rule compares a clip's ASR output with every other transcript. A short transcript of common characters from an unrelated video (e.g. 5–6 characters such as 你/了/是/怎么) reaches recall >= 0.6 in a long or hallucinated ASR output. In all 13 cases the 'better' transcript comes from a different source video.",
+  "categories": {
+    "asr_near_correct_homophones": {
+      "meaning": "The ASR output matches the sample's own transcript phonetically: homophones, traditional characters, or extra speech at the end of a long clip. False alarm.",
+      "samples": ["video_0012$_$0010", "video_0026$_$0009", "video_0027$_$0043", "video_0032$_$0023", "video_0041$_$0006", "video_0041$_$0029", "video_0056$_$0019", "video_0060$_$0004"]
+    },
+    "asr_hallucination_loop": {
+      "meaning": "Whisper produced a repetition loop (e.g. the same phrase or laughter repeated dozens of times), which typically happens on music, laughter or non-speech. No evidence of misalignment. In video_0027$_$0044 the loop repeats words of the sample's own transcript.",
+      "samples": ["video_0012$_$0004", "video_0027$_$0044", "video_0041$_$0030"]
+    },
+    "unclear_needs_listening": {
+      "meaning": "The ASR output neither clearly matches the own transcript nor the 'better' one (only partial phonetic overlap).",
+      "samples": ["video_0026$_$0023"]
+    },
+    "likely_genuine_text_audio_mismatch": {
+      "meaning": "Likely a real alignment error. The ASR of video_0027$_$0010 (valid, 4.04 s) nearly reproduces the ASR and the transcript of video_0026$_$0009 (test, 17.6 s), not its own transcript. The log-energy envelopes of the two clips' audio correlate at r = 0.98 (r = 0.93 without any shift), so video_0027$_$0010's audio appears to be the opening ~4 s of video_0026$_$0009. Its transcript describes different speech. A human should listen to both clips to confirm.",
+      "samples": ["video_0027$_$0010"],
+      "related_sample": "video_0026$_$0009"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+project:
+  name: distribution_preserving_counterfactual_msa
+  python: '3.12'
+datasets:
+  primary: ch_sims
+  external: cmu_mosei
+  ch_sims:
+    label_csv: data/raw/CH-SIMS/label.csv
+    features_pkl: data/raw/CH-SIMS/Processed/unaligned_39.pkl
+    raw_zip: data/raw/CH-SIMS/Raw.zip
+    raw_dir: data/raw/CH-SIMS/Raw
+    source:
+      release: MMSA dataset release of CH-SIMS (v1), thuiar/MMSA README section "2.
+        Datasets"
+      readme: https://github.com/thuiar/MMSA/blob/master/README.md#2-datasets
+      folder: https://drive.google.com/drive/folders/1oplJ15kdS_OK0wHXycI8p77jnmwAHhbG
+      file_ids:
+        label.csv: 1R0WUJui1utRBi-gtJK-2MxGiZrwKcDmv
+        Processed/unaligned_39.pkl: 1l_Nb9h3BRa3S-N76YcSQ3ixakr0gn6Qr
+        Raw.zip: 1PW6a-4zWMocrBGQERpRexfj0D2ydwq9u
+      published_sha256:
+        Processed/unaligned_39.pkl: c9e20c13ec0454d98bb9c1e520e490c75146bfa2dfeeea78d84de047dbdd442f
+      downloaded: '2026-10-01'
+reproducibility:
+  seed: 0
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  deterministic: true
+  device: auto
+  num_workers: 0
+  require_same_machine: true
+statistics:
+  bootstrap_resamples: 1000
+  ci_level: 0.95
+  min_seeds: 5
+logging:
+  level: INFO
+alignment:
+  cache_dir: data/processed/p02_verify_alignment
+  ffmpeg_batch: 40
+  ffmpeg_workers: 4
+  tokenizer:
+    repo: google-bert/bert-base-chinese
+    revision: 8f23c25b06e129b6c986331a13d8d025a92cf0ea
+    max_length: 39
+  text_encoder:
+    repo: google-bert/bert-base-chinese
+    revision: 8f23c25b06e129b6c986331a13d8d025a92cf0ea
+    batch_size: 64
+  asr:
+    repo: openai/whisper-small
+    revision: 973afd24965f72e36ca33b3055d56a652f456b4d
+    language: zh
+    batch_size: 4
+  n_controls: 5
+  i2_similarity: 0.9
+  i4_rate_tolerance: 0.1
+  i4_cap_frames: 400
+  i4_cap_min_frames: 360
+  i5_margin: 0.2
+  i5_min_better: 0.7
+  i6_min_recall: 0.5
+  i6_margin: 0.3
+  i6_min_better: 0.6
+  i6_min_chars: 5
+  energy_window_s: 0.025
+  energy_hop_s: 0.01
+  suspect_share_max: 0.02
+  visual_spearman_min: 0.3
+  inspect_per_split: 10
