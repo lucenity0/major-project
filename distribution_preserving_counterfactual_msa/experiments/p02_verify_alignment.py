@@ -412,7 +412,12 @@ def check_i8(s: pd.DataFrame, feats, audio: dict[str, np.ndarray], log) -> tuple
                     md5s = [video_md5(PROJECT_ROOT / s.loc[pos[m], "path"]) for m in members]
                     same = md5s[0] is not None and len(set(md5s)) == 1
                     entry["media_check"] = f"decoded video MD5 {'equal' if same else 'differs'}"
-                entry["classification"] = "duplicate clip (OK)" if same else "ERROR: identical features, different media"
+                if not same:
+                    entry["classification"] = "ERROR: identical features, different media"
+                elif modality == "text":
+                    entry["classification"] = "same transcript (OK; may be different clips with the same words)"
+                else:
+                    entry["classification"] = "duplicate clip (OK)"
                 if not same:
                     for m in members:
                         status[pos[m]] = ERROR
