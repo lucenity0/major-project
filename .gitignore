@@ -36,6 +36,23 @@ env/
 *.wav
 *.avi
 
+# More feature-array formats, scratch space, and binaries that must never land in logs/
+# (logs hold text only: resolved configs, run metadata, metrics). Added by P00.
+**/features/**/*.parquet
+**/features/**/*.feather
+**/features/**/*.arrow
+**/features/**/*.mat
+**/features/**/*.pth
+**/features/**/*.safetensors
+**/features/**/*.bin
+**/logs/**/*.pt
+**/logs/**/*.pth
+**/logs/**/*.ckpt
+**/logs/**/*.npy
+**/logs/**/*.npz
+**/logs/**/*.pkl
+**/tmp/
+
 # Experiment trackers' local dirs
 wandb/
 mlruns/

@@ -1,0 +1,29 @@
+# Study-wide run configuration, loaded first by every experiment.
+#
+# Resolution order (later wins):  config.yaml -> configs/<experiment>.yaml -> --seed / --set key=value
+# Each run saves the fully resolved config and its SHA-256 under logs/pNN_<slug>/<run>/ (common/experiment.py).
+# Folder layout is fixed by the protocol and lives in common/paths.py, not here.
+
+project:
+  name: distribution_preserving_counterfactual_msa
+  python: "3.12"            # interpreter (major.minor) every run must use; see ENVIRONMENT.md
+
+datasets:
+  primary: ch_sims          # official train/validation/test splits only, never re-shuffled (P01)
+  external: cmu_mosei       # external validation only, after the CH-SIMS method and thresholds are frozen (P28)
+
+reproducibility:
+  seed: 0                   # seed of a single-seed run (multi-seed runs pass each seed to Run explicitly)
+  seeds: [0, 1, 2, 3, 4]    # the seeds of every multi-seed result, fixed in P00 before any result exists
+  deterministic: true       # deterministic PyTorch kernels (CPU and CUDA)
+  device: auto              # auto = cuda if available, else cpu; the resolved device is recorded per run
+  num_workers: 0            # DataLoader workers
+  require_same_machine: true  # refuse to run on a machine other than the one in ENVIRONMENT.md
+
+statistics:                 # problem statement section 7
+  bootstrap_resamples: 1000 # at least 1,000 resamples for every 95% CI
+  ci_level: 0.95
+  min_seeds: 5              # final performance is reported as mean +/- std over at least 5 seeds
+
+logging:
+  level: INFO
