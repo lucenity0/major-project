@@ -1,0 +1,10 @@
+# P00 smoke test (experiments/p00_smoke_test.py), merged over config.yaml.
+# Synthetic data only: a tiny MLP regression used to check that seeded runs are reproducible.
+
+smoke_test:
+  samples: 256
+  features: 16
+  hidden: 32
+  batch_size: 32
+  epochs: 5
+  lr: 0.01
