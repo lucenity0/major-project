@@ -1,0 +1,132 @@
+# Pre-registered gate criteria
+
+Each section below is committed and pushed **before** the results it governs are produced; the git history is the
+evidence. A gate is judged only against its section here. Outcomes: PASS, FAIL or NEEDS-JUDGEMENT. NEEDS-JUDGEMENT
+applies when no criterion covers the evidence or the evidence is borderline. On FAIL or NEEDS-JUDGEMENT the prompt
+takes the BLOCKED path, and a human (supervisor) decides.
+
+---
+
+## SR1: modality alignment (P02)
+
+**Question.** Do the text, audio and visual data of each CH-SIMS sample come from the same utterance segment?
+Stopping rule 1 applies: if alignment errors are found, stop. Never repair, drop or re-align samples.
+
+Written on 2026-10-01 before any alignment statistic was computed.
+
+### What was already known when these criteria were written
+
+From P01 (`results/p01_audit_ch_sims/`):
+
+- label.csv and the pkl agree on IDs, splits, labels and transcripts for all 2,281 samples.
+- Two pairs of samples are identical in all three feature arrays, and their mp4 media payloads are byte-identical
+  (`video_0049$_$0007`/`0008`, `video_0049$_$0011`/`0012`).
+- 216 samples have degenerate visual features (|value| > 1e6 in visual dimensions 288–290; 28 of them have ≤ 2
+  distinct frame vectors). Three pairs of unrelated clips share byte-identical degenerate visual sequences.
+
+Tool checks done before writing (no alignment statistic computed):
+
+- the bert-base-chinese tokenizer encoded "你好"
+- Whisper transcribed a synthetic 440 Hz tone (it hallucinated text, which is why the ASR rule below uses controls)
+- ffmpeg decoded the audio of 12 clips (only file sizes were checked)
+
+### Fixed tools
+
+| Tool | Version |
+|---|---|
+| Tokenizer and text encoder | `google-bert/bert-base-chinese`, revision `8f23c25b06e129b6c986331a13d8d025a92cf0ea` |
+| ASR | `openai/whisper-small`, revision `973afd24965f72e36ca33b3055d56a652f456b4d`, fp16 on GPU, language `zh`, task `transcribe`, greedy decoding |
+| Audio decoding | ffmpeg 9.0.1, mono, 16 kHz, float32 |
+| Video decoding | ffmpeg 9.0.1 |
+| Seeds | everything random uses `numpy.random.default_rng(0)` and streams derived from it with `common.seed.derive_seed(0, ...)` |
+
+### Per-sample checks, over all 2,281 samples
+
+Each check labels a sample OK, SUSPECT or ERROR.
+
+**I1. Identity.** The ID exists in label.csv, in the pkl and as a raw clip `Raw/<video_id>/<clip_id>.mp4`, and
+label.csv's transcript, labels and split equal the pkl's.
+- ERROR: any failure.
+
+**I2. Tokens ↔ transcript.** The stored BERT input IDs and attention mask (`text_bert` rows 0–1) are compared with
+the bert-base-chinese tokenization of the sample's own transcript (`max_length=39`, truncation, padding to 39).
+- OK: exact equality.
+- On a mismatch, compute s_own = 1 − Levenshtein / max length between:
+  - the decoded stored tokens (special tokens skipped, whitespace removed, lowercased), and
+  - the own transcript normalized the same way, truncated to the decoded length if the stored sequence is at the
+    39-token limit.
+- OK (tokenizer difference): s_own ≥ 0.9.
+- ERROR: some other sample's transcript is more similar than s_own and reaches similarity ≥ 0.9.
+- SUSPECT: anything else.
+
+**I3. Text features ↔ tokens.** bert-base-chinese (pinned revision) recomputes last-hidden-state features from the
+stored input IDs and mask. cos_own is the mean over valid tokens of the cosine between recomputed and stored token
+features. Five controls compare the recomputed features with the stored features of 5 random other samples, over
+the shared valid token positions.
+- OK: cos_own > the maximum control.
+- SUSPECT: otherwise.
+
+**I4. Audio sequence length ↔ clip duration.** The rate r_i = audio_len_i / duration_i, with duration from the
+P01 manifest. The reference r* is the median of r over **training** samples with audio_len < 400.
+- OK, if audio_len < 400: |r_i / r* − 1| ≤ 0.10.
+- OK, if audio_len = 400 (the cap): duration_i × r* ≥ 360.
+- SUSPECT: otherwise.
+
+Rationale: a fixed-hop analysis gives a frame count proportional to duration. For clips ≥ 0.75 s, rounding cannot
+account for more than about 4%, so a larger deviation means the features describe a signal of a different length.
+
+**I5. Audio features ↔ clip audio.**
+- E = the log RMS energy of the clip's own decoded audio (25 ms window, 10 ms hop), linearly resampled over the
+  clip to the audio_len valid frames.
+- s(X, E) = the maximum over the 33 stored audio dimensions (constant dimensions skipped) of |Pearson r| between
+  that dimension and E.
+- s_own uses the clip's own audio. The 5 controls use the audio of 5 random other clips.
+
+Labels:
+- OK: s_own > the maximum control.
+- ERROR: some other clip j **of the same source video** gives s(X_i, E_j) ≥ max(s_own + 0.2, 0.7). The features fit
+  a different clip clearly better.
+- SUSPECT: otherwise.
+
+**I6. Speech ↔ transcript (ASR).** Whisper transcribes the clip's audio.
+- R(t) = the character recall of transcript t in the ASR output, counted as a multiset over CJK characters,
+  letters and digits; punctuation and whitespace are ignored.
+- OK: R_own ≥ 0.5.
+- ERROR: some other sample's transcript t_j has at least 5 counted characters, differs from the own transcript, and
+  has R(t_j) ≥ max(R_own + 0.3, 0.6).
+- ASR-INCONCLUSIVE: anything else. This is reported but is neither SUSPECT nor ERROR, because ASR can fail on music,
+  noise, overlapping speech or output in traditional characters. A real text↔audio mismatch shows up as a better
+  match elsewhere, and that case is the ERROR rule.
+
+**I7. Visual sequence length ↔ clip.** vision_len_i ≤ ceil(duration_i × native fps_i), with fps from the P01
+manifest.
+- OK: holds.
+- SUSPECT: otherwise.
+
+**I8. Shared feature arrays.** These are groups of samples whose feature arrays in some modality are byte-identical.
+- If the shared array is **degenerate** (P01 definition: ≤ 2 distinct frame vectors with length > 2, or any
+  |value| > 1e6), the group is classified as a **feature-extraction failure**: a feature-quality issue for P03/P04,
+  not an alignment error. Reason: a degenerate array carries no information from any clip, so it cannot belong to
+  another sample's clip.
+- Otherwise the group's decoded media for that modality must be identical (audio: equal PCM samples; visual: equal
+  MD5 of the decoded video stream; text: equal transcripts). If so, the group is a **duplicate clip** (OK, reported).
+  If not, every sample in the group is an ERROR.
+
+### Gate outcome
+
+- **FAIL:** at least one ERROR.
+- **NEEDS-JUDGEMENT:** no ERROR, but any of the following:
+  - more than 2% of samples (> 45 of 2,281) are SUSPECT in at least one of I2–I7
+  - Spearman ρ(vision_len, duration) over all samples is < 0.3
+  - any check could not be computed for more than 2% of samples
+- **PASS:** otherwise. Every SUSPECT, ASR-INCONCLUSIVE, duplicate clip and feature-extraction failure is listed in
+  the report.
+
+### Random inspection (protocol: at least 20 samples across splits)
+
+- **Selection.** 30 samples, 10 per split, drawn with `numpy.random.default_rng(0).choice(..., replace=False)` from
+  each split's sorted IDs.
+- **Report per sample:** ID, split, availability of T/A/V (present / degenerate / missing), each of I1–I8, the ASR
+  text, and the official transcript.
+- **Contact sheet.** Frames at 25%, 50% and 75% of each clip go on a contact sheet, which Claude inspects visually.
+  The observation (face visible or not) is recorded but does not change the gate outcome.
