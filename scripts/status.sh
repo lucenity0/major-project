@@ -20,7 +20,7 @@ gh issue list -R "$REPO" --label prompt --state all --limit 100 \
        elif index("status:in-progress") then "RUNNING"
        else "" end) as $s |
     (if .state == "CLOSED" then "done" elif $s != "" then $s else "todo" end) as $st |
-    "\(.title[0:5])  #\(.number|tostring|.[0:3])  \($st|.[0:8])\t\(.title[6:60])\t\(.comments|length) comments\t\(.updatedAt[0:16])"' \
+    "\(.title[0:5])\t#\(.number)\t\($st)\t\(.title[6:60])\t\(.comments|length) comments\t\(.updatedAt[0:16])"' \
   | column -t -s $'\t'
 
 done=$(gh issue list -R "$REPO" --label prompt --state closed --limit 100 --json number --jq 'length')
