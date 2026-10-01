@@ -7,7 +7,7 @@ alignment:
   ffmpeg_workers: 4
   tokenizer: {repo: google-bert/bert-base-chinese, revision: 8f23c25b06e129b6c986331a13d8d025a92cf0ea, max_length: 39}
   text_encoder: {repo: google-bert/bert-base-chinese, revision: 8f23c25b06e129b6c986331a13d8d025a92cf0ea, batch_size: 64}
-  asr: {repo: openai/whisper-small, revision: 973afd24965f72e36ca33b3055d56a652f456b4d, language: zh, batch_size: 16}
+  asr: {repo: openai/whisper-small, revision: 973afd24965f72e36ca33b3055d56a652f456b4d, language: zh, batch_size: 4}  # 16 overflowed the 6 GB GPU
   n_controls: 5
   i2_similarity: 0.9
   i4_rate_tolerance: 0.10
