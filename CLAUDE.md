@@ -101,8 +101,9 @@ models to increase complexity · any test-set-driven change.
   checkpoints (<50 MB) may be committed. Check `git status` and file sizes before every commit.
 - No secrets or tokens in the repo.
 - Branch per prompt: `pNN-<slug>` (from the manifest). Commit messages start with `PNN:`.
-- PRs target `main`, are titled `[PNN] <title>`, and their body contains `Closes #<issue>`. Saanvi merges
-  using **"Create a merge commit"** (keeps pre-registration commits visible). Claude never merges.
+- PRs target `main`, are titled `[PNN] <title>`, and their body contains `Closes #<issue>`. Merges are
+  always **merge commits** (keeps pre-registration commits visible). Claude merges with
+  `gh pr merge <n> --merge` only after the `no-ai-attribution` check is green, and never merges a draft/BLOCKED PR.
 
 ## Decision gates and hard stops
 

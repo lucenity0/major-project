@@ -30,12 +30,12 @@
       "Bash(gh pr view:*)",
       "Bash(gh pr list:*)",
       "Bash(gh pr checks:*)",
+      "Bash(gh pr merge:*)",
       "Bash(python3 scripts/machine_fingerprint.py:*)",
       "Bash(bash scripts/check_attribution.sh:*)",
       "Bash(bash scripts/status.sh:*)"
     ],
     "deny": [
-      "Bash(gh pr merge:*)",
       "Bash(gh issue close:*)",
       "Bash(gh repo delete:*)"
     ]

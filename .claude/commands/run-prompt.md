@@ -116,9 +116,13 @@ If any of these triggers:
 6. If this prompt closes a checkpoint, run `gh issue comment TRACKER --body-file paper/checkpoints/<file>.md`,
    prefixed with `🏁 Supervisor checkpoint — after <phase> · @lucenity0`.
 
-## 8. Hand back to Saanvi
+## 8. Merge and hand back to Saanvi
 
-Report in a few lines: what was done, the headline numbers, any caveats, and the PR URL. Then tell her:
-1. Open the PR and wait for the green **no-ai-attribution** check (`gh pr checks <n>`).
-2. Merge with **"Create a merge commit"**. This closes the issue automatically.
-3. `/clear`, then `/run-prompt next`.
+1. `gh pr checks <pr> --watch` and wait until **no-ai-attribution** is green. If it's red, remove the attribution,
+   push again and re-check. Never bypass it.
+2. `gh pr merge <pr> --merge`. Use a merge commit only: no squash, no `--body`, no trailers. This closes the issue.
+   Never merge a draft or BLOCKED PR. If the merge command is not permitted on this machine, ask Saanvi to
+   click **Merge pull request → "Create a merge commit"** on the PR page instead.
+3. `git switch main && git pull --ff-only`
+4. Report in a few lines: what was done, the headline numbers, any caveats, and the PR URL. Then tell her
+   `/clear`, then `/run-prompt next`.
