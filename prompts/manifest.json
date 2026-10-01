@@ -1,0 +1,832 @@
+{
+  "repo": "lucenity0/major-project",
+  "assignee": "saanvi062",
+  "monitor": "lucenity0",
+  "project_dir": "distribution_preserving_counterfactual_msa",
+  "phases": {
+    "0": "Standalone Project Setup",
+    "1": "Establish Frozen Baselines",
+    "2": "Conventional Counterfactual Interventions",
+    "3": "Design the Distribution-Preserving Counterfactual Intervention",
+    "4": "Validate Semantic Minimality and Leakage",
+    "5": "Compute Counterfactual Modality Contribution",
+    "6": "Compare Learned Modality Importance with Counterfactual Contribution",
+    "7": "Behavioral Validation with Controlled Corruption",
+    "8": "Statistical Analysis and External Validation"
+  },
+  "checkpoints": {
+    "Phase 0–1": {
+      "closing_prompt": "P09",
+      "evidence": "Dataset audit, alignment report, fixed features, unimodal and multimodal baseline."
+    },
+    "Phase 2": {
+      "closing_prompt": "P13",
+      "evidence": "Evidence that conventional interventions can create measurable distribution shift."
+    },
+    "Phase 3": {
+      "closing_prompt": "P16",
+      "evidence": "Precisely defined proposed intervention and documented candidate-selection constraints."
+    },
+    "Phase 4": {
+      "closing_prompt": "P18",
+      "evidence": "Evidence on target semantic change, non-target drift, and cross-modal leakage."
+    },
+    "Phase 5": {
+      "closing_prompt": "P20",
+      "evidence": "CMC estimates and attribution stability results."
+    },
+    "Phase 6": {
+      "closing_prompt": "P23",
+      "evidence": "Weight–contribution agreement/disagreement analysis."
+    },
+    "Phase 7": {
+      "closing_prompt": "P26",
+      "evidence": "Behavioral relationship between CMC and controlled corruption sensitivity."
+    },
+    "Phase 8": {
+      "closing_prompt": "P30",
+      "evidence": "Statistical analysis, external validation, qualitative audit, and reproducibility checklist."
+    }
+  },
+  "gates": {
+    "G1": {
+      "question": "Does the proposed intervention reduce distribution shift?",
+      "if_not_satisfied": "Redesign intervention.",
+      "prompt": "P16"
+    },
+    "G2": {
+      "question": "Does it change the target attribute with limited non-target drift?",
+      "if_not_satisfied": "Redesign semantic constraints.",
+      "prompt": "P17"
+    },
+    "G3": {
+      "question": "Is cross-modal leakage acceptably small?",
+      "if_not_satisfied": "Improve candidate matching.",
+      "prompt": "P18"
+    },
+    "G4": {
+      "question": "Is attribution stable?",
+      "if_not_satisfied": "Investigate intervention variance.",
+      "prompt": "P20"
+    },
+    "G5": {
+      "question": "Does CMC relate to corruption sensitivity?",
+      "if_not_satisfied": "Reconsider contribution validity.",
+      "prompt": "P25"
+    },
+    "G6": {
+      "question": "Does the phenomenon reproduce on MOSEI?",
+      "if_not_satisfied": "Narrow generalization claims.",
+      "prompt": "P28"
+    }
+  },
+  "prompts": [
+    {
+      "key": "P00",
+      "number": 0,
+      "title": "[P00] Create the standalone project",
+      "slug": "create_project",
+      "branch": "p00-create-project",
+      "phase": 0,
+      "milestone": "Phase 0 — Standalone Project Setup",
+      "labels": [
+        "prompt",
+        "phase-0"
+      ],
+      "depends_on": [],
+      "needs_human": false,
+      "gate": null,
+      "checkpoint": null,
+      "paper_tables": [],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p00_create_project/",
+      "body_file": "prompts/P00_create_project.md"
+    },
+    {
+      "key": "P01",
+      "number": 1,
+      "title": "[P01] Audit CH-SIMS",
+      "slug": "audit_ch_sims",
+      "branch": "p01-audit-ch-sims",
+      "phase": 0,
+      "milestone": "Phase 0 — Standalone Project Setup",
+      "labels": [
+        "prompt",
+        "phase-0",
+        "needs-human"
+      ],
+      "depends_on": [
+        "P00"
+      ],
+      "needs_human": true,
+      "gate": null,
+      "checkpoint": null,
+      "paper_tables": [
+        "table_01_dataset_statistics"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p01_audit_ch_sims/",
+      "body_file": "prompts/P01_audit_ch_sims.md"
+    },
+    {
+      "key": "P02",
+      "number": 2,
+      "title": "[P02] Verify modality alignment",
+      "slug": "verify_alignment",
+      "branch": "p02-verify-alignment",
+      "phase": 0,
+      "milestone": "Phase 0 — Standalone Project Setup",
+      "labels": [
+        "prompt",
+        "phase-0",
+        "decision-gate"
+      ],
+      "depends_on": [
+        "P01"
+      ],
+      "needs_human": false,
+      "gate": "SR1",
+      "checkpoint": null,
+      "paper_tables": [],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p02_verify_alignment/",
+      "body_file": "prompts/P02_verify_alignment.md"
+    },
+    {
+      "key": "P03",
+      "number": 3,
+      "title": "[P03] Build a fixed feature pipeline",
+      "slug": "feature_pipeline",
+      "branch": "p03-feature-pipeline",
+      "phase": 0,
+      "milestone": "Phase 0 — Standalone Project Setup",
+      "labels": [
+        "prompt",
+        "phase-0"
+      ],
+      "depends_on": [
+        "P02"
+      ],
+      "needs_human": false,
+      "gate": null,
+      "checkpoint": null,
+      "paper_tables": [
+        "supp_s1_feature_statistics"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p03_feature_pipeline/",
+      "body_file": "prompts/P03_feature_pipeline.md"
+    },
+    {
+      "key": "P04",
+      "number": 4,
+      "title": "[P04] Check feature quality",
+      "slug": "feature_quality",
+      "branch": "p04-feature-quality",
+      "phase": 0,
+      "milestone": "Phase 0 — Standalone Project Setup",
+      "labels": [
+        "prompt",
+        "phase-0"
+      ],
+      "depends_on": [
+        "P03"
+      ],
+      "needs_human": false,
+      "gate": null,
+      "checkpoint": null,
+      "paper_tables": [
+        "supp_s1_feature_statistics"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p04_feature_quality/",
+      "body_file": "prompts/P04_feature_quality.md"
+    },
+    {
+      "key": "P05",
+      "number": 5,
+      "title": "[P05] Train text-only baseline",
+      "slug": "text_baseline",
+      "branch": "p05-text-baseline",
+      "phase": 1,
+      "milestone": "Phase 1 — Establish Frozen Baselines",
+      "labels": [
+        "prompt",
+        "phase-1"
+      ],
+      "depends_on": [
+        "P04"
+      ],
+      "needs_human": false,
+      "gate": null,
+      "checkpoint": null,
+      "paper_tables": [
+        "table_02_baseline_performance"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p05_text_baseline/",
+      "body_file": "prompts/P05_text_baseline.md"
+    },
+    {
+      "key": "P06",
+      "number": 6,
+      "title": "[P06] Train audio-only baseline",
+      "slug": "audio_baseline",
+      "branch": "p06-audio-baseline",
+      "phase": 1,
+      "milestone": "Phase 1 — Establish Frozen Baselines",
+      "labels": [
+        "prompt",
+        "phase-1"
+      ],
+      "depends_on": [
+        "P05"
+      ],
+      "needs_human": false,
+      "gate": null,
+      "checkpoint": null,
+      "paper_tables": [
+        "table_02_baseline_performance"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p06_audio_baseline/",
+      "body_file": "prompts/P06_audio_baseline.md"
+    },
+    {
+      "key": "P07",
+      "number": 7,
+      "title": "[P07] Train visual-only baseline",
+      "slug": "visual_baseline",
+      "branch": "p07-visual-baseline",
+      "phase": 1,
+      "milestone": "Phase 1 — Establish Frozen Baselines",
+      "labels": [
+        "prompt",
+        "phase-1"
+      ],
+      "depends_on": [
+        "P06"
+      ],
+      "needs_human": false,
+      "gate": null,
+      "checkpoint": null,
+      "paper_tables": [
+        "table_02_baseline_performance"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p07_visual_baseline/",
+      "body_file": "prompts/P07_visual_baseline.md"
+    },
+    {
+      "key": "P08",
+      "number": 8,
+      "title": "[P08] Train simple multimodal baseline",
+      "slug": "multimodal_concat_baseline",
+      "branch": "p08-multimodal-concat-baseline",
+      "phase": 1,
+      "milestone": "Phase 1 — Establish Frozen Baselines",
+      "labels": [
+        "prompt",
+        "phase-1"
+      ],
+      "depends_on": [
+        "P07"
+      ],
+      "needs_human": false,
+      "gate": null,
+      "checkpoint": null,
+      "paper_tables": [
+        "table_02_baseline_performance"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p08_multimodal_concat_baseline/",
+      "body_file": "prompts/P08_multimodal_concat_baseline.md"
+    },
+    {
+      "key": "P09",
+      "number": 9,
+      "title": "[P09] Freeze the baseline",
+      "slug": "freeze_baseline",
+      "branch": "p09-freeze-baseline",
+      "phase": 1,
+      "milestone": "Phase 1 — Establish Frozen Baselines",
+      "labels": [
+        "prompt",
+        "phase-1",
+        "checkpoint"
+      ],
+      "depends_on": [
+        "P08"
+      ],
+      "needs_human": false,
+      "gate": null,
+      "checkpoint": "Phase 0–1",
+      "paper_tables": [],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p09_freeze_baseline/",
+      "body_file": "prompts/P09_freeze_baseline.md"
+    },
+    {
+      "key": "P10",
+      "number": 10,
+      "title": "[P10] Zero masking",
+      "slug": "zero_masking",
+      "branch": "p10-zero-masking",
+      "phase": 2,
+      "milestone": "Phase 2 — Conventional Counterfactual Interventions",
+      "labels": [
+        "prompt",
+        "phase-2"
+      ],
+      "depends_on": [
+        "P09"
+      ],
+      "needs_human": false,
+      "gate": null,
+      "checkpoint": null,
+      "paper_tables": [
+        "table_03_conventional_intervention_artifacts"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p10_zero_masking/",
+      "body_file": "prompts/P10_zero_masking.md"
+    },
+    {
+      "key": "P11",
+      "number": 11,
+      "title": "[P11] Mean replacement",
+      "slug": "mean_replacement",
+      "branch": "p11-mean-replacement",
+      "phase": 2,
+      "milestone": "Phase 2 — Conventional Counterfactual Interventions",
+      "labels": [
+        "prompt",
+        "phase-2"
+      ],
+      "depends_on": [
+        "P10"
+      ],
+      "needs_human": false,
+      "gate": null,
+      "checkpoint": null,
+      "paper_tables": [
+        "table_03_conventional_intervention_artifacts"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p11_mean_replacement/",
+      "body_file": "prompts/P11_mean_replacement.md"
+    },
+    {
+      "key": "P12",
+      "number": 12,
+      "title": "[P12] Noise intervention",
+      "slug": "noise_intervention",
+      "branch": "p12-noise-intervention",
+      "phase": 2,
+      "milestone": "Phase 2 — Conventional Counterfactual Interventions",
+      "labels": [
+        "prompt",
+        "phase-2"
+      ],
+      "depends_on": [
+        "P11"
+      ],
+      "needs_human": false,
+      "gate": null,
+      "checkpoint": null,
+      "paper_tables": [
+        "table_03_conventional_intervention_artifacts"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p12_noise_intervention/",
+      "body_file": "prompts/P12_noise_intervention.md"
+    },
+    {
+      "key": "P13",
+      "number": 13,
+      "title": "[P13] Measure distribution shift",
+      "slug": "distribution_shift",
+      "branch": "p13-distribution-shift",
+      "phase": 2,
+      "milestone": "Phase 2 — Conventional Counterfactual Interventions",
+      "labels": [
+        "prompt",
+        "phase-2",
+        "checkpoint"
+      ],
+      "depends_on": [
+        "P12"
+      ],
+      "needs_human": false,
+      "gate": null,
+      "checkpoint": "Phase 2",
+      "paper_tables": [
+        "table_03_conventional_intervention_artifacts"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p13_distribution_shift/",
+      "body_file": "prompts/P13_distribution_shift.md"
+    },
+    {
+      "key": "P14",
+      "number": 14,
+      "title": "[P14] Build candidate counterfactual replacements",
+      "slug": "candidate_replacements",
+      "branch": "p14-candidate-replacements",
+      "phase": 3,
+      "milestone": "Phase 3 — Design the Distribution-Preserving Counterfactual Intervention",
+      "labels": [
+        "prompt",
+        "phase-3",
+        "critical"
+      ],
+      "depends_on": [
+        "P13"
+      ],
+      "needs_human": false,
+      "gate": null,
+      "checkpoint": null,
+      "paper_tables": [
+        "supp_s2_candidate_examples"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p14_candidate_replacements/",
+      "body_file": "prompts/P14_candidate_replacements.md"
+    },
+    {
+      "key": "P15",
+      "number": 15,
+      "title": "[P15] Manually inspect candidate pairs",
+      "slug": "manual_inspection",
+      "branch": "p15-manual-inspection",
+      "phase": 3,
+      "milestone": "Phase 3 — Design the Distribution-Preserving Counterfactual Intervention",
+      "labels": [
+        "prompt",
+        "phase-3",
+        "needs-human"
+      ],
+      "depends_on": [
+        "P14"
+      ],
+      "needs_human": true,
+      "gate": null,
+      "checkpoint": null,
+      "paper_tables": [
+        "supp_s2_candidate_examples"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p15_manual_inspection/",
+      "body_file": "prompts/P15_manual_inspection.md"
+    },
+    {
+      "key": "P16",
+      "number": 16,
+      "title": "[P16] Compare intervention distribution shift",
+      "slug": "compare_distribution_shift",
+      "branch": "p16-compare-distribution-shift",
+      "phase": 3,
+      "milestone": "Phase 3 — Design the Distribution-Preserving Counterfactual Intervention",
+      "labels": [
+        "prompt",
+        "phase-3",
+        "decision-gate",
+        "checkpoint"
+      ],
+      "depends_on": [
+        "P15"
+      ],
+      "needs_human": false,
+      "gate": "G1",
+      "checkpoint": "Phase 3",
+      "paper_tables": [
+        "table_04_distribution_preservation"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p16_compare_distribution_shift/",
+      "body_file": "prompts/P16_compare_distribution_shift.md"
+    },
+    {
+      "key": "P17",
+      "number": 17,
+      "title": "[P17] Test semantic minimality",
+      "slug": "semantic_minimality",
+      "branch": "p17-semantic-minimality",
+      "phase": 4,
+      "milestone": "Phase 4 — Validate Semantic Minimality and Leakage",
+      "labels": [
+        "prompt",
+        "phase-4",
+        "decision-gate"
+      ],
+      "depends_on": [
+        "P16"
+      ],
+      "needs_human": false,
+      "gate": "G2",
+      "checkpoint": null,
+      "paper_tables": [
+        "table_05_semantic_minimality"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p17_semantic_minimality/",
+      "body_file": "prompts/P17_semantic_minimality.md"
+    },
+    {
+      "key": "P18",
+      "number": 18,
+      "title": "[P18] Test cross-modal leakage",
+      "slug": "cross_modal_leakage",
+      "branch": "p18-cross-modal-leakage",
+      "phase": 4,
+      "milestone": "Phase 4 — Validate Semantic Minimality and Leakage",
+      "labels": [
+        "prompt",
+        "phase-4",
+        "decision-gate",
+        "checkpoint"
+      ],
+      "depends_on": [
+        "P17"
+      ],
+      "needs_human": false,
+      "gate": "G3",
+      "checkpoint": "Phase 4",
+      "paper_tables": [
+        "table_06_cross_modal_leakage"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p18_cross_modal_leakage/",
+      "body_file": "prompts/P18_cross_modal_leakage.md"
+    },
+    {
+      "key": "P19",
+      "number": 19,
+      "title": "[P19] Compute CMC",
+      "slug": "compute_cmc",
+      "branch": "p19-compute-cmc",
+      "phase": 5,
+      "milestone": "Phase 5 — Compute Counterfactual Modality Contribution",
+      "labels": [
+        "prompt",
+        "phase-5"
+      ],
+      "depends_on": [
+        "P18"
+      ],
+      "needs_human": false,
+      "gate": null,
+      "checkpoint": null,
+      "paper_tables": [
+        "table_07_counterfactual_contribution"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p19_compute_cmc/",
+      "body_file": "prompts/P19_compute_cmc.md"
+    },
+    {
+      "key": "P20",
+      "number": 20,
+      "title": "[P20] Measure attribution stability",
+      "slug": "attribution_stability",
+      "branch": "p20-attribution-stability",
+      "phase": 5,
+      "milestone": "Phase 5 — Compute Counterfactual Modality Contribution",
+      "labels": [
+        "prompt",
+        "phase-5",
+        "decision-gate",
+        "checkpoint"
+      ],
+      "depends_on": [
+        "P19"
+      ],
+      "needs_human": false,
+      "gate": "G4",
+      "checkpoint": "Phase 5",
+      "paper_tables": [
+        "table_08_attribution_stability"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p20_attribution_stability/",
+      "body_file": "prompts/P20_attribution_stability.md"
+    },
+    {
+      "key": "P21",
+      "number": 21,
+      "title": "[P21] Train a simple gating model",
+      "slug": "gating_model",
+      "branch": "p21-gating-model",
+      "phase": 6,
+      "milestone": "Phase 6 — Compare Learned Modality Importance with Counterfactual Contribution",
+      "labels": [
+        "prompt",
+        "phase-6"
+      ],
+      "depends_on": [
+        "P20"
+      ],
+      "needs_human": false,
+      "gate": null,
+      "checkpoint": null,
+      "paper_tables": [
+        "supp_s3_weight_contribution_gap"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p21_gating_model/",
+      "body_file": "prompts/P21_gating_model.md"
+    },
+    {
+      "key": "P22",
+      "number": 22,
+      "title": "[P22] Train a simple attention model",
+      "slug": "attention_model",
+      "branch": "p22-attention-model",
+      "phase": 6,
+      "milestone": "Phase 6 — Compare Learned Modality Importance with Counterfactual Contribution",
+      "labels": [
+        "prompt",
+        "phase-6"
+      ],
+      "depends_on": [
+        "P21"
+      ],
+      "needs_human": false,
+      "gate": null,
+      "checkpoint": null,
+      "paper_tables": [
+        "supp_s3_weight_contribution_gap"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p22_attention_model/",
+      "body_file": "prompts/P22_attention_model.md"
+    },
+    {
+      "key": "P23",
+      "number": 23,
+      "title": "[P23] Compute Weight–Contribution Gap",
+      "slug": "weight_contribution_gap",
+      "branch": "p23-weight-contribution-gap",
+      "phase": 6,
+      "milestone": "Phase 6 — Compare Learned Modality Importance with Counterfactual Contribution",
+      "labels": [
+        "prompt",
+        "phase-6",
+        "checkpoint"
+      ],
+      "depends_on": [
+        "P22"
+      ],
+      "needs_human": false,
+      "gate": null,
+      "checkpoint": "Phase 6",
+      "paper_tables": [
+        "supp_s3_weight_contribution_gap"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p23_weight_contribution_gap/",
+      "body_file": "prompts/P23_weight_contribution_gap.md"
+    },
+    {
+      "key": "P24",
+      "number": 24,
+      "title": "[P24] Create controlled modality corruption",
+      "slug": "controlled_corruption",
+      "branch": "p24-controlled-corruption",
+      "phase": 7,
+      "milestone": "Phase 7 — Behavioral Validation with Controlled Corruption",
+      "labels": [
+        "prompt",
+        "phase-7"
+      ],
+      "depends_on": [
+        "P23"
+      ],
+      "needs_human": false,
+      "gate": null,
+      "checkpoint": null,
+      "paper_tables": [],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p24_controlled_corruption/",
+      "body_file": "prompts/P24_controlled_corruption.md"
+    },
+    {
+      "key": "P25",
+      "number": 25,
+      "title": "[P25] Compare CMC with corruption sensitivity",
+      "slug": "cmc_vs_corruption",
+      "branch": "p25-cmc-vs-corruption",
+      "phase": 7,
+      "milestone": "Phase 7 — Behavioral Validation with Controlled Corruption",
+      "labels": [
+        "prompt",
+        "phase-7",
+        "decision-gate"
+      ],
+      "depends_on": [
+        "P24"
+      ],
+      "needs_human": false,
+      "gate": "G5",
+      "checkpoint": null,
+      "paper_tables": [
+        "table_09_behavioral_validation"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p25_cmc_vs_corruption/",
+      "body_file": "prompts/P25_cmc_vs_corruption.md"
+    },
+    {
+      "key": "P26",
+      "number": 26,
+      "title": "[P26] Build the integrated intervention-quality table",
+      "slug": "integrated_quality_table",
+      "branch": "p26-integrated-quality-table",
+      "phase": 7,
+      "milestone": "Phase 7 — Behavioral Validation with Controlled Corruption",
+      "labels": [
+        "prompt",
+        "phase-7",
+        "checkpoint"
+      ],
+      "depends_on": [
+        "P25"
+      ],
+      "needs_human": false,
+      "gate": null,
+      "checkpoint": "Phase 7",
+      "paper_tables": [
+        "supp_s4_integrated_intervention_quality"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p26_integrated_quality_table/",
+      "body_file": "prompts/P26_integrated_quality_table.md"
+    },
+    {
+      "key": "P27",
+      "number": 27,
+      "title": "[P27] Statistical analysis",
+      "slug": "statistical_analysis",
+      "branch": "p27-statistical-analysis",
+      "phase": 8,
+      "milestone": "Phase 8 — Statistical Analysis and External Validation",
+      "labels": [
+        "prompt",
+        "phase-8"
+      ],
+      "depends_on": [
+        "P26"
+      ],
+      "needs_human": false,
+      "gate": null,
+      "checkpoint": null,
+      "paper_tables": [],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p27_statistical_analysis/",
+      "body_file": "prompts/P27_statistical_analysis.md"
+    },
+    {
+      "key": "P28",
+      "number": 28,
+      "title": "[P28] External validation on CMU-MOSEI",
+      "slug": "external_mosei",
+      "branch": "p28-external-mosei",
+      "phase": 8,
+      "milestone": "Phase 8 — Statistical Analysis and External Validation",
+      "labels": [
+        "prompt",
+        "phase-8",
+        "needs-human",
+        "decision-gate"
+      ],
+      "depends_on": [
+        "P27"
+      ],
+      "needs_human": true,
+      "gate": "G6",
+      "checkpoint": null,
+      "paper_tables": [
+        "table_10_external_validation"
+      ],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p28_external_mosei/",
+      "body_file": "prompts/P28_external_mosei.md"
+    },
+    {
+      "key": "P29",
+      "number": 29,
+      "title": "[P29] Qualitative analysis",
+      "slug": "qualitative_analysis",
+      "branch": "p29-qualitative-analysis",
+      "phase": 8,
+      "milestone": "Phase 8 — Statistical Analysis and External Validation",
+      "labels": [
+        "prompt",
+        "phase-8"
+      ],
+      "depends_on": [
+        "P28"
+      ],
+      "needs_human": false,
+      "gate": null,
+      "checkpoint": null,
+      "paper_tables": [],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p29_qualitative_analysis/",
+      "body_file": "prompts/P29_qualitative_analysis.md"
+    },
+    {
+      "key": "P30",
+      "number": 30,
+      "title": "[P30] Reproducibility audit",
+      "slug": "reproducibility_audit",
+      "branch": "p30-reproducibility-audit",
+      "phase": 8,
+      "milestone": "Phase 8 — Statistical Analysis and External Validation",
+      "labels": [
+        "prompt",
+        "phase-8",
+        "checkpoint"
+      ],
+      "depends_on": [
+        "P29"
+      ],
+      "needs_human": false,
+      "gate": null,
+      "checkpoint": "Phase 8",
+      "paper_tables": [],
+      "results_dir": "distribution_preserving_counterfactual_msa/results/p30_reproducibility_audit/",
+      "body_file": "prompts/P30_reproducibility_audit.md"
+    }
+  ]
+}

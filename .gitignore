@@ -1,0 +1,44 @@
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+
+# Datasets: licence forbids redistribution; commit manifests with SHA-256 instead
+**/data/raw/*
+**/data/processed/*
+!**/data/raw/.gitkeep
+!**/data/processed/.gitkeep
+
+# Large feature arrays and caches (keep manifests / JSON / CSV summaries)
+**/features/**/*.npy
+**/features/**/*.npz
+**/features/**/*.pkl
+**/features/**/*.h5
+**/features/**/*.hdf5
+**/features/**/*.pt
+**/cache/
+**/.cache/
+*.zip
+*.tar
+*.tar.gz
+*.mp4
+*.wav
+*.avi
+
+# Experiment trackers' local dirs
+wandb/
+mlruns/
+
+# Local Claude Code settings (shared ones live in .claude/settings.json)
+.claude/settings.local.json
