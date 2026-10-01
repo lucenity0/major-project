@@ -1,0 +1,20 @@
+2026-10-01T15:36:43Z INFO run audit_20261001T153642Z_seed0 started: seed 0, device cuda, config sha256 1b1762dac96d, commit 25ff168102c4
+2026-10-01T15:36:43Z INFO hashing release files (before)
+2026-10-01T15:36:53Z INFO label.csv                    present=True sha256=c7cdb97d9270b8cd published_match=None
+2026-10-01T15:36:53Z INFO Processed/unaligned_39.pkl   present=True sha256=c9e20c13ec0454d9 published_match=True
+2026-10-01T15:36:53Z INFO Raw.zip                      present=True sha256=350095692dfbe434 published_match=None
+2026-10-01T15:36:54Z INFO loaded 2281 csv rows and 2281 pkl samples
+2026-10-01T15:37:02Z INFO testing CRCs of 4047 zip members
+2026-10-01T15:37:18Z INFO hashing and probing 2281 clips
+2026-10-01T16:02:44Z INFO hashing release files (after)
+2026-10-01T16:02:56Z INFO Total samples                    2281
+2026-10-01T16:02:56Z INFO Train                            1368
+2026-10-01T16:02:56Z INFO Validation                       456
+2026-10-01T16:02:56Z INFO Test                             457
+2026-10-01T16:02:56Z INFO Text missing                     0
+2026-10-01T16:02:56Z INFO Audio missing                    0
+2026-10-01T16:02:56Z INFO Visual missing                   0 (but 216 samples have extreme values in 3 visual dimensions, see notes)
+2026-10-01T16:02:56Z INFO Duplicates                       0 duplicate IDs; 2 samples with identical T+A+V features; 0 identical raw clips; 6 repeated transcripts (12 samples)
+2026-10-01T16:02:56Z INFO Multimodal label range           [-1.0, 1.0], 11 values in steps of 0.2
+2026-10-01T16:02:56Z INFO Text/Audio/Visual label ranges   [-1.0, 1.0] / [-1.0, 1.0] / [-1.0, 1.0], each in steps of 0.2
+2026-10-01T16:02:56Z INFO run audit_20261001T153642Z_seed0 completed after 1574.0 s
