@@ -1,0 +1,11 @@
+{"time": "2026-10-01T14:32:13Z", "step": 1, "check": "deterministic_training_cpu", "train_mse": 12.40464735031128}
+{"time": "2026-10-01T14:32:13Z", "step": 2, "check": "deterministic_training_cpu", "train_mse": 8.589676797389984}
+{"time": "2026-10-01T14:32:13Z", "step": 3, "check": "deterministic_training_cpu", "train_mse": 4.115191176533699}
+{"time": "2026-10-01T14:32:13Z", "step": 4, "check": "deterministic_training_cpu", "train_mse": 0.8503473065793514}
+{"time": "2026-10-01T14:32:13Z", "step": 5, "check": "deterministic_training_cpu", "train_mse": 0.6447011679410934}
+{"time": "2026-10-01T14:32:13Z", "step": 1, "check": "deterministic_training_cuda", "train_mse": 12.4046471118927}
+{"time": "2026-10-01T14:32:13Z", "step": 2, "check": "deterministic_training_cuda", "train_mse": 8.589676558971405}
+{"time": "2026-10-01T14:32:13Z", "step": 3, "check": "deterministic_training_cuda", "train_mse": 4.115191102027893}
+{"time": "2026-10-01T14:32:13Z", "step": 4, "check": "deterministic_training_cuda", "train_mse": 0.8503472693264484}
+{"time": "2026-10-01T14:32:13Z", "step": 5, "check": "deterministic_training_cuda", "train_mse": 0.6447011865675449}
+{"time": "2026-10-01T14:32:13Z", "step": null, "checks_pass": 11, "checks_fail": 0, "checks_not_applicable": 1}

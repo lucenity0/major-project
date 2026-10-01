@@ -1,0 +1,151 @@
+{
+  "prompt": "P00",
+  "title": "Create the standalone project",
+  "run_id": "smoke_test_20261001T143221Z_seed0",
+  "run_dir": "logs/p00_create_project/smoke_test_20261001T143221Z_seed0",
+  "seed": 0,
+  "device": "cuda",
+  "config_sha256": "15a2ae4f5ce535c463a57a22925965af1c0cc95ee39441e81a4aab8a4f550b7e",
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.14.1+cu130",
+    "cuda_runtime": "13.0",
+    "cudnn": 92400,
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "machine_fingerprint": "a4709e9c5b97ab43",
+    "recorded_fingerprint": "a4709e9c5b97ab43",
+    "git_commit": "10771316f94a1e459018cb8c2fd7a32977dca795",
+    "git_dirty": false
+  },
+  "summary": {
+    "PASS": 12,
+    "FAIL": 0,
+    "NOT APPLICABLE": 0
+  },
+  "checks": [
+    {
+      "check": "python_version",
+      "status": "PASS",
+      "seconds": 0.0,
+      "summary": "Python 3.12.10 matches config (3.12)",
+      "executable": "C:\\Users\\Saanvi S\\Major_Project\\distribution_preserving_counterfactual_msa\\.venv\\Scripts\\python.exe"
+    },
+    {
+      "check": "directory_structure",
+      "status": "PASS",
+      "seconds": 0.0,
+      "summary": "all 15 protocol directories exist",
+      "directories": [
+        "data/raw",
+        "data/processed",
+        "data/splits",
+        "features/text",
+        "features/audio",
+        "features/visual",
+        "models",
+        "interventions",
+        "corruption",
+        "experiments",
+        "analysis",
+        "configs",
+        "results",
+        "figures",
+        "logs"
+      ]
+    },
+    {
+      "check": "locked_packages",
+      "status": "PASS",
+      "seconds": 0.05,
+      "summary": "all 36 packages in requirements-lock.txt installed at the pinned version"
+    },
+    {
+      "check": "core_imports",
+      "status": "PASS",
+      "seconds": 1.68,
+      "summary": "8 core modules import",
+      "versions": {
+        "numpy": "2.5.3",
+        "scipy": "1.18.1",
+        "pandas": "3.0.6",
+        "sklearn": "1.9.1",
+        "torch": "2.14.1+cu130",
+        "yaml": "6.0.3",
+        "matplotlib": "3.11.2",
+        "tqdm": "4.70.1"
+      }
+    },
+    {
+      "check": "same_machine",
+      "status": "PASS",
+      "seconds": 0.0,
+      "summary": "fingerprint a4709e9c5b97ab43 matches ENVIRONMENT.md",
+      "fingerprint": "a4709e9c5b97ab43"
+    },
+    {
+      "check": "seeded_random_streams",
+      "status": "PASS",
+      "seconds": 0.0,
+      "summary": "Python/NumPy/PyTorch draws repeat under seed 0 and change under seed 1"
+    },
+    {
+      "check": "dataloader_shuffle_order",
+      "status": "PASS",
+      "seconds": 0.0,
+      "summary": "shuffled DataLoader order repeats under seed 0 (num_workers=0)"
+    },
+    {
+      "check": "deterministic_training_cpu",
+      "status": "PASS",
+      "seconds": 0.89,
+      "summary": "two seed-0 trainings on cpu are bit-identical (weights sha256 f2b31be73947)",
+      "device": "cpu",
+      "seed": 0,
+      "epoch_losses": [
+        12.40464735031128,
+        8.589676797389984,
+        4.115191176533699,
+        0.8503473065793514,
+        0.6447011679410934
+      ],
+      "weights_sha256": "f2b31be739477d11f1abf0af8cacba92539577150956a0b40fc706a097b2b24d",
+      "other_seed_weights_sha256": "bcb34181134ffda61e8d4194de223db109b90a626461eba4ee89633678072a78"
+    },
+    {
+      "check": "deterministic_training_cuda",
+      "status": "PASS",
+      "seconds": 0.57,
+      "summary": "two seed-0 trainings on cuda are bit-identical (weights sha256 e2f18931cd9c)",
+      "device": "cuda",
+      "seed": 0,
+      "epoch_losses": [
+        12.4046471118927,
+        8.589676558971405,
+        4.115191102027893,
+        0.8503472693264484,
+        0.6447011865675449
+      ],
+      "weights_sha256": "e2f18931cd9c147560730c87480923aecaef63432276502b6967a4c2c2264813",
+      "other_seed_weights_sha256": "c7c65260ddf521fdce26f309d019a6a696fe9c04f259a847c1dca4ad5d703fd3"
+    },
+    {
+      "check": "config_roundtrip",
+      "status": "PASS",
+      "seconds": 0.0,
+      "summary": "saved config reloads with the same sha256 (15a2ae4f5ce5)"
+    },
+    {
+      "check": "matches_previous_run",
+      "status": "PASS",
+      "seconds": 0.0,
+      "summary": "weights identical to earlier run smoke_test_20261001T143205Z_seed0 in a separate process (deterministic_training_cpu, deterministic_training_cuda)",
+      "previous_run_id": "smoke_test_20261001T143205Z_seed0"
+    },
+    {
+      "check": "run_logging",
+      "status": "PASS",
+      "seconds": 0.0,
+      "summary": "run folder has config.yaml, meta.json, run.log, metrics.jsonl"
+    }
+  ]
+}
