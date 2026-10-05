@@ -1,0 +1,89 @@
+{
+  "spec_document": "features/FEATURE_SPEC.md",
+  "source": {
+    "path": "data/raw/CH-SIMS/Processed/unaligned_39.pkl",
+    "sha256": "c9e20c13ec0454d98bb9c1e520e490c75146bfa2dfeeea78d84de047dbdd442f"
+  },
+  "pooling": "mean over valid steps (text: attention-mask tokens incl. [CLS]/[SEP]; audio/visual: first *_lengths frames)",
+  "dropped_visual_dims": [
+    288,
+    289,
+    290
+  ],
+  "dims": {
+    "text": 768,
+    "audio": 33,
+    "visual": 706
+  },
+  "rows": 2281,
+  "row_order": "sorted by sample id (manifest.csv)",
+  "normalization": {
+    "path": "features/normalization_train.json",
+    "sha256": "e2c824176c9370993e5ae90dfc7850b8b7da11d6bd69ecaf9e9cb498d8290130",
+    "n_train": 1367
+  },
+  "manifest": {
+    "path": "features/manifest.csv",
+    "sha256": "fbaab9f28baac30db9e1fcd7d1d7da7cb36b32c9de23417f427bda4d33cdc81b"
+  },
+  "arrays": {
+    "text_raw": {
+      "path": "features/text/ch_sims_text_raw.npy",
+      "shape": [
+        2281,
+        768
+      ],
+      "dtype": "float32",
+      "sha256": "4afccf2b58912131cc45c4fa82b9a4e172fc94494338ede79af72e27a4f0380c"
+    },
+    "text_z": {
+      "path": "features/text/ch_sims_text_z.npy",
+      "shape": [
+        2281,
+        768
+      ],
+      "dtype": "float32",
+      "sha256": "66e95ec499ed8bf2e19ff639ced12e81ce7a989d3442b38fbf3ce90b92e33371"
+    },
+    "audio_raw": {
+      "path": "features/audio/ch_sims_audio_raw.npy",
+      "shape": [
+        2281,
+        33
+      ],
+      "dtype": "float32",
+      "sha256": "9ac86e889ce653b4583ad17c10a254df81068c4af2fb0ff7fb01952531caee73"
+    },
+    "audio_z": {
+      "path": "features/audio/ch_sims_audio_z.npy",
+      "shape": [
+        2281,
+        33
+      ],
+      "dtype": "float32",
+      "sha256": "58595089835b27b7711058389c265eb922d9f2eb54303ad8cc840ca7a0fd6a03"
+    },
+    "visual_raw": {
+      "path": "features/visual/ch_sims_visual_raw.npy",
+      "shape": [
+        2281,
+        706
+      ],
+      "dtype": "float32",
+      "sha256": "e259f26996e3ac5607d8fa05d868ba1baed3a5e4169e27b515ffbf154df9b83e"
+    },
+    "visual_z": {
+      "path": "features/visual/ch_sims_visual_z.npy",
+      "shape": [
+        2281,
+        706
+      ],
+      "dtype": "float32",
+      "sha256": "a41be3141b5a9f3a515a8fdec9d8a39a3aa19a495e39ef556980ce7795d4f689"
+    }
+  },
+  "built_by": {
+    "run_id": "build_20261005T155645Z_seed0",
+    "git_commit": "39fc23bc95a3e8ff2b2a9f2c672935505681b143"
+  }
+}
