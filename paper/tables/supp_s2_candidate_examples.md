@@ -8,10 +8,30 @@ Values are copied from the owning prompt's `results/` output. Format: mean ± st
 
 | **Target** | **Original ID** | **Candidate ID** | **Original label** | **CF label** | **Distance** | **Matching score** |
 |----|----|----|----|----|----|----|
-| Text |  |  |  |  |  |  |
-| Audio |  |  |  |  |  |  |
-| Visual |  |  |  |  |  |  |
+| Text | `video_0046$_$0053` | `video_0045$_$0099` | -0.2 | +0.8 | 26.92 | 0.785 |
+| Text | `video_0055$_$0030` | `video_0055$_$0029` | -0.8 | +1.0 | 40.54 | 0.577 |
+| Audio | `video_0029$_$0001` | `video_0029$_$0014` | -0.2 | +0.6 | 5.69 | 0.761 |
+| Audio | `video_0045$_$0051` | `video_0045$_$0027` | +0.0 | +0.4 | 4.87 | 0.818 |
+| Visual | `video_0031$_$0020` | `video_0031$_$0031` | -0.4 | +1.0 | 43.44 | 0.267 |
+| Visual | `video_0048$_$0003` | `video_0023$_$0001` | -1.0 | +0.6 | 18.15 | 0.794 |
 
 ## Notes
 
-_Definitions, normalizations and caveats go here._
+- **Examples:** 2 test originals per target modality, drawn with a fixed seed (`derive_seed(0, "S2", modality)`), not
+  chosen by quality.
+- **Labels:** CH-SIMS unimodal annotations of the target modality, used as semantic supervision (not causal ground
+  truth).
+- **Distance:** Euclidean in the target modality's z-space.
+- **Matching score:** exp(−d² / 2σ²), with σ the P13 median training distance.
+- **Method** (`distribution_preserving_counterfactual_msa/interventions/CANDIDATE_SPEC.md`, pre-registered): the candidate
+  is a training sample
+  - whose target label lies on the opposite side of the original's probe-estimated attribute by at least 0.4
+  - whose non-target labels lie within 0.4 of the original's probe estimates
+  - with matching length/duration and, for visual, valid face tracking
+  - from the same source video when possible
+  - and nearest in z-space
+- **Test-set selection statistics:**
+  - text: same video 51%, weak match 19%, median distance 34.3 vs 38.9 for a random training sample.
+  - audio: same video 39%, weak match 13%, median distance 5.7 vs 7.7 for a random training sample.
+  - visual: same video 47%, weak match 23%, median distance 17.9 vs 27.8 for a random training sample.
+- **P15** adds the manual-inspection results.
