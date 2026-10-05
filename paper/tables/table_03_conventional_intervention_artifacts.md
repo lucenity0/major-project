@@ -8,9 +8,9 @@ Values are copied from the owning prompt's `results/` output. Format: mean ± st
 
 | **Intervention** | **Modality** | **Distribution Shift** | **Prediction Shift** | **MAE Change** |
 |----|----|----|----|----|
-| Zero | Text |  |  |  |
-| Zero | Audio |  |  |  |
-| Zero | Visual |  |  |  |
+| Zero | Text | (P13) | 0.410 [0.385, 0.438] | +0.158 [+0.123, +0.194] |
+| Zero | Audio | (P13) | 0.442 [0.431, 0.453] | +0.090 [+0.056, +0.121] |
+| Zero | Visual | (P13) | 1.543 [1.517, 1.571] | +0.405 [+0.338, +0.472] |
 | Mean | Text |  |  |  |
 | Mean | Audio |  |  |  |
 | Mean | Visual |  |  |  |
@@ -20,4 +20,12 @@ Values are copied from the owning prompt's `results/` output. Format: mean ± st
 
 ## Notes
 
-_Definitions, normalizations and caveats go here._
+- **Definitions** (`distribution_preserving_counterfactual_msa/interventions/CONVENTIONAL_SPEC.md`, pre-registered):
+  - Each intervention replaces the raw pooled representation of one modality on all 457 test rows. The frozen
+    baseline (primary seed 0) is not retrained.
+  - **Prediction shift** = mean |ŷ' − ŷ|.
+  - **MAE change** = MAE(ŷ') − MAE(ŷ), using the MMSA MAE as in Table 2.
+  - **Format:** estimate [95% bootstrap CI, 1,000 resamples].
+  - **Noise rows** show the medium severity (s = 1.0 × training std).
+  - **Distribution shift** is filled by P13.
+- These are prediction changes under intervention, not causal effects (SR4).
