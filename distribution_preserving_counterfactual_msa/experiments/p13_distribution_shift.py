@@ -137,7 +137,10 @@ def figure(rows: list[dict[str, Any]], fig_dir) -> list[str]:
         for i, (v, (k, _)) in enumerate(zip(vals, order)):
             lo, hi = v["mmd2_ci"]
             ax.bar(i, v["mmd2"], width=0.6, color=SPLIT_COLORS[k], linewidth=0)
-            ax.errorbar(i, v["mmd2"], yerr=[[v["mmd2"] - lo], [hi - v["mmd2"]]], color=INK_2, capsize=3, linewidth=1)
+            # the percentile CI is drawn as given: for near-zero MMD^2 the bootstrap U-statistic is biased upward and
+            # the CI can lie above the point estimate (see the P13 log)
+            ax.vlines(i, lo, hi, color=INK_2, linewidth=1.2)
+            ax.hlines([lo, hi], i - 0.08, i + 0.08, color=INK_2, linewidth=1.2)
         ref = next(r for r in rows if r["modality"] == m and r["intervention"] == "reference")
         ax.axhline(ref["mmd2"], color=MUTED, linestyle="--", linewidth=1)
         ax.text(len(vals) - 0.5, ref["mmd2"], " valid vs test", color=MUTED, fontsize=7, va="bottom", ha="right")
