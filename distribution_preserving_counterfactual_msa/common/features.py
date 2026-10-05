@@ -45,7 +45,8 @@ def load_spec() -> dict[str, Any]:
 def verify(path: Path, expected_sha256: str) -> None:
     actual = ch_sims.sha256_file(path)
     if actual != expected_sha256:
-        raise ChecksumError(f"{path.relative_to(PROJECT_ROOT)}: sha256 {actual} != frozen {expected_sha256}")
+        shown = path.relative_to(PROJECT_ROOT) if path.is_relative_to(PROJECT_ROOT) else path
+        raise ChecksumError(f"{shown}: sha256 {actual} != frozen {expected_sha256}")
 
 
 def load_manifest(verify_checksum: bool = True) -> pd.DataFrame:
