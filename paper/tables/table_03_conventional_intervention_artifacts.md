@@ -11,9 +11,9 @@ Values are copied from the owning prompt's `results/` output. Format: mean ± st
 | Zero | Text | (P13) | 0.410 [0.385, 0.438] | +0.158 [+0.123, +0.194] |
 | Zero | Audio | (P13) | 0.442 [0.431, 0.453] | +0.090 [+0.056, +0.121] |
 | Zero | Visual | (P13) | 1.543 [1.517, 1.571] | +0.405 [+0.338, +0.472] |
-| Mean | Text |  |  |  |
-| Mean | Audio |  |  |  |
-| Mean | Visual |  |  |  |
+| Mean | Text | (P13) | 0.375 [0.349, 0.400] | +0.139 [+0.103, +0.173] |
+| Mean | Audio | (P13) | 0.062 [0.057, 0.066] | +0.007 [+0.000, +0.013] |
+| Mean | Visual | (P13) | 0.200 [0.185, 0.214] | +0.048 [+0.028, +0.070] |
 | Noise | Text |  |  |  |
 | Noise | Audio |  |  |  |
 | Noise | Visual |  |  |  |
