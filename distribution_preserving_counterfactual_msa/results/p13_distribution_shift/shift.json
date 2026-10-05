@@ -1,0 +1,358 @@
+{
+  "prompt": "P13",
+  "title": "Measure distribution shift",
+  "run_id": "shift_20261005T165909Z_seed0",
+  "run_dir": "logs/p13_distribution_shift/shift_20261005T165909Z_seed0",
+  "git_commit": "26a15e19fbfff628d8d9508d8c35700fc41f9b45",
+  "definitions": "analysis/SHIFT_METRICS.md",
+  "space": "z-scored pooled representation (frozen training normalisation)",
+  "test_rows": 457,
+  "bandwidth": {
+    "text": 38.6790244453404,
+    "audio": 7.692686687645675,
+    "visual": 26.710151141079855
+  },
+  "k_neighbours": 5,
+  "bootstrap_resamples": 1000,
+  "rows": [
+    {
+      "modality": "text",
+      "intervention": "reference",
+      "condition": "valid_vs_test",
+      "mmd2": -0.00021549228107553553,
+      "mmd2_ci": [
+        0.0010220895805924447,
+        0.002265421773095072
+      ],
+      "knn_shift": -0.11723266559170753,
+      "knn_shift_ci": [
+        -0.5612789151103106,
+        0.31394598322243433
+      ],
+      "d5_x_mean": 30.079751679246446,
+      "d5_y_mean": 29.962519013654738
+    },
+    {
+      "modality": "audio",
+      "intervention": "reference",
+      "condition": "valid_vs_test",
+      "mmd2": 0.0001125105425603401,
+      "mmd2_ci": [
+        0.000400782369548075,
+        0.004291207397140267
+      ],
+      "knn_shift": -0.048077786567794156,
+      "knn_shift_ci": [
+        -0.15450933432553282,
+        0.05595113288728353
+      ],
+      "d5_x_mean": 4.141295777316365,
+      "d5_y_mean": 4.09321799074857
+    },
+    {
+      "modality": "visual",
+      "intervention": "reference",
+      "condition": "valid_vs_test",
+      "mmd2": -2.0725868646431778e-05,
+      "mmd2_ci": [
+        9.340169452826122e-05,
+        0.00512988203434882
+      ],
+      "knn_shift": 0.10598808277640437,
+      "knn_shift_ci": [
+        -0.25886116263903747,
+        0.5245071264350298
+      ],
+      "d5_x_mean": 11.579152780878326,
+      "d5_y_mean": 11.68514086365473
+    },
+    {
+      "modality": "text",
+      "intervention": "zero",
+      "condition": "zero",
+      "mmd2": 0.4836193496618393,
+      "mmd2_ci": [
+        0.4799872740651748,
+        0.4895738097006949
+      ],
+      "knn_shift": 5.6414403944763585,
+      "knn_shift_ci": [
+        5.341241330177233,
+        5.959614206002066
+      ],
+      "d5_x_mean": 29.962519013654738,
+      "d5_y_mean": 35.603959408131104,
+      "prediction_shift": 0.4099173843860626,
+      "mae_change": 0.15787385756993583
+    },
+    {
+      "modality": "text",
+      "intervention": "mean",
+      "condition": "train_mean",
+      "mmd2": 0.05301111086420418,
+      "mmd2_ci": [
+        0.051516369761693465,
+        0.05637494945590864
+      ],
+      "knn_shift": -10.327116167140689,
+      "knn_shift_ci": [
+        -10.627315231439816,
+        -10.008942355614984
+      ],
+      "d5_x_mean": 29.962519013654738,
+      "d5_y_mean": 19.635402846514044,
+      "prediction_shift": 0.37462037801742554,
+      "mae_change": 0.13851520898109976
+    },
+    {
+      "modality": "text",
+      "intervention": "noise",
+      "condition": "mild",
+      "mmd2": 0.0006400353770663614,
+      "mmd2_ci": [
+        0.0008212364230452795,
+        0.0010141959468727701
+      ],
+      "knn_shift": 3.002544920096357,
+      "knn_shift_ci": [
+        2.9597471616458515,
+        3.0469455442595743
+      ],
+      "d5_x_mean": 29.962519013654738,
+      "d5_y_mean": 32.96506393375109,
+      "prediction_shift": 0.10165444016456604,
+      "mae_change": 0.007855165517467119
+    },
+    {
+      "modality": "text",
+      "intervention": "noise",
+      "condition": "medium",
+      "mmd2": 0.02940408841392439,
+      "mmd2_ci": [
+        0.029730926414270515,
+        0.030952659239874575
+      ],
+      "knn_shift": 10.761012013152097,
+      "knn_shift_ci": [
+        10.662836569630555,
+        10.863520898447891
+      ],
+      "d5_x_mean": 29.962519013654738,
+      "d5_y_mean": 40.72353102680684,
+      "prediction_shift": 0.20159153640270233,
+      "mae_change": 0.02929874470526724
+    },
+    {
+      "modality": "text",
+      "intervention": "noise",
+      "condition": "severe",
+      "mmd2": 0.24528562946768295,
+      "mmd2_ci": [
+        0.24415806544869245,
+        0.2514883343599275
+      ],
+      "knn_shift": 32.613930563042985,
+      "knn_shift_ci": [
+        32.431736905838676,
+        32.824656628282064
+      ],
+      "d5_x_mean": 29.962519013654738,
+      "d5_y_mean": 62.576449576697726,
+      "prediction_shift": 0.39939430356025696,
+      "mae_change": 0.11133370257392362
+    },
+    {
+      "modality": "audio",
+      "intervention": "zero",
+      "condition": "zero",
+      "mmd2": 1.453122591236935,
+      "mmd2_ci": [
+        1.4376705626148463,
+        1.4703062951107235
+      ],
+      "knn_shift": 9.27626244943807,
+      "knn_shift_ci": [
+        9.204064917392001,
+        9.350079502743684
+      ],
+      "d5_x_mean": 4.09321799074857,
+      "d5_y_mean": 13.369480440186637,
+      "prediction_shift": 0.4424288868904114,
+      "mae_change": 0.09028168948412073
+    },
+    {
+      "modality": "audio",
+      "intervention": "mean",
+      "condition": "train_mean",
+      "mmd2": 0.061504463918963026,
+      "mmd2_ci": [
+        0.058356685806805655,
+        0.06688474488138269
+      ],
+      "knn_shift": -1.315115920988337,
+      "knn_shift_ci": [
+        -1.3873134530344038,
+        -1.2412988676827206
+      ],
+      "d5_x_mean": 4.09321799074857,
+      "d5_y_mean": 2.7781020697602328,
+      "prediction_shift": 0.06153981387615204,
+      "mae_change": 0.006901848085501783
+    },
+    {
+      "modality": "audio",
+      "intervention": "noise",
+      "condition": "mild",
+      "mmd2": 0.0010597154230924666,
+      "mmd2_ci": [
+        0.0009777339361712767,
+        0.0017175313239704282
+      ],
+      "knn_shift": 0.692141142268505,
+      "knn_shift_ci": [
+        0.6585907485568219,
+        0.7253858074236139
+      ],
+      "d5_x_mean": 4.09321799074857,
+      "d5_y_mean": 4.785359133017075,
+      "prediction_shift": 0.026236368343234062,
+      "mae_change": -0.0010367504078528033
+    },
+    {
+      "modality": "audio",
+      "intervention": "noise",
+      "condition": "medium",
+      "mmd2": 0.033880252785772114,
+      "mmd2_ci": [
+        0.03230840753894568,
+        0.037404684810049806
+      ],
+      "knn_shift": 2.3902047174317826,
+      "knn_shift_ci": [
+        2.3237116515997482,
+        2.461891399302079
+      ],
+      "d5_x_mean": 4.09321799074857,
+      "d5_y_mean": 6.483422708180353,
+      "prediction_shift": 0.04876476898789406,
+      "mae_change": 0.009236068435062205
+    },
+    {
+      "modality": "audio",
+      "intervention": "noise",
+      "condition": "severe",
+      "mmd2": 0.25957085960865284,
+      "mmd2_ci": [
+        0.25227150762113365,
+        0.27223428146435047
+      ],
+      "knn_shift": 6.930547356647476,
+      "knn_shift_ci": [
+        6.79649241432831,
+        7.075551426905944
+      ],
+      "d5_x_mean": 4.09321799074857,
+      "d5_y_mean": 11.023765347396045,
+      "prediction_shift": 0.09577372670173645,
+      "mae_change": 0.007223128216826159
+    },
+    {
+      "modality": "visual",
+      "intervention": "zero",
+      "condition": "zero",
+      "mmd2": 1.5702907141727376,
+      "mmd2_ci": [
+        1.5495503149041856,
+        1.5929068590360234
+      ],
+      "knn_shift": 114.66148728962446,
+      "knn_shift_ci": [
+        114.38709274118028,
+        114.93067653266873
+      ],
+      "d5_x_mean": 11.68514086365473,
+      "d5_y_mean": 126.3466281532792,
+      "prediction_shift": 1.5428541898727417,
+      "mae_change": 0.405280003394255
+    },
+    {
+      "modality": "visual",
+      "intervention": "mean",
+      "condition": "train_mean",
+      "mmd2": 0.09351375205869572,
+      "mmd2_ci": [
+        0.08489140337575193,
+        0.104478469738128
+      ],
+      "knn_shift": -3.1120770431703466,
+      "knn_shift_ci": [
+        -3.386471591614516,
+        -2.842887800126083
+      ],
+      "d5_x_mean": 11.68514086365473,
+      "d5_y_mean": 8.573063820484379,
+      "prediction_shift": 0.19954201579093933,
+      "mae_change": 0.04818126444319667
+    },
+    {
+      "modality": "visual",
+      "intervention": "noise",
+      "condition": "mild",
+      "mmd2": 0.00598684621583101,
+      "mmd2_ci": [
+        0.006066851395600073,
+        0.006893720658107239
+      ],
+      "knn_shift": 6.076410278939103,
+      "knn_shift_ci": [
+        5.984723082706488,
+        6.188469226195879
+      ],
+      "d5_x_mean": 11.68514086365473,
+      "d5_y_mean": 17.76155114259383,
+      "prediction_shift": 0.06190905347466469,
+      "mae_change": 0.005219297599316426
+    },
+    {
+      "modality": "visual",
+      "intervention": "noise",
+      "condition": "medium",
+      "mmd2": 0.08521161649702069,
+      "mmd2_ci": [
+        0.08328070813323503,
+        0.09037254572122971
+      ],
+      "knn_shift": 17.315121375866532,
+      "knn_shift_ci": [
+        17.141247484940415,
+        17.49656272289922
+      ],
+      "d5_x_mean": 11.68514086365473,
+      "d5_y_mean": 29.000262239521255,
+      "prediction_shift": 0.11681073904037476,
+      "mae_change": 0.016770569902704112
+    },
+    {
+      "modality": "visual",
+      "intervention": "noise",
+      "condition": "severe",
+      "mmd2": 0.42185416411755894,
+      "mmd2_ci": [
+        0.40850951172001504,
+        0.4409288983039328
+      ],
+      "knn_shift": 42.5024127096348,
+      "knn_shift_ci": [
+        42.244667730312486,
+        42.75050501749642
+      ],
+      "d5_x_mean": 11.68514086365473,
+      "d5_y_mean": 54.18755357328953,
+      "prediction_shift": 0.2419687956571579,
+      "mae_change": 0.06211275625607117
+    }
+  ],
+  "figures": [
+    "figures/p13_distribution_shift/mmd_by_intervention.png"
+  ]
+}
