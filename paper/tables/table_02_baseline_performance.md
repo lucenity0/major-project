@@ -39,4 +39,4 @@ Values are copied from the owning prompt's `results/` output. Format: mean ± st
   lr 1e-3/1e-4) is selected on validation only.
 - **Selected configurations:**
   - Text: hidden 64, dropout 0.3, lr 1e-4.
-  - Audio: hidden 64, dropout 0.3, lr 0.001.
+  - Audio: hidden 64, dropout 0.3, lr 1e-3.
