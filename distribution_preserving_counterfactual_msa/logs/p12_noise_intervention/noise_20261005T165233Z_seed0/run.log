@@ -1,0 +1,12 @@
+2026-10-05T16:52:33Z INFO run noise_20261005T165233Z_seed0 started: seed 0, device cuda, config sha256 34e11d783a0c, commit 024166497680
+2026-10-05T16:52:33Z INFO P12: 457 test rows, 9 conditions, 5 frozen models
+2026-10-05T16:52:34Z INFO noise  text     mild     pred shift 0.1017 [0.0947, 0.1091] | MAE change +0.0079 [-0.0028, +0.0186]
+2026-10-05T16:52:34Z INFO noise  text     medium   pred shift 0.2016 [0.1875, 0.2154] | MAE change +0.0293 [+0.0111, +0.0492]
+2026-10-05T16:52:34Z INFO noise  text     severe   pred shift 0.3994 [0.3703, 0.4263] | MAE change +0.1113 [+0.0780, +0.1436]
+2026-10-05T16:52:34Z INFO noise  audio    mild     pred shift 0.0262 [0.0244, 0.0281] | MAE change -0.0010 [-0.0039, +0.0018]
+2026-10-05T16:52:34Z INFO noise  audio    medium   pred shift 0.0488 [0.0456, 0.0520] | MAE change +0.0092 [+0.0040, +0.0141]
+2026-10-05T16:52:34Z INFO noise  audio    severe   pred shift 0.0958 [0.0897, 0.1030] | MAE change +0.0072 [-0.0032, +0.0176]
+2026-10-05T16:52:34Z INFO noise  visual   mild     pred shift 0.0619 [0.0575, 0.0660] | MAE change +0.0052 [-0.0015, +0.0120]
+2026-10-05T16:52:34Z INFO noise  visual   medium   pred shift 0.1168 [0.1077, 0.1250] | MAE change +0.0168 [+0.0044, +0.0285]
+2026-10-05T16:52:34Z INFO noise  visual   severe   pred shift 0.2420 [0.2244, 0.2579] | MAE change +0.0621 [+0.0398, +0.0841]
+2026-10-05T16:52:35Z INFO run noise_20261005T165233Z_seed0 completed after 2.0 s

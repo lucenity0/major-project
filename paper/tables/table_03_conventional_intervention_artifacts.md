@@ -14,9 +14,9 @@ Values are copied from the owning prompt's `results/` output. Format: mean ± st
 | Mean | Text | (P13) | 0.375 [0.349, 0.400] | +0.139 [+0.103, +0.173] |
 | Mean | Audio | (P13) | 0.062 [0.057, 0.066] | +0.007 [+0.000, +0.013] |
 | Mean | Visual | (P13) | 0.200 [0.185, 0.214] | +0.048 [+0.028, +0.070] |
-| Noise | Text |  |  |  |
-| Noise | Audio |  |  |  |
-| Noise | Visual |  |  |  |
+| Noise | Text | (P13) | 0.202 [0.187, 0.215] | +0.029 [+0.011, +0.049] |
+| Noise | Audio | (P13) | 0.049 [0.046, 0.052] | +0.009 [+0.004, +0.014] |
+| Noise | Visual | (P13) | 0.117 [0.108, 0.125] | +0.017 [+0.004, +0.028] |
 
 ## Notes
 
@@ -28,4 +28,8 @@ Values are copied from the owning prompt's `results/` output. Format: mean ± st
   - **Format:** estimate [95% bootstrap CI, 1,000 resamples].
   - **Noise rows** show the medium severity (s = 1.0 × training std).
   - **Distribution shift** is filled by P13.
+- **Noise, all severities** (prediction shift, then MAE change, primary model):
+  - text: mild 0.102 / +0.008; medium 0.202 / +0.029; severe 0.399 / +0.111
+  - audio: mild 0.026 / -0.001; medium 0.049 / +0.009; severe 0.096 / +0.007
+  - visual: mild 0.062 / +0.005; medium 0.117 / +0.017; severe 0.242 / +0.062
 - These are prediction changes under intervention, not causal effects (SR4).

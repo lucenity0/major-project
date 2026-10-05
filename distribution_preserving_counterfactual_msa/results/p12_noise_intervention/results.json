@@ -1,0 +1,587 @@
+{
+  "prompt": "P12",
+  "title": "Noise intervention",
+  "intervention": "noise",
+  "run_id": "noise_20261005T165233Z_seed0",
+  "run_dir": "logs/p12_noise_intervention/noise_20261005T165233Z_seed0",
+  "git_commit": "024166497680f391a59c3d62862f46b5b05612a7",
+  "spec": "interventions/CONVENTIONAL_SPEC.md",
+  "frozen_record": "frozen_baseline.json",
+  "primary_seed": 0,
+  "test_rows": 457,
+  "bootstrap_resamples": 1000,
+  "metadata": {
+    "scale_rule": "s x training std per dimension (features/normalization_train.json)",
+    "conditions": [
+      {
+        "modality": "text",
+        "severity": "mild",
+        "s": 0.5,
+        "rng_seed": 2130464888,
+        "noise_std_range": [
+          0.10055891619245967,
+          0.7753851576057911
+        ],
+        "noise_std_mean": 0.14810603410704296
+      },
+      {
+        "modality": "text",
+        "severity": "medium",
+        "s": 1.0,
+        "rng_seed": 695250306,
+        "noise_std_range": [
+          0.20111783238491934,
+          1.5507703152115822
+        ],
+        "noise_std_mean": 0.2962120682140859
+      },
+      {
+        "modality": "text",
+        "severity": "severe",
+        "s": 2.0,
+        "rng_seed": 2733145138,
+        "noise_std_range": [
+          0.4022356647698387,
+          3.1015406304231643
+        ],
+        "noise_std_mean": 0.5924241364281718
+      },
+      {
+        "modality": "audio",
+        "severity": "mild",
+        "s": 0.5,
+        "rng_seed": 2601577935,
+        "noise_std_range": [
+          0.01726253110226681,
+          44.67079232197851
+        ],
+        "noise_std_mean": 4.11949294990344
+      },
+      {
+        "modality": "audio",
+        "severity": "medium",
+        "s": 1.0,
+        "rng_seed": 134453247,
+        "noise_std_range": [
+          0.03452506220453362,
+          89.34158464395702
+        ],
+        "noise_std_mean": 8.23898589980688
+      },
+      {
+        "modality": "audio",
+        "severity": "severe",
+        "s": 2.0,
+        "rng_seed": 2978846523,
+        "noise_std_range": [
+          0.06905012440906724,
+          178.68316928791404
+        ],
+        "noise_std_mean": 16.47797179961376
+      },
+      {
+        "modality": "visual",
+        "severity": "mild",
+        "s": 0.5,
+        "rng_seed": 2549189498,
+        "noise_std_range": [
+          0.01579124711073467,
+          21.33521599813848
+        ],
+        "noise_std_mean": 9.297559256565822
+      },
+      {
+        "modality": "visual",
+        "severity": "medium",
+        "s": 1.0,
+        "rng_seed": 171868008,
+        "noise_std_range": [
+          0.03158249422146934,
+          42.67043199627696
+        ],
+        "noise_std_mean": 18.595118513131645
+      },
+      {
+        "modality": "visual",
+        "severity": "severe",
+        "s": 2.0,
+        "rng_seed": 809372882,
+        "noise_std_range": [
+          0.06316498844293868,
+          85.34086399255392
+        ],
+        "noise_std_mean": 37.19023702626329
+      }
+    ]
+  },
+  "conditions": [
+    {
+      "intervention": "noise",
+      "modality": "text",
+      "condition": "mild",
+      "primary": {
+        "prediction_shift": 0.10165444016456604,
+        "mae_change": 0.007855165517467119,
+        "mae_original": 0.39196166370789515,
+        "mae_intervened": 0.39981682922536227,
+        "pearson_intervened": 0.6615141410261314
+      },
+      "primary_ci95": {
+        "prediction_shift": [
+          0.09468372166156769,
+          0.10906649380922318
+        ],
+        "mae_change": [
+          -0.0028392127343133504,
+          0.01863889120131959
+        ]
+      },
+      "seeds_mean": {
+        "prediction_shift": 0.10269339978694916,
+        "mae_change": 0.0030471976378553555
+      },
+      "seeds_std": {
+        "prediction_shift": 0.00826466026419713,
+        "mae_change": 0.004335025531490234
+      },
+      "per_seed": {
+        "0": {
+          "prediction_shift": 0.10165444016456604,
+          "mae_change": 0.007855165517467119
+        },
+        "1": {
+          "prediction_shift": 0.11289317160844803,
+          "mae_change": 0.00068560229121204
+        },
+        "2": {
+          "prediction_shift": 0.09033403545618057,
+          "mae_change": -0.0027770004954588475
+        },
+        "3": {
+          "prediction_shift": 0.10203055292367935,
+          "mae_change": 0.0028854401631350076
+        },
+        "4": {
+          "prediction_shift": 0.1065547987818718,
+          "mae_change": 0.0065867807129214575
+        }
+      }
+    },
+    {
+      "intervention": "noise",
+      "modality": "text",
+      "condition": "medium",
+      "primary": {
+        "prediction_shift": 0.20159153640270233,
+        "mae_change": 0.02929874470526724,
+        "mae_original": 0.39196166370789515,
+        "mae_intervened": 0.42126040841316237,
+        "pearson_intervened": 0.6218245609263983
+      },
+      "primary_ci95": {
+        "prediction_shift": [
+          0.18749116361141205,
+          0.21542677283287048
+        ],
+        "mae_change": [
+          0.011058597904069583,
+          0.049179531355129646
+        ]
+      },
+      "seeds_mean": {
+        "prediction_shift": 0.19691432416439056,
+        "mae_change": 0.028739546114493253
+      },
+      "seeds_std": {
+        "prediction_shift": 0.015932301078248945,
+        "mae_change": 0.00710066380093697
+      },
+      "per_seed": {
+        "0": {
+          "prediction_shift": 0.20159153640270233,
+          "mae_change": 0.02929874470526724
+        },
+        "1": {
+          "prediction_shift": 0.21488118171691895,
+          "mae_change": 0.03871140160987101
+        },
+        "2": {
+          "prediction_shift": 0.17152458429336548,
+          "mae_change": 0.019054834472109244
+        },
+        "3": {
+          "prediction_shift": 0.19495096802711487,
+          "mae_change": 0.030288089021094776
+        },
+        "4": {
+          "prediction_shift": 0.2016233503818512,
+          "mae_change": 0.026344660764123996
+        }
+      }
+    },
+    {
+      "intervention": "noise",
+      "modality": "text",
+      "condition": "severe",
+      "primary": {
+        "prediction_shift": 0.39939430356025696,
+        "mae_change": 0.11133370257392362,
+        "mae_original": 0.39196166370789515,
+        "mae_intervened": 0.5032953662818188,
+        "pearson_intervened": 0.5025331114625848
+      },
+      "primary_ci95": {
+        "prediction_shift": [
+          0.37026822566986084,
+          0.4262729585170746
+        ],
+        "mae_change": [
+          0.0779977963137475,
+          0.14361371727348496
+        ]
+      },
+      "seeds_mean": {
+        "prediction_shift": 0.39282500743865967,
+        "mae_change": 0.09720693995837831
+      },
+      "seeds_std": {
+        "prediction_shift": 0.03676194665575252,
+        "mae_change": 0.015043775768690093
+      },
+      "per_seed": {
+        "0": {
+          "prediction_shift": 0.39939430356025696,
+          "mae_change": 0.11133370257392362
+        },
+        "1": {
+          "prediction_shift": 0.430814266204834,
+          "mae_change": 0.09886184954441089
+        },
+        "2": {
+          "prediction_shift": 0.3317576050758362,
+          "mae_change": 0.07247064309255821
+        },
+        "3": {
+          "prediction_shift": 0.40627196431159973,
+          "mae_change": 0.09663551107570692
+        },
+        "4": {
+          "prediction_shift": 0.3958868980407715,
+          "mae_change": 0.10673299350529192
+        }
+      }
+    },
+    {
+      "intervention": "noise",
+      "modality": "audio",
+      "condition": "mild",
+      "primary": {
+        "prediction_shift": 0.026236368343234062,
+        "mae_change": -0.0010367504078528033,
+        "mae_original": 0.39196166370789515,
+        "mae_intervened": 0.39092491330004236,
+        "pearson_intervened": 0.6818622360433483
+      },
+      "primary_ci95": {
+        "prediction_shift": [
+          0.024440843611955643,
+          0.0280755627900362
+        ],
+        "mae_change": [
+          -0.0039051431688506577,
+          0.0018216349918566462
+        ]
+      },
+      "seeds_mean": {
+        "prediction_shift": 0.027266738563776018,
+        "mae_change": -0.000979596178823801
+      },
+      "seeds_std": {
+        "prediction_shift": 0.003769839878538721,
+        "mae_change": 0.0005512555068214657
+      },
+      "per_seed": {
+        "0": {
+          "prediction_shift": 0.026236368343234062,
+          "mae_change": -0.0010367504078528033
+        },
+        "1": {
+          "prediction_shift": 0.030536163598299026,
+          "mae_change": -0.000654165317962676
+        },
+        "2": {
+          "prediction_shift": 0.02166910655796528,
+          "mae_change": -0.0008951877347750002
+        },
+        "3": {
+          "prediction_shift": 0.026930777356028557,
+          "mae_change": -0.00043585520865358987
+        },
+        "4": {
+          "prediction_shift": 0.030961276963353157,
+          "mae_change": -0.0018760222248749348
+        }
+      }
+    },
+    {
+      "intervention": "noise",
+      "modality": "audio",
+      "condition": "medium",
+      "primary": {
+        "prediction_shift": 0.04876476898789406,
+        "mae_change": 0.009236068435062205,
+        "mae_original": 0.39196166370789515,
+        "mae_intervened": 0.40119773214295734,
+        "pearson_intervened": 0.6654404426120168
+      },
+      "primary_ci95": {
+        "prediction_shift": [
+          0.04564299061894417,
+          0.05195670202374458
+        ],
+        "mae_change": [
+          0.004046220510456246,
+          0.0140827374575411
+        ]
+      },
+      "seeds_mean": {
+        "prediction_shift": 0.04876235723495483,
+        "mae_change": 0.006863249919379305
+      },
+      "seeds_std": {
+        "prediction_shift": 0.007197788797511075,
+        "mae_change": 0.002245393376822422
+      },
+      "per_seed": {
+        "0": {
+          "prediction_shift": 0.04876476898789406,
+          "mae_change": 0.009236068435062205
+        },
+        "1": {
+          "prediction_shift": 0.052096523344516754,
+          "mae_change": 0.004521577140108501
+        },
+        "2": {
+          "prediction_shift": 0.037261512130498886,
+          "mae_change": 0.005513400267361291
+        },
+        "3": {
+          "prediction_shift": 0.04893815517425537,
+          "mae_change": 0.005739082538683775
+        },
+        "4": {
+          "prediction_shift": 0.0567508265376091,
+          "mae_change": 0.009306121215680757
+        }
+      }
+    },
+    {
+      "intervention": "noise",
+      "modality": "audio",
+      "condition": "severe",
+      "primary": {
+        "prediction_shift": 0.09577372670173645,
+        "mae_change": 0.007223128216826159,
+        "mae_original": 0.39196166370789515,
+        "mae_intervened": 0.39918479192472134,
+        "pearson_intervened": 0.6634648482464193
+      },
+      "primary_ci95": {
+        "prediction_shift": [
+          0.08970022201538086,
+          0.10295694321393967
+        ],
+        "mae_change": [
+          -0.003220929946542538,
+          0.01757914848142676
+        ]
+      },
+      "seeds_mean": {
+        "prediction_shift": 0.09848807603120804,
+        "mae_change": 0.00991957381873084
+      },
+      "seeds_std": {
+        "prediction_shift": 0.013328908107422587,
+        "mae_change": 0.0037902644867565914
+      },
+      "per_seed": {
+        "0": {
+          "prediction_shift": 0.09577372670173645,
+          "mae_change": 0.007223128216826159
+        },
+        "1": {
+          "prediction_shift": 0.11037266999483109,
+          "mae_change": 0.013202494475786742
+        },
+        "2": {
+          "prediction_shift": 0.07771016657352448,
+          "mae_change": 0.009499758469751941
+        },
+        "3": {
+          "prediction_shift": 0.0986822098493576,
+          "mae_change": 0.005407592933013612
+        },
+        "4": {
+          "prediction_shift": 0.10990160703659058,
+          "mae_change": 0.01426489499827574
+        }
+      }
+    },
+    {
+      "intervention": "noise",
+      "modality": "visual",
+      "condition": "mild",
+      "primary": {
+        "prediction_shift": 0.06190905347466469,
+        "mae_change": 0.005219297599316426,
+        "mae_original": 0.39196166370789515,
+        "mae_intervened": 0.39718096130721153,
+        "pearson_intervened": 0.6695571064941699
+      },
+      "primary_ci95": {
+        "prediction_shift": [
+          0.05753296613693237,
+          0.06602384895086288
+        ],
+        "mae_change": [
+          -0.0014746916144719464,
+          0.011951732622475833
+        ]
+      },
+      "seeds_mean": {
+        "prediction_shift": 0.06378385797142982,
+        "mae_change": 0.004824648082451956
+      },
+      "seeds_std": {
+        "prediction_shift": 0.003416138871515568,
+        "mae_change": 0.0019146416296450897
+      },
+      "per_seed": {
+        "0": {
+          "prediction_shift": 0.06190905347466469,
+          "mae_change": 0.005219297599316426
+        },
+        "1": {
+          "prediction_shift": 0.06751400977373123,
+          "mae_change": 0.007711537337211863
+        },
+        "2": {
+          "prediction_shift": 0.059550732374191284,
+          "mae_change": 0.0038430645817348692
+        },
+        "3": {
+          "prediction_shift": 0.06291060894727707,
+          "mae_change": 0.002542166765656982
+        },
+        "4": {
+          "prediction_shift": 0.06703488528728485,
+          "mae_change": 0.00480717412833964
+        }
+      }
+    },
+    {
+      "intervention": "noise",
+      "modality": "visual",
+      "condition": "medium",
+      "primary": {
+        "prediction_shift": 0.11681073904037476,
+        "mae_change": 0.016770569902704112,
+        "mae_original": 0.39196166370789515,
+        "mae_intervened": 0.4087322336105993,
+        "pearson_intervened": 0.6538220974521615
+      },
+      "primary_ci95": {
+        "prediction_shift": [
+          0.1076785996556282,
+          0.1250068098306656
+        ],
+        "mae_change": [
+          0.004397153903361351,
+          0.02846903919407393
+        ]
+      },
+      "seeds_mean": {
+        "prediction_shift": 0.11987667232751846,
+        "mae_change": 0.015139696465018542
+      },
+      "seeds_std": {
+        "prediction_shift": 0.007794162841607313,
+        "mae_change": 0.00576014679121491
+      },
+      "per_seed": {
+        "0": {
+          "prediction_shift": 0.11681073904037476,
+          "mae_change": 0.016770569902704112
+        },
+        "1": {
+          "prediction_shift": 0.1266506016254425,
+          "mae_change": 0.019673909827316875
+        },
+        "2": {
+          "prediction_shift": 0.11079242825508118,
+          "mae_change": 0.007135989173790298
+        },
+        "3": {
+          "prediction_shift": 0.11582928150892258,
+          "mae_change": 0.020736010675878963
+        },
+        "4": {
+          "prediction_shift": 0.1293003112077713,
+          "mae_change": 0.01138200274540246
+        }
+      }
+    },
+    {
+      "intervention": "noise",
+      "modality": "visual",
+      "condition": "severe",
+      "primary": {
+        "prediction_shift": 0.2419687956571579,
+        "mae_change": 0.06211275625607117,
+        "mae_original": 0.39196166370789515,
+        "mae_intervened": 0.45407441996396636,
+        "pearson_intervened": 0.5669050830881158
+      },
+      "primary_ci95": {
+        "prediction_shift": [
+          0.2244451940059662,
+          0.25787755846977234
+        ],
+        "mae_change": [
+          0.039819728322184486,
+          0.0841344734687456
+        ]
+      },
+      "seeds_mean": {
+        "prediction_shift": 0.25011421740055084,
+        "mae_change": 0.05460878398945999
+      },
+      "seeds_std": {
+        "prediction_shift": 0.009419533683659526,
+        "mae_change": 0.006392825982610307
+      },
+      "per_seed": {
+        "0": {
+          "prediction_shift": 0.2419687956571579,
+          "mae_change": 0.06211275625607117
+        },
+        "1": {
+          "prediction_shift": 0.2542480528354645,
+          "mae_change": 0.05159391281836925
+        },
+        "2": {
+          "prediction_shift": 0.2456514835357666,
+          "mae_change": 0.04921627811093038
+        },
+        "3": {
+          "prediction_shift": 0.2439674735069275,
+          "mae_change": 0.049204435729354415
+        },
+        "4": {
+          "prediction_shift": 0.26473528146743774,
+          "mae_change": 0.06091653703257474
+        }
+      }
+    }
+  ]
+}
