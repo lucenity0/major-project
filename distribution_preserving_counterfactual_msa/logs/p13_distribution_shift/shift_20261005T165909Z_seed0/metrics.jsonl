@@ -1,0 +1,15 @@
+{"time": "2026-10-05T16:59:22Z", "step": null, "modality": "text", "intervention": "zero", "condition": "zero", "mmd2": 0.4836193496618393, "knn_shift": 5.6414403944763585}
+{"time": "2026-10-05T16:59:25Z", "step": null, "modality": "text", "intervention": "mean", "condition": "train_mean", "mmd2": 0.05301111086420418, "knn_shift": -10.327116167140689}
+{"time": "2026-10-05T16:59:27Z", "step": null, "modality": "text", "intervention": "noise", "condition": "mild", "mmd2": 0.0006400353770663614, "knn_shift": 3.002544920096357}
+{"time": "2026-10-05T16:59:30Z", "step": null, "modality": "text", "intervention": "noise", "condition": "medium", "mmd2": 0.02940408841392439, "knn_shift": 10.761012013152097}
+{"time": "2026-10-05T16:59:33Z", "step": null, "modality": "text", "intervention": "noise", "condition": "severe", "mmd2": 0.24528562946768295, "knn_shift": 32.613930563042985}
+{"time": "2026-10-05T16:59:36Z", "step": null, "modality": "audio", "intervention": "zero", "condition": "zero", "mmd2": 1.453122591236935, "knn_shift": 9.27626244943807}
+{"time": "2026-10-05T16:59:39Z", "step": null, "modality": "audio", "intervention": "mean", "condition": "train_mean", "mmd2": 0.061504463918963026, "knn_shift": -1.315115920988337}
+{"time": "2026-10-05T16:59:41Z", "step": null, "modality": "audio", "intervention": "noise", "condition": "mild", "mmd2": 0.0010597154230924666, "knn_shift": 0.692141142268505}
+{"time": "2026-10-05T16:59:44Z", "step": null, "modality": "audio", "intervention": "noise", "condition": "medium", "mmd2": 0.033880252785772114, "knn_shift": 2.3902047174317826}
+{"time": "2026-10-05T16:59:47Z", "step": null, "modality": "audio", "intervention": "noise", "condition": "severe", "mmd2": 0.25957085960865284, "knn_shift": 6.930547356647476}
+{"time": "2026-10-05T16:59:50Z", "step": null, "modality": "visual", "intervention": "zero", "condition": "zero", "mmd2": 1.5702907141727376, "knn_shift": 114.66148728962446}
+{"time": "2026-10-05T16:59:53Z", "step": null, "modality": "visual", "intervention": "mean", "condition": "train_mean", "mmd2": 0.09351375205869572, "knn_shift": -3.1120770431703466}
+{"time": "2026-10-05T16:59:56Z", "step": null, "modality": "visual", "intervention": "noise", "condition": "mild", "mmd2": 0.00598684621583101, "knn_shift": 6.076410278939103}
+{"time": "2026-10-05T16:59:59Z", "step": null, "modality": "visual", "intervention": "noise", "condition": "medium", "mmd2": 0.08521161649702069, "knn_shift": 17.315121375866532}
+{"time": "2026-10-05T17:00:02Z", "step": null, "modality": "visual", "intervention": "noise", "condition": "severe", "mmd2": 0.42185416411755894, "knn_shift": 42.5024127096348}
