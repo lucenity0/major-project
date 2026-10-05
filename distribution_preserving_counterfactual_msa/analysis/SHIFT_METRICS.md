@@ -56,3 +56,11 @@ here is mean d_5(test) − mean d_5(valid).
 
 These metrics measure how far an intervention moves a representation from the data distribution. Lower shift does
 **not** by itself show better attribution (protocol Prompt 13).
+
+## Amendment (P14, committed before any shift of the proposed intervention was computed)
+
+When an intervened representation is **identical to a training row**, as in the proposed counterfactual
+replacement, which reuses training representations, that row is excluded from its own neighbour set when computing
+d_5. The 5 nearest *other* training rows are used. Without this, a replacement would score distance 0 to itself.
+That would measure membership in the training set, not typicality. Everything else is unchanged, and P13's numbers
+are unaffected, because no conventional intervention reproduces a training row.

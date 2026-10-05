@@ -130,3 +130,73 @@ manifest.
   text, and the official transcript.
 - **Contact sheet.** Frames at 25%, 50% and 75% of each clip go on a contact sheet, which Claude inspects visually.
   The observation (face visible or not) is recorded but does not change the gate outcome.
+
+---
+
+## Gates G1–G3 (P16–P18): pre-registered in P14
+
+Written on 2026-10-05, before any proposed-intervention result on the test set existed. The only evidence seen was
+the training/validation selection evidence (`results/p14_candidate_replacements/spec_evidence.json`) and the P13
+conventional-intervention shifts.
+
+### Common rules
+
+- **Interventions:**
+  - proposed = `interventions/CANDIDATE_SPEC.md`
+  - conventional = `interventions/CONVENTIONAL_SPEC.md`; the noise reference is **medium** severity
+  - random replacement = CANDIDATE_SPEC §7
+- **Samples:** the 457 test rows; the proposed and random interventions are evaluated where a candidate exists.
+- **Uncertainty:** paired bootstrap with 1,000 resamples of test rows. The same resampled rows are used for every
+  intervention compared. RNG: `derive_seed(0, "bootstrap", "P16" | "P17" | "P18")`.
+- **"Significantly lower/higher":** the 95% percentile CI of the paired difference lies entirely below/above 0.
+- **Outcomes:** each gate's outcome is PASS, FAIL or NEEDS-JUDGEMENT exactly as defined below. On FAIL or
+  NEEDS-JUDGEMENT, take the BLOCKED path.
+
+### G1 (P16): does the proposed intervention reduce distribution shift?
+
+- **Metrics:** the P13 metrics (`analysis/SHIFT_METRICS.md`, including the amendment above), per modality.
+- **Primary:** Δ = MMD²(proposed) − MMD²(conventional), for conventional ∈ {zero, mean, noise-medium}. That is
+  3 modalities × 3 comparisons = 9 paired differences.
+- **Outcome:**
+  - **PASS:** all 9 differences are significantly < 0, **and** the secondary k-NN distance shift of the proposed
+    intervention is not significantly higher than zero masking or noise-medium in any modality. Mean replacement is
+    excluded from the secondary comparison, because its k-NN shift is negative by construction (P13).
+  - **FAIL:** any of the 9 differences is significantly > 0.
+  - **NEEDS-JUDGEMENT:** anything else.
+
+### G2 (P17): does it change the target attribute with limited non-target drift?
+
+CH-SIMS unimodal annotations are used as semantic supervision, not causal ground truth (SR5). For target m, over
+test rows with a candidate c:
+- TargetChange_m = mean |l_m(c) − l_m(x)|
+- Drift_{m,k} = mean |l_k(c) − l_k(x)|, for k ≠ m
+
+The same quantities for the random replacement are TargetChange^rand and Drift^rand.
+
+For every m:
+- **(a)** TargetChange_m − TargetChange_m^rand is significantly > 0
+- **(b)** for each k ≠ m, Drift_{m,k} − Drift_{m,k}^rand is significantly < 0
+- **(c)** for each k ≠ m, TargetChange_m − Drift_{m,k} is significantly > 0
+
+Outcome:
+- **PASS:** (a), (b) and (c) hold for all three target modalities.
+- **FAIL:** for any m, (a) is significantly < 0, (b) is significantly > 0, or (c) is significantly < 0.
+- **NEEDS-JUDGEMENT:** anything else.
+
+The sign-flip rate of l_m is reported alongside, descriptively.
+
+### G3 (P18): is cross-modal leakage acceptably small?
+
+- **Probes:** frozen cross-modal probes p_{m→k} (k ≠ m), each a ridge regression from z_m to l_k. They are fitted on
+  the training rows only, with alpha by validation MSE over {0.1, 1, 10, 100, 1000, 10000}.
+- **Leakage:** Leakage_{m→k} = the mean over test rows of |p_{m→k}(z_m(c)) − p_{m→k}(z_m(x))|. This is the change in
+  modality-k-associated information carried by the replaced representation. The random replacement gives
+  Leakage^rand.
+
+Outcome:
+- **PASS:** for all 6 pairs (m, k ≠ m), Leakage_{m→k} − Leakage_{m→k}^rand is significantly < 0.
+- **FAIL:** any of the 6 differences is significantly > 0.
+- **NEEDS-JUDGEMENT:** anything else.
+
+Leakage of the conventional interventions is reported descriptively. Own-modality probes p_{m→m} are not used in
+G3, because selection relies on the same kind of probe, which would make that measure circular.
