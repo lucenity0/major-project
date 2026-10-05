@@ -1,0 +1,6 @@
+2026-10-05T16:50:10Z INFO run mean_20261005T165010Z_seed0 started: seed 0, device cuda, config sha256 34e11d783a0c, commit c59391ed252b
+2026-10-05T16:50:11Z INFO P11: 457 test rows, 3 conditions, 5 frozen models
+2026-10-05T16:50:11Z INFO mean   text     train_mean pred shift 0.3746 [0.3494, 0.3997] | MAE change +0.1385 [+0.1026, +0.1726]
+2026-10-05T16:50:11Z INFO mean   audio    train_mean pred shift 0.0615 [0.0569, 0.0662] | MAE change +0.0069 [+0.0004, +0.0133]
+2026-10-05T16:50:11Z INFO mean   visual   train_mean pred shift 0.1995 [0.1847, 0.2143] | MAE change +0.0482 [+0.0278, +0.0698]
+2026-10-05T16:50:11Z INFO run mean_20261005T165010Z_seed0 completed after 1.5 s

@@ -1,0 +1,184 @@
+{
+  "prompt": "P11",
+  "title": "Mean replacement",
+  "intervention": "mean",
+  "run_id": "mean_20261005T165010Z_seed0",
+  "run_dir": "logs/p11_mean_replacement/mean_20261005T165010Z_seed0",
+  "git_commit": "c59391ed252b84474652cd1a2c551da289df5a19",
+  "spec": "interventions/CONVENTIONAL_SPEC.md",
+  "frozen_record": "frozen_baseline.json",
+  "primary_seed": 0,
+  "test_rows": 457,
+  "bootstrap_resamples": 1000,
+  "metadata": {
+    "train_means": {
+      "path": "results/p11_mean_replacement/train_means.json",
+      "sha256": "ec8b6106d4abdaa571fb8cac6f6be83ebf6b2a355fd99ee53b9894b368c35447",
+      "rows": 1367,
+      "dims": {
+        "text": 768,
+        "audio": 33,
+        "visual": 706
+      },
+      "matches_frozen_normalization_mean": true
+    }
+  },
+  "conditions": [
+    {
+      "intervention": "mean",
+      "modality": "text",
+      "condition": "train_mean",
+      "primary": {
+        "prediction_shift": 0.37462037801742554,
+        "mae_change": 0.13851520898109976,
+        "mae_original": 0.39196166370789515,
+        "mae_intervened": 0.5304768726889949,
+        "pearson_intervened": 0.4467630471873645
+      },
+      "primary_ci95": {
+        "prediction_shift": [
+          0.3493606746196747,
+          0.3996661901473999
+        ],
+        "mae_change": [
+          0.10256996078536942,
+          0.1726199324014933
+        ]
+      },
+      "seeds_mean": {
+        "prediction_shift": 0.37747716903686523,
+        "mae_change": 0.134317617902789
+      },
+      "seeds_std": {
+        "prediction_shift": 0.015506125321104585,
+        "mae_change": 0.007710002586857257
+      },
+      "per_seed": {
+        "0": {
+          "prediction_shift": 0.37462037801742554,
+          "mae_change": 0.13851520898109976
+        },
+        "1": {
+          "prediction_shift": 0.3888643980026245,
+          "mae_change": 0.1362245219443768
+        },
+        "2": {
+          "prediction_shift": 0.3700987696647644,
+          "mae_change": 0.13758690951053762
+        },
+        "3": {
+          "prediction_shift": 0.39650759100914,
+          "mae_change": 0.13862789907458054
+        },
+        "4": {
+          "prediction_shift": 0.3572947084903717,
+          "mae_change": 0.12063355000335031
+        }
+      }
+    },
+    {
+      "intervention": "mean",
+      "modality": "audio",
+      "condition": "train_mean",
+      "primary": {
+        "prediction_shift": 0.06153981387615204,
+        "mae_change": 0.006901848085501783,
+        "mae_original": 0.39196166370789515,
+        "mae_intervened": 0.3988635117933969,
+        "pearson_intervened": 0.6748748560633167
+      },
+      "primary_ci95": {
+        "prediction_shift": [
+          0.05691720172762871,
+          0.0662178322672844
+        ],
+        "mae_change": [
+          0.0003783328953673916,
+          0.013334103660389
+        ]
+      },
+      "seeds_mean": {
+        "prediction_shift": 0.060339579731225966,
+        "mae_change": 0.00748717960956582
+      },
+      "seeds_std": {
+        "prediction_shift": 0.007876685830838153,
+        "mae_change": 0.0025157962449876073
+      },
+      "per_seed": {
+        "0": {
+          "prediction_shift": 0.06153981387615204,
+          "mae_change": 0.006901848085501783
+        },
+        "1": {
+          "prediction_shift": 0.06350205093622208,
+          "mae_change": 0.008182092777227154
+        },
+        "2": {
+          "prediction_shift": 0.047668490558862686,
+          "mae_change": 0.003482677374255214
+        },
+        "3": {
+          "prediction_shift": 0.05993001163005829,
+          "mae_change": 0.010094247486124416
+        },
+        "4": {
+          "prediction_shift": 0.06905753165483475,
+          "mae_change": 0.008775032324720527
+        }
+      }
+    },
+    {
+      "intervention": "mean",
+      "modality": "visual",
+      "condition": "train_mean",
+      "primary": {
+        "prediction_shift": 0.19954201579093933,
+        "mae_change": 0.04818126444319667,
+        "mae_original": 0.39196166370789515,
+        "mae_intervened": 0.4401429281510918,
+        "pearson_intervened": 0.5889109941542048
+      },
+      "primary_ci95": {
+        "prediction_shift": [
+          0.18473272025585175,
+          0.21433165669441223
+        ],
+        "mae_change": [
+          0.02779747042513536,
+          0.06977467073547435
+        ]
+      },
+      "seeds_mean": {
+        "prediction_shift": 0.21556356251239778,
+        "mae_change": 0.05243008580393029
+      },
+      "seeds_std": {
+        "prediction_shift": 0.015330716109399414,
+        "mae_change": 0.007356990092335263
+      },
+      "per_seed": {
+        "0": {
+          "prediction_shift": 0.19954201579093933,
+          "mae_change": 0.04818126444319667
+        },
+        "1": {
+          "prediction_shift": 0.20500704646110535,
+          "mae_change": 0.05297818865700415
+        },
+        "2": {
+          "prediction_shift": 0.21133965253829956,
+          "mae_change": 0.06160926859361207
+        },
+        "3": {
+          "prediction_shift": 0.23728005588054657,
+          "mae_change": 0.04265934845241076
+        },
+        "4": {
+          "prediction_shift": 0.22464904189109802,
+          "mae_change": 0.05672235887342783
+        }
+      }
+    }
+  ]
+}

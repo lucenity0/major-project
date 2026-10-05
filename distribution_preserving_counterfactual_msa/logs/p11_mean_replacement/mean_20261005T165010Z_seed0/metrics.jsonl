@@ -1,0 +1,3 @@
+{"time": "2026-10-05T16:50:11Z", "step": null, "modality": "text", "condition": "train_mean", "prediction_shift": 0.37462037801742554, "mae_change": 0.13851520898109976}
+{"time": "2026-10-05T16:50:11Z", "step": null, "modality": "audio", "condition": "train_mean", "prediction_shift": 0.06153981387615204, "mae_change": 0.006901848085501783}
+{"time": "2026-10-05T16:50:11Z", "step": null, "modality": "visual", "condition": "train_mean", "prediction_shift": 0.19954201579093933, "mae_change": 0.04818126444319667}
