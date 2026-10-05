@@ -25,4 +25,12 @@ Values are copied from the owning prompt's `results/` output. Format: mean ± st
   is dominated by the landmark-coordinate dimensions, which are in pixels.
 - **Missing** = a modality with no valid time step: none. 28 samples (train 14, valid 11, test 3) have degenerate
   visual sequences (≤ 2 distinct frames). They are flagged in `features/manifest.csv` but not counted as missing.
-- **Descriptive quality checks** (distributions, outliers) are added by P04.
+- **Descriptive quality checks** (P04, `results/p04_feature_quality/`, training statistics). Nothing was changed as
+  a result.
+  - **Text and audio** are well behaved: no strongly non-normal dimension, and no redundant pair (|r| > 0.95).
+    Samples with any |z| > 5: text 0.8–1.1%, audio 0–0.2%.
+  - **Visual** is highly redundant: 8 principal components give 90% of the variance, and 17,492 of 248,865 dimension
+    pairs have |r| > 0.95, consistent with landmark coordinates. It is heavy-tailed: 282 dimensions have
+    |skew| > 2, and 6.3–7.9% of samples have some |z| > 5.
+  - **The 28 degenerate visual sequences** all lie in the outlying tail of the visual PCA.
+  - **Validation and test resemble train:** no dimension in any modality has |standardized mean difference| > 0.2.

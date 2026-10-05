@@ -1,0 +1,5 @@
+2026-10-05T16:03:13Z INFO run quality_20261005T160313Z_seed0 started: seed 0, device cuda, config sha256 1b1762dac96d, commit 31e77211f5a3
+2026-10-05T16:03:20Z INFO text   PCA90 229 | outliers>5 train/valid/test [11, 5, 5] | test dims |SMD|>0.2: 0
+2026-10-05T16:03:20Z INFO audio  PCA90  19 | outliers>5 train/valid/test [2, 0, 1] | test dims |SMD|>0.2: 0
+2026-10-05T16:03:20Z INFO visual PCA90   8 | outliers>5 train/valid/test [99, 36, 29] | test dims |SMD|>0.2: 0
+2026-10-05T16:03:20Z INFO run quality_20261005T160313Z_seed0 completed after 7.0 s
