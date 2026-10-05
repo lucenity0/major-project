@@ -10,7 +10,7 @@ Values are copied from the owning prompt's `results/` output. Format: mean ± st
 
 | **Model** | **MAE ↓** | **Pearson ↑** | **CI** | **Seed Std** |
 |-----------|-----------|---------------|--------|--------------|
-| Text      |           |               |        |              |
+| Text      | 0.450 ± 0.005 | 0.573 ± 0.011 | MAE [0.420, 0.482]; r [0.505, 0.630] | MAE 0.005; r 0.011 |
 | Audio     |           |               |        |              |
 | Visual    |           |               |        |              |
 
@@ -18,11 +18,24 @@ Values are copied from the owning prompt's `results/` output. Format: mean ± st
 
 | **Model** | **MAE ↓** | **Pearson ↑** | **Acc-2** | **F1** |
 |-----------|-----------|---------------|-----------|--------|
-| Text      |           |               |           |        |
+| Text      | 0.450 ± 0.005 | 0.573 ± 0.011 | 0.754 ± 0.007 | 0.756 ± 0.007 |
 | Audio     |           |               |           |        |
 | Visual    |           |               |           |        |
 | T+A+V     |           |               |           |        |
 
 ## Notes
 
-_Definitions, normalizations and caveats go here._
+- **Format:** test-set mean ± std over the 5 seeds (0–4) of the configuration selected on validation MAE. CI = 95%
+  bootstrap interval (1,000 resamples of test samples) of the seed-averaged metric. Seed Std = std of the per-seed
+  test metric.
+- **Target:** the CH-SIMS multimodal label M for every model, unimodal ones included, so all rows predict the same
+  quantity. The unimodal labels are kept as semantic supervision for P17.
+- **Metrics:** the MMSA CH-SIMS convention. Predictions and labels are clipped to [−1, 1]; Acc-2 compares [−1, 0]
+  with (0, 1]; F1 is weighted.
+- **Test rows:** 457, i.e. all test samples. Training and validation use 1,367 / 455 rows after the supervisor-decided
+  exclusions (issue #3).
+- **Inputs:** z-scored mean-pooled P03 features. The head is one hidden layer (Linear → ReLU → Dropout → Linear),
+  trained with L1 loss and early stopping on validation MAE. The grid (hidden 64/128/256, dropout 0/0.3,
+  lr 1e-3/1e-4) is selected on validation only.
+- **Selected configurations:**
+  - Text: hidden 64, dropout 0.3, lr 1e-4.
