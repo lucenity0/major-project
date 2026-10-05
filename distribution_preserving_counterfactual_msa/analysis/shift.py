@@ -49,8 +49,11 @@ class TrainNeighbours:
         self.nn = NearestNeighbors(n_neighbors=k, algorithm="brute", metric="euclidean").fit(np.asarray(train_z, dtype=np.float64))
 
     def distance(self, v: np.ndarray) -> np.ndarray:
-        dist, _ = self.nn.kneighbors(np.asarray(v, dtype=np.float64), n_neighbors=self.k)
-        return dist.mean(axis=1)
+        """Mean distance to the k nearest training rows. A query identical to a training row does not count that
+        row as its own neighbour (SHIFT_METRICS.md amendment, P14): the k nearest OTHER rows are used."""
+        dist, _ = self.nn.kneighbors(np.asarray(v, dtype=np.float64), n_neighbors=self.k + 1)
+        self_match = dist[:, 0] == 0.0
+        return np.where(self_match, dist[:, 1:].mean(axis=1), dist[:, : self.k].mean(axis=1))
 
 
 def knn_shift_with_ci(x: np.ndarray, y: np.ndarray, nbrs: TrainNeighbours, boot_idx: np.ndarray, paired: bool = True
