@@ -1,0 +1,191 @@
+{
+  "frozen_on": "2026-10-05T16:41:24Z",
+  "frozen_by_run": "freeze_20261005T164124Z_seed0",
+  "git_commit": "9306a1a9cd84555e664c99e719851e1f70b8b9a1",
+  "selection": {
+    "by": "P08: lowest mean validation MAE over seeds 0-4 (validation only)",
+    "config_index": 2,
+    "grid": {
+      "hidden": [
+        64,
+        128,
+        256
+      ],
+      "dropout": [
+        0.0,
+        0.3
+      ],
+      "lr": [
+        0.001,
+        0.0001
+      ]
+    }
+  },
+  "model": {
+    "type": "MLPRegressor",
+    "input": "concat",
+    "modalities": [
+      "text",
+      "audio",
+      "visual"
+    ],
+    "in_dim": 1507,
+    "hidden": 64,
+    "dropout": 0.3,
+    "lr": 0.001,
+    "target": "M",
+    "inference": "CPU, float32; input = raw pooled r_m -> frozen z-score -> concat"
+  },
+  "primary_seed": 0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "checkpoints": {
+    "seed0": {
+      "path": "results/p08_multimodal_concat_baseline/checkpoints/seed0.pt",
+      "sha256": "70ca7c1499421662dea886f99303fd948d838c56831039b23e5e44630e77a411"
+    },
+    "seed1": {
+      "path": "results/p08_multimodal_concat_baseline/checkpoints/seed1.pt",
+      "sha256": "a0d47a8abd995b66dcc396c306ca53cd0b6d540de5f84f442fd79c085b789772"
+    },
+    "seed2": {
+      "path": "results/p08_multimodal_concat_baseline/checkpoints/seed2.pt",
+      "sha256": "4655ab2b342708fa8eb5d47bf46d4f79b55e97004dddacf0fece1fa10c0ecfc8"
+    },
+    "seed3": {
+      "path": "results/p08_multimodal_concat_baseline/checkpoints/seed3.pt",
+      "sha256": "6b2554fbbda9a6e544a654a41b2bf167846b43342d720dc9f8eac405fe54d3f5"
+    },
+    "seed4": {
+      "path": "results/p08_multimodal_concat_baseline/checkpoints/seed4.pt",
+      "sha256": "0f211ad64972a30b63c986849c8ddcf7536f74b589cbf45140d1e92c03d1ffda"
+    }
+  },
+  "preprocessing": {
+    "feature_spec": {
+      "path": "features/feature_spec.json",
+      "sha256": "ec2d81f0cc52267975772d48f9f1666a3f4f25ebcf3e1c679482a7049d049c92"
+    },
+    "normalization": {
+      "path": "features/normalization_train.json",
+      "sha256": "e2c824176c9370993e5ae90dfc7850b8b7da11d6bd69ecaf9e9cb498d8290130"
+    },
+    "manifest": {
+      "path": "features/manifest.csv",
+      "sha256": "fbaab9f28baac30db9e1fcd7d1d7da7cb36b32c9de23417f427bda4d33cdc81b"
+    },
+    "exclusions": {
+      "path": "data/splits/exclusions.csv",
+      "sha256": "3f73fbfda85b445252e5c110fb9e3170c489c9c5f3ce1bf8c39474f1abc51782"
+    },
+    "array_text_raw": {
+      "path": "features/text/ch_sims_text_raw.npy",
+      "sha256": "4afccf2b58912131cc45c4fa82b9a4e172fc94494338ede79af72e27a4f0380c"
+    },
+    "array_text_z": {
+      "path": "features/text/ch_sims_text_z.npy",
+      "sha256": "66e95ec499ed8bf2e19ff639ced12e81ce7a989d3442b38fbf3ce90b92e33371"
+    },
+    "array_audio_raw": {
+      "path": "features/audio/ch_sims_audio_raw.npy",
+      "sha256": "9ac86e889ce653b4583ad17c10a254df81068c4af2fb0ff7fb01952531caee73"
+    },
+    "array_audio_z": {
+      "path": "features/audio/ch_sims_audio_z.npy",
+      "sha256": "58595089835b27b7711058389c265eb922d9f2eb54303ad8cc840ca7a0fd6a03"
+    },
+    "array_visual_raw": {
+      "path": "features/visual/ch_sims_visual_raw.npy",
+      "sha256": "e259f26996e3ac5607d8fa05d868ba1baed3a5e4169e27b515ffbf154df9b83e"
+    },
+    "array_visual_z": {
+      "path": "features/visual/ch_sims_visual_z.npy",
+      "sha256": "a41be3141b5a9f3a515a8fdec9d8a39a3aa19a495e39ef556980ce7795d4f689"
+    }
+  },
+  "training_config": {
+    "path": "logs/p08_multimodal_concat_baseline/train_20261005T163220Z_seed0/config.yaml",
+    "sha256": "0dde9e4bf0a02438c5dcd84cddd100a4ea76405208371241b5c76080519b3475"
+  },
+  "evaluation_script": {
+    "path": "experiments/p09_freeze_baseline.py",
+    "sha256": "d1154893888c17a5f3f4dd5d00b2baa0a59c74edb1ea55a21f714c562ca2ec10",
+    "loader": {
+      "path": "models/frozen.py",
+      "sha256": "bacaec5812bed72b2b03bb0e5a3e760042875877d8fb0bb9c8a89ef33a1ede80"
+    }
+  },
+  "unimodal_reference_checkpoints": {
+    "text": {
+      "seed0": {
+        "path": "results/p05_text_baseline/checkpoints/seed0.pt",
+        "sha256": "7f466c51fd0f7ebc48c47d79edbf40731d16c904e3d81bc2cdcf9259c91452bd"
+      },
+      "seed1": {
+        "path": "results/p05_text_baseline/checkpoints/seed1.pt",
+        "sha256": "9bb05531e6d4395c34f7dea52082c3128f5082e6e7dbaceeb4e7e1feb6a08e8f"
+      },
+      "seed2": {
+        "path": "results/p05_text_baseline/checkpoints/seed2.pt",
+        "sha256": "f246220ef4f5c12923d5cd2b283aad6b3b0c8fdcd12ee8b0f0c406c27ae59ad1"
+      },
+      "seed3": {
+        "path": "results/p05_text_baseline/checkpoints/seed3.pt",
+        "sha256": "dde09a3fdde54054362dc65a9db0058af5d748daca60b437a894d0927d2e8c21"
+      },
+      "seed4": {
+        "path": "results/p05_text_baseline/checkpoints/seed4.pt",
+        "sha256": "98baa12cfbbbf1ebcf4de01f7e7b607f489189456df6126e20d752deb2c107b5"
+      }
+    },
+    "audio": {
+      "seed0": {
+        "path": "results/p06_audio_baseline/checkpoints/seed0.pt",
+        "sha256": "c91cfa539b31fff0b08dabb75349dd2c174a4497ef3a15f9a6701ba78a2c1cce"
+      },
+      "seed1": {
+        "path": "results/p06_audio_baseline/checkpoints/seed1.pt",
+        "sha256": "4f5ef36cad30638b5199d67ab4eca52b565a8008c1d021e0f88835db2c0029d0"
+      },
+      "seed2": {
+        "path": "results/p06_audio_baseline/checkpoints/seed2.pt",
+        "sha256": "77b04efd41ab39742fa123ffa96772ede6c9f6769775aa67ba338839ec5a3f9e"
+      },
+      "seed3": {
+        "path": "results/p06_audio_baseline/checkpoints/seed3.pt",
+        "sha256": "b0e71205fdb039c5294e15ca8be865ef93ae0286cae0a824aaf3f7f3089a0444"
+      },
+      "seed4": {
+        "path": "results/p06_audio_baseline/checkpoints/seed4.pt",
+        "sha256": "520e11a0dec103626d68268899cd58bd5ba074d7a82bb6394e4d1af23f7ed200"
+      }
+    },
+    "visual": {
+      "seed0": {
+        "path": "results/p07_visual_baseline/checkpoints/seed0.pt",
+        "sha256": "428e48f6886ba5a22a0f3b9ab1b812f569bd07f76432f96b635c07a7f8890d83"
+      },
+      "seed1": {
+        "path": "results/p07_visual_baseline/checkpoints/seed1.pt",
+        "sha256": "4b9817f2f18d093eecd217d10b5e70c1bc539c4ebc1c872e68cd5a71069bbd27"
+      },
+      "seed2": {
+        "path": "results/p07_visual_baseline/checkpoints/seed2.pt",
+        "sha256": "260a24e37762fc13b521d07ac362947ec607cb566dbf910fa4d2752367a22152"
+      },
+      "seed3": {
+        "path": "results/p07_visual_baseline/checkpoints/seed3.pt",
+        "sha256": "0ec08597c58e0c85426d7322037963b921a0825a8de6dd47ee7505e127719397"
+      },
+      "seed4": {
+        "path": "results/p07_visual_baseline/checkpoints/seed4.pt",
+        "sha256": "01ee24478bc234dfa9279b8bfb58c20e62b838b940901fe6b20dc52029f62640"
+      }
+    }
+  }
+}

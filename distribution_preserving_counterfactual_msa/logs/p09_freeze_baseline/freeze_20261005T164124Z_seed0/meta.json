@@ -1,0 +1,52 @@
+{
+  "run_id": "freeze_20261005T164124Z_seed0",
+  "prompt": "P09",
+  "slug": "freeze_baseline",
+  "name": "freeze",
+  "status": "completed",
+  "started": "2026-10-05T16:41:24Z",
+  "finished": "2026-10-05T16:41:26Z",
+  "duration_s": 1.199,
+  "seed": {
+    "seed": 0,
+    "deterministic": true,
+    "cublas_workspace_config": ":4096:8",
+    "pythonhashseed": null
+  },
+  "device": "cuda",
+  "config_sha256": "34e11d783a0c9244871fddde1f9bc6df9f39456ea9e4ffaf51ab2655a1e04a39",
+  "environment": {
+    "python": "3.12.10",
+    "python_executable": "C:\\Users\\Saanvi S\\Major_Project\\distribution_preserving_counterfactual_msa\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine_fingerprint": "a4709e9c5b97ab43",
+    "recorded_fingerprint": "a4709e9c5b97ab43",
+    "git": {
+      "commit": "9306a1a9cd84555e664c99e719851e1f70b8b9a1",
+      "branch": "p09-freeze-baseline",
+      "dirty": false,
+      "changed_files": []
+    },
+    "torch": {
+      "version": "2.14.1+cu130",
+      "cuda_available": true,
+      "cuda_runtime": "13.0",
+      "cudnn": 92400,
+      "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "gpu_capability": "8.6"
+    },
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "torch": "2.14.1+cu130",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.11.2",
+      "tqdm": "4.70.1"
+    },
+    "argv": [
+      "C:\\Users\\Saanvi S\\Major_Project\\distribution_preserving_counterfactual_msa\\experiments\\p09_freeze_baseline.py"
+    ]
+  }
+}

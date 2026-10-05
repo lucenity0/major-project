@@ -1,0 +1,4 @@
+2026-10-05T16:41:24Z INFO run freeze_20261005T164124Z_seed0 started: seed 0, device cuda, config sha256 34e11d783a0c, commit 9306a1a9cd84
+2026-10-05T16:41:25Z INFO max |frozen CPU prediction - P08 prediction| = 9.11e-07 (tolerance 1e-05): True
+2026-10-05T16:41:26Z INFO frozen primary (seed 0) test MAE 0.3920 r 0.6801; 5-seed MAE 0.3986 ± 0.0042
+2026-10-05T16:41:26Z INFO run freeze_20261005T164124Z_seed0 completed after 1.2 s
