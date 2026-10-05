@@ -11,7 +11,7 @@ Values are copied from the owning prompt's `results/` output. Format: mean ± st
 | **Model** | **MAE ↓** | **Pearson ↑** | **CI** | **Seed Std** |
 |-----------|-----------|---------------|--------|--------------|
 | Text      | 0.450 ± 0.005 | 0.573 ± 0.011 | MAE [0.420, 0.482]; r [0.505, 0.630] | MAE 0.005; r 0.011 |
-| Audio     |           |               |        |              |
+| Audio     | 0.557 ± 0.003 | 0.184 ± 0.017 | MAE [0.518, 0.595]; r [0.092, 0.274] | MAE 0.003; r 0.017 |
 | Visual    |           |               |        |              |
 
 ## Experiment 4 — Multimodal Concatenation
@@ -19,7 +19,7 @@ Values are copied from the owning prompt's `results/` output. Format: mean ± st
 | **Model** | **MAE ↓** | **Pearson ↑** | **Acc-2** | **F1** |
 |-----------|-----------|---------------|-----------|--------|
 | Text      | 0.450 ± 0.005 | 0.573 ± 0.011 | 0.754 ± 0.007 | 0.756 ± 0.007 |
-| Audio     |           |               |           |        |
+| Audio     | 0.557 ± 0.003 | 0.184 ± 0.017 | 0.645 ± 0.010 | 0.608 ± 0.012 |
 | Visual    |           |               |           |        |
 | T+A+V     |           |               |           |        |
 
@@ -39,3 +39,4 @@ Values are copied from the owning prompt's `results/` output. Format: mean ± st
   lr 1e-3/1e-4) is selected on validation only.
 - **Selected configurations:**
   - Text: hidden 64, dropout 0.3, lr 1e-4.
+  - Audio: hidden 64, dropout 0.3, lr 0.001.
