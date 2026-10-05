@@ -21,7 +21,7 @@ Values are copied from the owning prompt's `results/` output. Format: mean ± st
 | Text      | 0.450 ± 0.005 | 0.573 ± 0.011 | 0.754 ± 0.007 | 0.756 ± 0.007 |
 | Audio     | 0.557 ± 0.003 | 0.184 ± 0.017 | 0.645 ± 0.010 | 0.608 ± 0.012 |
 | Visual    | 0.509 ± 0.004 | 0.468 ± 0.006 | 0.759 ± 0.011 | 0.752 ± 0.013 |
-| T+A+V     |           |               |           |        |
+| T+A+V     | 0.399 ± 0.004 | 0.668 ± 0.008 | 0.804 ± 0.012 | 0.805 ± 0.012 |
 
 ## Notes
 
@@ -41,3 +41,4 @@ Values are copied from the owning prompt's `results/` output. Format: mean ± st
   - Text: hidden 64, dropout 0.3, lr 1e-4.
   - Audio: hidden 64, dropout 0.3, lr 1e-3.
   - Visual: hidden 64, dropout 0.3, lr 1e-3.
+  - T+A+V (plain concatenation, 1,507-d): hidden 64, dropout 0.3, lr 1e-3. Its test 95% CI is MAE [0.370, 0.425], r [0.617, 0.715], Acc-2 [0.771, 0.836], F1 [0.771, 0.838].

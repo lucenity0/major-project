@@ -1,0 +1,17 @@
+2026-10-05T16:32:20Z INFO run train_20261005T163220Z_seed0 started: seed 0, device cuda, config sha256 34e11d783a0c, commit d085a1fc40c5
+2026-10-05T16:32:22Z INFO P08: input concat (1507 dims); train 1367, valid 455; 12 configs x 5 seeds
+2026-10-05T16:32:35Z INFO config  0 {'hidden': 64, 'dropout': 0.0, 'lr': 0.001}: mean val MAE 0.4185
+2026-10-05T16:32:52Z INFO config  1 {'hidden': 64, 'dropout': 0.0, 'lr': 0.0001}: mean val MAE 0.4194
+2026-10-05T16:33:07Z INFO config  2 {'hidden': 64, 'dropout': 0.3, 'lr': 0.001}: mean val MAE 0.4129
+2026-10-05T16:33:29Z INFO config  3 {'hidden': 64, 'dropout': 0.3, 'lr': 0.0001}: mean val MAE 0.4165
+2026-10-05T16:33:44Z INFO config  4 {'hidden': 128, 'dropout': 0.0, 'lr': 0.001}: mean val MAE 0.4228
+2026-10-05T16:33:57Z INFO config  5 {'hidden': 128, 'dropout': 0.0, 'lr': 0.0001}: mean val MAE 0.4194
+2026-10-05T16:34:14Z INFO config  6 {'hidden': 128, 'dropout': 0.3, 'lr': 0.001}: mean val MAE 0.4150
+2026-10-05T16:34:37Z INFO config  7 {'hidden': 128, 'dropout': 0.3, 'lr': 0.0001}: mean val MAE 0.4183
+2026-10-05T16:34:52Z INFO config  8 {'hidden': 256, 'dropout': 0.0, 'lr': 0.001}: mean val MAE 0.4205
+2026-10-05T16:35:06Z INFO config  9 {'hidden': 256, 'dropout': 0.0, 'lr': 0.0001}: mean val MAE 0.4216
+2026-10-05T16:35:21Z INFO config 10 {'hidden': 256, 'dropout': 0.3, 'lr': 0.001}: mean val MAE 0.4164
+2026-10-05T16:35:41Z INFO config 11 {'hidden': 256, 'dropout': 0.3, 'lr': 0.0001}: mean val MAE 0.4199
+2026-10-05T16:35:41Z INFO selected config 2 {'hidden': 64, 'dropout': 0.3, 'lr': 0.001} on validation only
+2026-10-05T16:35:49Z INFO TEST (5 seeds): MAE 0.3986 ± 0.0042, Pearson 0.6682 ± 0.0078, Acc-2 0.8039, F1 0.8050
+2026-10-05T16:35:49Z INFO run train_20261005T163220Z_seed0 completed after 208.7 s
