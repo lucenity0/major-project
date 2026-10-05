@@ -10,7 +10,7 @@ Values are copied from the owning prompt's `results/` output. Format: mean ± st
 
 | **Model** | **MAE ↓** | **Pearson ↑** | **CI** | **Seed Std** |
 |-----------|-----------|---------------|--------|--------------|
-| Text      |           |               |        |              |
+| Text      | 0.450 ± 0.005 | 0.573 ± 0.011 | MAE [0.420, 0.482]; r [0.505, 0.630] | MAE 0.005; r 0.011 |
 | Audio     |           |               |        |              |
 | Visual    |           |               |        |              |
 
@@ -18,7 +18,7 @@ Values are copied from the owning prompt's `results/` output. Format: mean ± st
 
 | **Model** | **MAE ↓** | **Pearson ↑** | **Acc-2** | **F1** |
 |-----------|-----------|---------------|-----------|--------|
-| Text      |           |               |           |        |
+| Text      | 0.450 ± 0.005 | 0.573 ± 0.011 | 0.754 ± 0.007 | 0.756 ± 0.007 |
 | Audio     |           |               |           |        |
 | Visual    |           |               |           |        |
 | T+A+V     |           |               |           |        |
