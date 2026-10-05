@@ -1,0 +1,9 @@
+{"time": "2026-10-05T16:52:34Z", "step": null, "modality": "text", "condition": "mild", "prediction_shift": 0.10165444016456604, "mae_change": 0.007855165517467119}
+{"time": "2026-10-05T16:52:34Z", "step": null, "modality": "text", "condition": "medium", "prediction_shift": 0.20159153640270233, "mae_change": 0.02929874470526724}
+{"time": "2026-10-05T16:52:34Z", "step": null, "modality": "text", "condition": "severe", "prediction_shift": 0.39939430356025696, "mae_change": 0.11133370257392362}
+{"time": "2026-10-05T16:52:34Z", "step": null, "modality": "audio", "condition": "mild", "prediction_shift": 0.026236368343234062, "mae_change": -0.0010367504078528033}
+{"time": "2026-10-05T16:52:34Z", "step": null, "modality": "audio", "condition": "medium", "prediction_shift": 0.04876476898789406, "mae_change": 0.009236068435062205}
+{"time": "2026-10-05T16:52:34Z", "step": null, "modality": "audio", "condition": "severe", "prediction_shift": 0.09577372670173645, "mae_change": 0.007223128216826159}
+{"time": "2026-10-05T16:52:34Z", "step": null, "modality": "visual", "condition": "mild", "prediction_shift": 0.06190905347466469, "mae_change": 0.005219297599316426}
+{"time": "2026-10-05T16:52:34Z", "step": null, "modality": "visual", "condition": "medium", "prediction_shift": 0.11681073904037476, "mae_change": 0.016770569902704112}
+{"time": "2026-10-05T16:52:34Z", "step": null, "modality": "visual", "condition": "severe", "prediction_shift": 0.2419687956571579, "mae_change": 0.06211275625607117}
