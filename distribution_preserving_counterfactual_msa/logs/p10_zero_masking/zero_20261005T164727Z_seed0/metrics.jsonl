@@ -1,0 +1,3 @@
+{"time": "2026-10-05T16:47:28Z", "step": null, "modality": "text", "condition": "zero", "prediction_shift": 0.4099173843860626, "mae_change": 0.15787385756993583}
+{"time": "2026-10-05T16:47:28Z", "step": null, "modality": "audio", "condition": "zero", "prediction_shift": 0.4424288868904114, "mae_change": 0.09028168948412073}
+{"time": "2026-10-05T16:47:28Z", "step": null, "modality": "visual", "condition": "zero", "prediction_shift": 1.5428541898727417, "mae_change": 0.405280003394255}
