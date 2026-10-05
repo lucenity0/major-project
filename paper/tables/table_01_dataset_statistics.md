@@ -43,3 +43,11 @@ Values are copied from the owning prompt's `results/` output. Format: mean ± st
   description: each label averages five annotators' scores in {−1, 0, 1}.
   The 3-class labels are the sign of the multimodal label: Negative 1,238, Neutral 345, Positive 698.
 - **Segment duration** (raw mp4): median 3.32 s, mean 3.66 ± 1.88 s, range 0.75–19.28 s.
+- **Update after P02 (supervisor decision, 2026-10-05, issue #3).** The table above reports the official release.
+  Analyses use train 1,367 / validation 455 / test 457:
+  - `video_0027$_$0010` (validation) is excluded because its transcript does not match its speech; a listening check
+    confirmed it.
+  - `video_0049$_$0008` (train), the train copy of test clip `video_0049$_$0007`, is excluded from training and the
+    candidate pool.
+
+  The data files are unchanged; see `distribution_preserving_counterfactual_msa/data/splits/exclusions.csv`.

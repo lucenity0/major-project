@@ -31,6 +31,17 @@ REGRESSION_KEYS = {
 # classification_labels encode the 3-class annotation of the multimodal label (verified in P01).
 CLASS_NAMES = {0: "Negative", 1: "Neutral", 2: "Positive"}
 
+# Supervisor-decided exclusions (P02, issue #3). The data files are never changed; analyses drop these IDs.
+EXCLUSIONS_FILE = "data/splits/exclusions.csv"
+EXCLUSION_SCOPES = {
+    # excluded from every use: training, train-only statistics, model selection, evaluation, all analyses
+    "all": {"train", "eval"},
+    # excluded wherever training-split data is used: model fitting, train-only statistics
+    # (means, normalisation, noise scales), and the P14 counterfactual candidate pool
+    "train_and_candidate_pool": {"train"},
+}
+EXCLUSION_USES = ("train", "eval")
+
 
 def resolve(path: str | Path) -> Path:
     path = Path(path)
@@ -53,6 +64,23 @@ def load_label_csv(path: str | Path) -> pd.DataFrame:
     )
     df.insert(0, "id", [sample_id(v, c) for v, c in zip(df["video_id"], df["clip_id"])])
     return df
+
+
+def load_exclusions(path: str | Path = EXCLUSIONS_FILE) -> pd.DataFrame:
+    df = pd.read_csv(resolve(path), dtype=str, keep_default_na=False, encoding="utf-8")
+    unknown = set(df["scope"]) - set(EXCLUSION_SCOPES)
+    if unknown:
+        raise ValueError(f"{path}: unknown exclusion scope(s) {sorted(unknown)}")
+    return df
+
+
+def excluded_ids(use: str, path: str | Path = EXCLUSIONS_FILE) -> set[str]:
+    """IDs to drop for a use: "train" (fitting, train-only statistics, P14 candidate pool) or
+    "eval" (validation/test evaluation and analyses). Every experiment must apply this."""
+    if use not in EXCLUSION_USES:
+        raise ValueError(f"use must be one of {EXCLUSION_USES}, got {use!r}")
+    df = load_exclusions(path)
+    return {sid for sid, scope in zip(df["id"], df["scope"]) if use in EXCLUSION_SCOPES[scope]}
 
 
 def load_features(path: str | Path) -> dict[str, dict[str, Any]]:

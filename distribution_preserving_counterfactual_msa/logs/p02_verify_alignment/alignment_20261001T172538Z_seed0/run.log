@@ -1,0 +1,13 @@
+2026-10-01T17:25:38Z INFO run alignment_20261001T172538Z_seed0 started: seed 0, device cuda, config sha256 85e92c4b325b, commit 7f3d509a37ff
+2026-10-01T17:25:38Z INFO loaded 2281 samples
+2026-10-01T17:25:43Z INFO I2: 2271 exact, 10 tokenizer differences, 0 suspect, 0 error
+2026-10-01T17:25:52Z INFO I3: cos_own median 1.0000 (min 1.0000); max control median 0.5245; 0 suspect
+2026-10-01T17:25:52Z INFO decoding audio of 0 clips (2281 cached)
+2026-10-01T17:25:53Z INFO decoded audio for 2281 / 2281 clips
+2026-10-01T17:25:57Z INFO I5: s_own median 0.764; max control median 0.481; 239 suspect, 20 error
+2026-10-01T17:25:57Z INFO ASR: using cached transcriptions
+2026-10-01T17:25:58Z INFO I6: recall_own median 0.857; 2136 OK, 132 inconclusive, 13 error
+2026-10-01T17:26:05Z INFO I8: 13 groups of shared feature arrays, 0 samples in ERROR
+2026-10-01T17:26:19Z INFO contact sheets written to data/processed/p02_verify_alignment
+2026-10-01T17:26:19Z INFO SR1 outcome: FAIL — 33 sample(s) have an alignment ERROR (see 'ERROR samples').
+2026-10-01T17:26:19Z INFO run alignment_20261001T172538Z_seed0 completed after 41.2 s

@@ -16,3 +16,4 @@ PyYAML==6.0.3
 matplotlib==3.11.2
 tqdm==4.70.1
 pytest==9.1.1
+transformers==5.18.0   # P02: bert-base-chinese tokenizer/encoder and Whisper ASR for the alignment checks

@@ -1,0 +1,10 @@
+2026-10-01T17:26:26Z INFO run posthoc_i5_20261001T172626Z_seed0 started: seed 0, device cuda, config sha256 85e92c4b325b, commit 7f3d509a37ff
+2026-10-01T17:26:26Z INFO decoding audio of 0 clips (2281 cached)
+2026-10-01T17:26:36Z INFO D1 null replicate 0: 37 samples flagged by the I5 ERROR rule using other-video clips
+2026-10-01T17:26:44Z INFO D1 null replicate 1: 46 samples flagged by the I5 ERROR rule using other-video clips
+2026-10-01T17:26:52Z INFO D1 null replicate 2: 46 samples flagged by the I5 ERROR rule using other-video clips
+2026-10-01T17:27:00Z INFO D1 null replicate 3: 34 samples flagged by the I5 ERROR rule using other-video clips
+2026-10-01T17:27:08Z INFO D1 null replicate 4: 40 samples flagged by the I5 ERROR rule using other-video clips
+2026-10-01T17:27:08Z INFO D1: null flags per replicate [37, 46, 46, 34, 40] (mean 40.6) vs 20 gate ERRORs
+2026-10-01T17:27:08Z INFO D2: {'adjacent_better_clip (distance 1)': 0, 'median_audio_len_errors': 90.0, 'median_audio_len_all': 144.0, 'i4_ok': 20, 'i6_ok': 19}
+2026-10-01T17:27:08Z INFO run posthoc_i5_20261001T172626Z_seed0 completed after 42.2 s

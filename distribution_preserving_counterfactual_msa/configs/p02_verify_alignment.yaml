@@ -1,0 +1,26 @@
+# P02 alignment verification. Every value below is fixed by the pre-registered SR1 criteria in
+# analysis/GATE_CRITERIA.md (commit daee976); do not change them after results exist.
+
+alignment:
+  cache_dir: data/processed/p02_verify_alignment   # decoded audio (git-ignored)
+  ffmpeg_batch: 40                                 # clips per ffmpeg call (process start-up is slow on this laptop)
+  ffmpeg_workers: 4
+  tokenizer: {repo: google-bert/bert-base-chinese, revision: 8f23c25b06e129b6c986331a13d8d025a92cf0ea, max_length: 39}
+  text_encoder: {repo: google-bert/bert-base-chinese, revision: 8f23c25b06e129b6c986331a13d8d025a92cf0ea, batch_size: 64}
+  asr: {repo: openai/whisper-small, revision: 973afd24965f72e36ca33b3055d56a652f456b4d, language: zh, batch_size: 4}  # 16 overflowed the 6 GB GPU
+  n_controls: 5
+  i2_similarity: 0.9
+  i4_rate_tolerance: 0.10
+  i4_cap_frames: 400
+  i4_cap_min_frames: 360
+  i5_margin: 0.2
+  i5_min_better: 0.7
+  i6_min_recall: 0.5
+  i6_margin: 0.3
+  i6_min_better: 0.6
+  i6_min_chars: 5
+  energy_window_s: 0.025
+  energy_hop_s: 0.010
+  suspect_share_max: 0.02
+  visual_spearman_min: 0.3
+  inspect_per_split: 10
