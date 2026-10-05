@@ -161,7 +161,7 @@ def figure(cand: pd.DataFrame, fig_dir) -> list[str]:
         ax.set_title(m.capitalize(), color=INK, fontsize=10, loc="left")
         ax.legend(frameon=False, fontsize=8, labelcolor=INK_2)
     axes[0].set_ylabel("Originals (all splits)", color=INK_2, fontsize=9)
-    fig.suptitle("Counterfactual candidates are much closer to the original than random training samples", x=0.01, ha="left", color=INK, fontsize=12)
+    fig.suptitle("Counterfactual candidates are closer to the original than random training samples", x=0.01, ha="left", color=INK, fontsize=12)
     fig.tight_layout(rect=(0, 0, 1, 0.92))
     path = fig_dir / "candidate_distance.png"
     fig.savefig(path, dpi=150, facecolor=SURFACE)
