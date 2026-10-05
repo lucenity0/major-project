@@ -1,0 +1,42 @@
+2026-10-05T17:06:30Z INFO run spec_evidence_20261005T170630Z_seed0 started: seed 0, device cuda, config sha256 34e11d783a0c, commit f48280c05628
+2026-10-05T17:06:31Z INFO probe text: alpha 1000.0, validation r 0.703
+2026-10-05T17:06:31Z INFO probe audio: alpha 1000.0, validation r 0.094
+2026-10-05T17:06:31Z INFO probe visual: alpha 100.0, validation r 0.548
+2026-10-05T17:06:33Z INFO d=0.4 e=0.4 train text   S1|S2 1.00 same-video 0.49 weak 0.18 | flip 0.92 target 1.11 drift 0.51
+2026-10-05T17:06:34Z INFO d=0.4 e=0.4 train audio  S1|S2 0.96 same-video 0.34 weak 0.13 | flip 0.70 target 0.84 drift 0.44
+2026-10-05T17:06:36Z INFO d=0.4 e=0.4 train visual S1|S2 1.00 same-video 0.47 weak 0.21 | flip 0.82 target 1.15 drift 0.44
+2026-10-05T17:06:37Z INFO d=0.4 e=0.4 valid text   S1|S2 1.00 same-video 0.53 weak 0.18 | flip 0.86 target 1.05 drift 0.55
+2026-10-05T17:06:37Z INFO d=0.4 e=0.4 valid audio  S1|S2 0.97 same-video 0.36 weak 0.14 | flip 0.67 target 0.81 drift 0.49
+2026-10-05T17:06:37Z INFO d=0.4 e=0.4 valid visual S1|S2 1.00 same-video 0.46 weak 0.21 | flip 0.78 target 1.14 drift 0.48
+2026-10-05T17:06:39Z INFO d=0.4 e=0.6 train text   S1|S2 1.00 same-video 0.69 weak 0.20 | flip 0.92 target 1.12 drift 0.55
+2026-10-05T17:06:40Z INFO d=0.4 e=0.6 train audio  S1|S2 0.99 same-video 0.44 weak 0.11 | flip 0.70 target 0.84 drift 0.47
+2026-10-05T17:06:42Z INFO d=0.4 e=0.6 train visual S1|S2 1.00 same-video 0.66 weak 0.21 | flip 0.82 target 1.18 drift 0.50
+2026-10-05T17:06:43Z INFO d=0.4 e=0.6 valid text   S1|S2 1.00 same-video 0.70 weak 0.17 | flip 0.86 target 1.06 drift 0.57
+2026-10-05T17:06:43Z INFO d=0.4 e=0.6 valid audio  S1|S2 0.99 same-video 0.49 weak 0.14 | flip 0.67 target 0.82 drift 0.51
+2026-10-05T17:06:43Z INFO d=0.4 e=0.6 valid visual S1|S2 1.00 same-video 0.64 weak 0.21 | flip 0.78 target 1.15 drift 0.53
+2026-10-05T17:06:46Z INFO d=0.4 e=0.8 train text   S1|S2 1.00 same-video 0.82 weak 0.19 | flip 0.92 target 1.11 drift 0.59
+2026-10-05T17:06:46Z INFO d=0.4 e=0.8 train audio  S1|S2 1.00 same-video 0.56 weak 0.09 | flip 0.70 target 0.85 drift 0.52
+2026-10-05T17:06:48Z INFO d=0.4 e=0.8 train visual S1|S2 1.00 same-video 0.80 weak 0.20 | flip 0.82 target 1.20 drift 0.59
+2026-10-05T17:06:49Z INFO d=0.4 e=0.8 valid text   S1|S2 1.00 same-video 0.83 weak 0.17 | flip 0.86 target 1.06 drift 0.62
+2026-10-05T17:06:49Z INFO d=0.4 e=0.8 valid audio  S1|S2 1.00 same-video 0.61 weak 0.10 | flip 0.67 target 0.82 drift 0.57
+2026-10-05T17:06:49Z INFO d=0.4 e=0.8 valid visual S1|S2 1.00 same-video 0.81 weak 0.21 | flip 0.78 target 1.18 drift 0.61
+2026-10-05T17:06:51Z INFO d=0.6 e=0.4 train text   S1|S2 1.00 same-video 0.39 weak 0.17 | flip 0.92 target 1.22 drift 0.52
+2026-10-05T17:06:52Z INFO d=0.6 e=0.4 train audio  S1|S2 0.88 same-video 0.34 weak 0.15 | flip 0.70 target 0.93 drift 0.52
+2026-10-05T17:06:54Z INFO d=0.6 e=0.4 train visual S1|S2 1.00 same-video 0.40 weak 0.20 | flip 0.82 target 1.24 drift 0.44
+2026-10-05T17:06:54Z INFO d=0.6 e=0.4 valid text   S1|S2 1.00 same-video 0.44 weak 0.17 | flip 0.86 target 1.16 drift 0.55
+2026-10-05T17:06:55Z INFO d=0.6 e=0.4 valid audio  S1|S2 0.91 same-video 0.30 weak 0.14 | flip 0.67 target 0.90 drift 0.55
+2026-10-05T17:06:55Z INFO d=0.6 e=0.4 valid visual S1|S2 1.00 same-video 0.39 weak 0.19 | flip 0.78 target 1.22 drift 0.48
+2026-10-05T17:06:57Z INFO d=0.6 e=0.6 train text   S1|S2 1.00 same-video 0.57 weak 0.18 | flip 0.92 target 1.23 drift 0.55
+2026-10-05T17:06:58Z INFO d=0.6 e=0.6 train audio  S1|S2 0.97 same-video 0.36 weak 0.12 | flip 0.70 target 0.93 drift 0.49
+2026-10-05T17:07:00Z INFO d=0.6 e=0.6 train visual S1|S2 1.00 same-video 0.58 weak 0.20 | flip 0.82 target 1.26 drift 0.50
+2026-10-05T17:07:00Z INFO d=0.6 e=0.6 valid text   S1|S2 1.00 same-video 0.62 weak 0.16 | flip 0.86 target 1.15 drift 0.57
+2026-10-05T17:07:00Z INFO d=0.6 e=0.6 valid audio  S1|S2 0.97 same-video 0.38 weak 0.14 | flip 0.67 target 0.90 drift 0.54
+2026-10-05T17:07:01Z INFO d=0.6 e=0.6 valid visual S1|S2 1.00 same-video 0.58 weak 0.21 | flip 0.78 target 1.24 drift 0.53
+2026-10-05T17:07:03Z INFO d=0.6 e=0.8 train text   S1|S2 1.00 same-video 0.70 weak 0.17 | flip 0.92 target 1.22 drift 0.61
+2026-10-05T17:07:04Z INFO d=0.6 e=0.8 train audio  S1|S2 0.99 same-video 0.44 weak 0.09 | flip 0.70 target 0.93 drift 0.54
+2026-10-05T17:07:06Z INFO d=0.6 e=0.8 train visual S1|S2 1.00 same-video 0.74 weak 0.20 | flip 0.82 target 1.28 drift 0.60
+2026-10-05T17:07:06Z INFO d=0.6 e=0.8 valid text   S1|S2 1.00 same-video 0.74 weak 0.17 | flip 0.86 target 1.15 drift 0.63
+2026-10-05T17:07:07Z INFO d=0.6 e=0.8 valid audio  S1|S2 0.99 same-video 0.49 weak 0.12 | flip 0.67 target 0.90 drift 0.59
+2026-10-05T17:07:07Z INFO d=0.6 e=0.8 valid visual S1|S2 1.00 same-video 0.75 weak 0.21 | flip 0.78 target 1.26 drift 0.62
+2026-10-05T17:07:07Z INFO DECISION (validation evidence only): delta 0.4, epsilon 0.4 (rule met: True)
+2026-10-05T17:07:07Z INFO run spec_evidence_20261005T170630Z_seed0 completed after 36.8 s

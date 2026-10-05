@@ -22,3 +22,11 @@ def test_knn_shift_positive_when_moved_away_from_training_data():
     assert est > 3 and ci[0] > 0 and extra["d5_y_mean"] > extra["d5_x_mean"]
     zero, _, _ = knn_shift_with_ci(x, x.copy(), nbrs, rng.integers(0, 100, size=(10, 100)))
     assert zero == 0
+
+
+def test_training_rows_do_not_count_themselves():
+    rng = np.random.default_rng(2)
+    train = rng.normal(size=(200, 3))
+    nbrs = TrainNeighbours(train)
+    d_train_row = nbrs.distance(train[:5])
+    assert (d_train_row > 0).all()  # leave-one-out for exact training rows (SHIFT_METRICS amendment)
