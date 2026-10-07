@@ -1,6 +1,11 @@
-"""P15: prepare the manual inspection exactly as in interventions/INSPECTION_PROTOCOL.md. Claude never rates a pair.
+"""P15: prepare the manual inspection exactly as in interventions/INSPECTION_PROTOCOL.md (with Amendment 1).
+Claude never rates a pair.
 
     .venv/Scripts/python -m experiments.p15_prepare_inspection
+
+The sample of 100 pairs per modality is drawn as pre-registered (the text pairs too, so the committed sample is
+unchanged). Amendment 1 (supervisor decision): only the visual and audio pairs are rated, the audio pairs only on
+non-semantic aspects, and the viewer shows no transcripts.
 
 Committed:  results/p15_manual_inspection/inspection_pairs.csv (pair ids and sample ids only).
 Git-ignored packet for the human inspector (dataset content, not redistributed):
@@ -23,7 +28,6 @@ import numpy as np
 import pandas as pd
 
 from common import ch_sims
-from common import features as F
 from common.config import add_config_args, config_from_args
 from common.experiment import Run
 from common.paths import PROJECT_ROOT, output_dir
@@ -32,10 +36,26 @@ from common.seed import derive_seed
 PROMPT, SLUG = "P15", "manual_inspection"
 PACKET = PROJECT_ROOT / "data" / "processed" / "p15_inspection"
 N_PER_MODALITY = 100
+INSPECTED = ("visual", "audio")  # Amendment 1: text is not inspected manually
+NOT_ASSESSED = "not assessed — requires a fluent Mandarin evaluator"
 GUIDE = {
-    "text": "Compare the two TRANSCRIPTS (play the clips only for context).",
-    "audio": "LISTEN to both clips and compare the two VOICES (ignore the picture).",
-    "visual": "WATCH both clips (you may mute them) and compare the two FACES.",
+    "audio": "LISTEN to both clips and compare the two VOICES: emotion, speaking style, voice and recording. "
+             "Do not try to understand the words. For C4, look at the person on screen in the ORIGINAL clip.",
+    "visual": "WATCH both clips (you may mute them) and compare the two FACES. "
+              "For C4, ask whether the candidate face could be the person speaking in the ORIGINAL clip.",
+}
+# Criterion wording per modality, from interventions/INSPECTION_PROTOCOL.md (visual: C1-C4; audio: Amendment 1).
+QUESTIONS = {
+    "visual": [
+        "C1 — The facial expression shows a clearly different sentiment in the candidate than in the original (e.g. negative → positive)",
+        "C2 — Apart from the expression, it is a comparable kind of face shot",
+        "C3 — Same or similar person, with similar framing, lighting and face size",
+        "C4 — The candidate face could be the person speaking in the ORIGINAL clip (no obvious inconsistency)"],
+    "audio": [
+        "C1 — The emotional tone / arousal of the voice is clearly different (e.g. calm vs angry, cheerful vs sad, flat vs excited)",
+        "C2 — Apart from the emotion, a comparable kind of speech: similar pace, rhythm and intonation style (not speech vs shouting, singing or whispering)",
+        "C3 — Similar speaker voice (gender, approximate age, timbre) and similar recording conditions / background noise",
+        "C4 — The candidate voice could belong to the person on screen in the ORIGINAL clip (gender, age, fits the face). Ignore lip sync."],
 }
 
 
@@ -73,50 +93,60 @@ def main(argv: list[str] | None = None) -> int:
         out = output_dir("results", PROMPT, SLUG)
         pairs.to_csv(out / "inspection_pairs.csv", index=False, lineterminator="\n")
 
-        csv = ch_sims.load_label_csv("data/raw/CH-SIMS/label.csv").set_index("id")
         raw_dir = config["datasets"]["ch_sims"]["raw_dir"]
+        if (PACKET / "clips").exists():  # links from an earlier packet (e.g. the uninspected text pairs)
+            shutil.rmtree(PACKET / "clips")
+        rated = pd.concat([pairs[pairs["modality"] == m] for m in INSPECTED], ignore_index=True)
         records = []
-        for _, p in pairs.iterrows():
+        for _, p in rated.iterrows():
             rec = {"pair_id": p["pair_id"], "modality": p["modality"], "original_id": p["original_id"], "candidate_id": p["candidate_id"]}
             for role, sid in (("original", p["original_id"]), ("candidate", p["candidate_id"])):
                 video, clip = sid.split(ch_sims.ID_SEPARATOR)
                 rel = f"clips/{p['modality']}/{p['pair_id']}_{role}.mp4"
                 link(ch_sims.raw_clip_path(raw_dir, video, clip), PACKET / rel)
                 rec[f"{role}_clip"] = rel
-                rec[f"{role}_transcript"] = csv.at[sid, "text"]
             records.append(rec)
         sheet = pd.DataFrame(records)
         for c in ("c1_target_changes", "c2_unrelated_minimal", "c3_nuisance_minimal", "c4_no_crossmodal_inconsistency", "notes"):
             sheet[c] = ""
+        sheet["semantic_content"] = [NOT_ASSESSED if m == "audio" else "" for m in sheet["modality"]]
         sheet.to_csv(PACKET / "inspection_sheet.csv", index=False, encoding="utf-8-sig")
         (PACKET / "inspection.html").write_text(render_html(records), encoding="utf-8")
         (PACKET / "README.txt").write_text(README, encoding="utf-8")
-        run.logger.info("prepared %d pairs (%s) in %s", len(pairs), pairs["modality"].value_counts().to_dict(),
-                        PACKET.relative_to(PROJECT_ROOT).as_posix())
+        run.logger.info("prepared %d pairs for rating (%s; text not inspected, Amendment 1) in %s", len(records),
+                        rated["modality"].value_counts().to_dict(), PACKET.relative_to(PROJECT_ROOT).as_posix())
     return 0
 
 
 README = """P15 manual inspection (CH-SIMS counterfactual pairs). Licensed dataset content: do not share or upload.
+Protocol: interventions/INSPECTION_PROTOCOL.md, with Amendment 1 (supervisor decision): 100 VISUAL pairs and
+100 AUDIO pairs are rated; the text pairs are not inspected. The rater is not a Mandarin speaker.
 
 1. Open inspection.html in Chrome or Edge (double-click it).
 2. Type your name at the top.
-3. For each of the 300 pairs (100 text, 100 audio, 100 visual), play the ORIGINAL and the CANDIDATE clip and rate
-   C1-C4 as yes / partly / no. The page tells you what to compare for each modality. Ratings are saved in the browser
-   as you go, so you can stop and continue later on this laptop.
-4. When all 300 are rated, click "Export ratings (CSV)". Save the file as
+3. For each of the 200 pairs (V001-V100, then A001-A100), play the ORIGINAL and the CANDIDATE clip and rate
+   C1-C4 as yes / partly / no. The page shows the exact wording for each modality. Ratings are saved in the
+   browser as you go, so you can stop and continue later on this laptop.
+4. When all 200 are rated, click "Export ratings (CSV)". Save the file as
    inspection_ratings.csv in this folder.
 5. Tell Claude: "P15 inspection done". Claude computes the outcome from your ratings.
 
-The criteria (from interventions/INSPECTION_PROTOCOL.md):
- C1 Target sentiment changes: the candidate's words / voice tone / facial expression (depending on the modality)
-    express a clearly different sentiment from the original's.
- C2 Unrelated content minimally changed: apart from sentiment, the content is comparable.
- C3 Nuisance/context minimized: similar speaker, recording conditions, scene/framing.
- C4 No cross-modal inconsistency: the candidate's modality would not be obviously incoherent with the ORIGINAL's
-    other two modalities (e.g. a voice of a different gender than the person on screen).
- "partly" = only partly met, or unsure.
+VISUAL (compare the two FACES; the sound can be muted)
+ C1 The facial expression shows a clearly different sentiment (e.g. negative -> positive).
+ C2 Apart from the expression, it is a comparable kind of face shot.
+ C3 Same or similar person, similar framing, lighting and face size.
+ C4 The candidate face could be the person speaking in the ORIGINAL clip.
 
-You do not see labels or scores on purpose (blinded). Judge only what you see, hear and read.
+AUDIO (compare the two VOICES; do not try to understand the words)
+ C1 The emotional tone / arousal of the voice is clearly different (calm vs angry, cheerful vs sad, flat vs excited).
+ C2 Apart from the emotion, a comparable kind of speech: similar pace, rhythm, intonation style
+    (not speech vs shouting, singing or whispering).
+ C3 Similar speaker voice (gender, approximate age, timbre) and similar recording conditions / background noise.
+ C4 The candidate voice could belong to the person on screen in the ORIGINAL clip. Ignore lip sync.
+ Not assessed: what is said (semantic speech content) - requires a fluent Mandarin evaluator.
+
+"partly" = only partly met, or unsure.
+No transcripts, labels or scores are shown on purpose. Do not use translation tools.
 If the page does not work, fill inspection_sheet.csv (Excel) with yes / partly / no instead.
 """
 
@@ -124,6 +154,8 @@ If the page does not work, fill inspection_sheet.csv (Excel) with yes / partly /
 def render_html(records: list[dict]) -> str:
     data = json.dumps(records, ensure_ascii=False)
     guide = json.dumps(GUIDE)
+    questions = json.dumps(QUESTIONS, ensure_ascii=False)
+    not_assessed = json.dumps(NOT_ASSESSED, ensure_ascii=False)
     return """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>P15 inspection</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -136,7 +168,7 @@ def render_html(records: list[dict]) -> str:
  .clips { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
  @media (max-width:800px) { .clips { grid-template-columns:1fr; } }
  video { width:100%; background:#000; border-radius:6px; max-height:360px; }
- .tx { font-size:18px; margin:8px 0 0; line-height:1.5; }
+ .na { color:var(--ink2); font-style:italic; }
  .role { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 6px; }
  .guide { background:#eef4fc; border-radius:6px; padding:8px 12px; margin:0 0 14px; color:var(--ink2); }
  table { border-collapse:collapse; width:100%; margin-top:16px; }
@@ -158,21 +190,19 @@ def render_html(records: list[dict]) -> str:
  <button id="export" class="primary">Export ratings (CSV)</button>
 </header>
 <main><div id="pair" class="pair"></div>
-<p class="muted">Blinded on purpose: no labels or scores. Ratings are saved in this browser automatically.
-Criteria: <code>interventions/INSPECTION_PROTOCOL.md</code>.</p></main>
+<p class="muted">Blinded on purpose: no transcripts, labels or scores. Do not use translation tools. Ratings are saved
+in this browser automatically. Criteria: <code>interventions/INSPECTION_PROTOCOL.md</code> (Amendment 1).</p></main>
 <script>
 const PAIRS = """ + data + """;
 const GUIDE = """ + guide + """;
-const Q = [
- ["c1_target_changes", "C1 — The target modality's sentiment clearly changes between original and candidate"],
- ["c2_unrelated_minimal", "C2 — Apart from sentiment, the content is comparable (minimal unrelated change)"],
- ["c3_nuisance_minimal", "C3 — Speaker / recording conditions / scene are similar (nuisance minimized)"],
- ["c4_no_crossmodal_inconsistency", "C4 — The candidate's modality would fit the ORIGINAL's other two modalities (no obvious inconsistency)"]];
-const KEY = "p15-ratings-v1";
+const QUESTIONS = """ + questions + """;
+const NOT_ASSESSED = """ + not_assessed + """;
+const COLS = ["c1_target_changes", "c2_unrelated_minimal", "c3_nuisance_minimal", "c4_no_crossmodal_inconsistency"];
+const KEY = "p15-ratings-amendment1";
 let store = {}; try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
 let i = 0;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
-const complete = p => { const r = store[p.pair_id]; return r && Q.every(([k]) => r[k]); };
+const complete = p => { const r = store[p.pair_id]; return r && COLS.every(k => r[k]); };
 function render() {
   const p = PAIRS[i]; const r = store[p.pair_id] || {};
   const box = document.getElementById("pair");
@@ -180,11 +210,12 @@ function render() {
   box.innerHTML = `<p class="role">Pair ${p.pair_id} · target modality: <strong>${p.modality.toUpperCase()}</strong> ${complete(p) ? '<span class="done">✓ rated</span>' : ''}</p>
    <p class="guide">${GUIDE[p.modality]}</p>
    <div class="clips">
-    <div><p class="role">Original</p><video controls preload="metadata" src="${p.original_clip}"${mute}></video><p class="tx">${p.original_transcript}</p></div>
-    <div><p class="role">Candidate</p><video controls preload="metadata" src="${p.candidate_clip}"${mute}></video><p class="tx">${p.candidate_transcript}</p></div>
+    <div><p class="role">Original</p><video controls preload="metadata" src="${p.original_clip}"${mute}></video></div>
+    <div><p class="role">Candidate</p><video controls preload="metadata" src="${p.candidate_clip}"${mute}></video></div>
    </div>
-   <table>${Q.map(([k, q]) => `<tr><td class="q">${q}</td><td>${["yes","partly","no"].map(v =>
+   <table>${COLS.map((k, n) => `<tr><td class="q">${QUESTIONS[p.modality][n]}</td><td>${["yes","partly","no"].map(v =>
      `<label><input type="radio" name="${k}" value="${v}" ${r[k] === v ? "checked" : ""}> ${v}</label>`).join("")}</td></tr>`).join("")}
+   ${p.modality === "audio" ? `<tr><td class="q">Semantic speech content (what is said)</td><td class="na">${NOT_ASSESSED}</td></tr>` : ""}
    <tr><td class="q">Notes (optional)</td><td><textarea id="notes">${r.notes || ""}</textarea></td></tr></table>`;
   box.querySelectorAll("input[type=radio]").forEach(el => el.addEventListener("change", () => {
     store[p.pair_id] = {...(store[p.pair_id] || {}), [el.name]: el.value}; save(); progress(); }));
