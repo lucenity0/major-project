@@ -142,9 +142,9 @@ def plot(summary: dict[str, Any], path) -> None:
 
     rows = [(pm[m]["label"], pm[m]) for m in INSPECTED]
     bars(a, rows, ("unsuccessful", "partially successful", "successful"), lambda e: e["share"])
-    for x, txt in ((0.30, "sound ≤ 30%"), (0.50, "unsound > 50%")):
+    for x, txt, ha in ((0.30, "sound ≤ 30% ", "right"), (0.50, " unsound > 50%", "left")):
         a.axvline(x, color=MUTED, linestyle="--", linewidth=1)
-        a.text(x, len(rows) - 0.45, f" {txt}", color=MUTED, fontsize=7, va="bottom")
+        a.text(x, 0.5, txt, color=MUTED, fontsize=7, va="center", ha=ha)
     a.set_title("Overall class (unsuccessful share decides soundness)", color=INK, fontsize=10, loc="left", pad=22)
 
     names = {"c1_target_changes": "C1 target changes", "c2_unrelated_minimal": "C2 unrelated minimal",
