@@ -3,6 +3,9 @@
 Committed and pushed **before** any pair was inspected. The criteria, the overall classification rule and the
 soundness decision are fixed here. Neither the inspector nor Claude changes them after seeing results.
 
+> **Amended before any pair was rated:** see [Amendment 1](#amendment-1-supervisor-decision) at the end. Where the
+> amendment differs from the sections above, the amendment applies.
+
 ## Who inspects
 
 **A human fluent in Mandarin Chinese** (Saanvi, or someone she or the supervisor designates). Claude prepares the
@@ -74,3 +77,75 @@ The P15 outcome is "sound" only if all three modalities are sound.
   cherry-pick examples for the final quantitative analysis".
 - Inspected originals are training and validation samples, and the quantitative analyses use test samples, so the
   two never overlap.
+
+## Amendment 1: supervisor decision
+
+**Who decided.** The supervisor (the professor), relayed by @lucenity0 on issue #16 on 2026-10-07.
+
+**Why.** No inspector fluent in Mandarin is available.
+
+**When.** Committed and pushed **before any pair was rated**. No ratings had been exported, and the sample is unchanged.
+
+**Scope.** Only what is listed here changes. The four criteria, the overall classification rule and the soundness thresholds above stay as they are, except where this amendment narrows how a criterion is judged for audio.
+
+### Rater
+
+- **Saanvi rates every pair that is inspected. She is not a Mandarin speaker.** This replaces "Who inspects" above.
+- There is a single rater, so inter-rater agreement cannot be measured.
+- The rater judges only what she sees and hears. For audio and visual pairs:
+  - the viewer does not show the transcripts
+  - translation tools are not used
+
+  None of the aspects rated below depends on what is said.
+
+### Scope per modality
+
+| Modality | Pairs | What is rated |
+|---|---|---|
+| Visual | V001–V100 | C1–C4, as pre-registered |
+| Audio | A001–A100 | Only the aspects that can be judged reliably without fluent Mandarin (table below). Semantic speech content is **not assessed**. |
+| Text | T001–T100 (drawn, not rated) | **Not inspected manually.** Recorded as a limitation. |
+
+All three samples are the pairs already drawn in `results/p15_manual_inspection/inspection_pairs.csv`, unchanged.
+
+### Visual
+
+C1–C4 are judged as written above, and none of them depends on the spoken words. Two clarifications:
+- C4 is judged as in its example: could the candidate face be the person who is speaking in the original clip?
+- Whether the candidate's facial expression fits the *meaning* of the original's words is **not assessed**.
+
+### Audio: what is rated and what is not
+
+The criterion columns stay C1–C4. For audio, each column records only the rated aspects below.
+
+| Criterion | Rated (judged from the sound alone) | Not assessed |
+|---|---|---|
+| C1 Target sentiment attribute changes | **Emotional tone and arousal.** The candidate's voice sounds clearly different in emotion or arousal, e.g. calm vs angry, cheerful vs sad, flat vs excited. | Whether the *meaning of the words* expresses a different sentiment |
+| C2 Unrelated content minimally changed | **Prosody and speaking style.** Apart from the change in emotion, it is a comparable kind of speech: ordinary speech in both, with a similar pace, rhythm and intonation style. Ordinary speech against shouting, singing or whispering does not count. | *What is said*: topic, wording, situation |
+| C3 Nuisance or context minimized | **Speaker voice similarity** (gender, approximate age, timbre) **and recording conditions and noise** (audio quality, background noise or music, room) | None |
+| C4 No obvious cross-modal inconsistency | **Voice–face consistency.** The candidate's voice could belong to the person on screen in the original clip (gender, approximate age, the voice fits the face). Lip synchronisation is **not** judged, because a different utterance never matches the lips. | Whether the candidate's *spoken content* fits the original's transcript and scene |
+
+For every audio pair, the semantic speech content is recorded as
+**"not assessed — requires a fluent Mandarin evaluator"**.
+
+### Classification and soundness
+
+- **Overall class.** Computed from C1–C4 with the unchanged rule. For audio, the class is computed from the non-semantic ratings above, and it is reported as **"audio (non-semantic aspects only)"**.
+- **Soundness thresholds.** Unchanged. They apply separately to visual and to audio (non-semantic aspects only).
+- **Text.** Text has no soundness outcome and is reported as "not inspected".
+- **P15 outcome.** This replaces "sound only if all three modalities are sound":
+
+  | Visual and audio (non-semantic) outcomes | P15 outcome |
+  |---|---|
+  | Both sound | **sound** |
+  | Either one unsound | **unsound** |
+  | Anything else | **NEEDS-JUDGEMENT** |
+
+  Unsound and NEEDS-JUDGEMENT take the BLOCKED path, as before.
+
+### Limitations, reported with the results
+
+- **No semantic validation of Mandarin.** The Mandarin text was not inspected manually, and the semantic content of the Mandarin speech was not assessed. P15 is **not** a semantic validation of the Mandarin text or speech, and must not be described as one.
+- **Where semantic validation comes from instead.** Semantic minimality and cross-modal leakage are validated quantitatively in P17 (G2) and P18 (G3), under the criteria already pre-registered in `analysis/GATE_CRITERIA.md`.
+- **What a successful audio pair means.** The voice's emotion changes while the speaking style, the voice, the recording and the voice–face fit stay comparable. It says nothing about whether the meaning of what is said is comparable.
+- **The rater.** There is one rater, and she is not a Mandarin speaker. A non-native listener may perceive emotional tone in Mandarin speech differently from a native listener.
