@@ -34,4 +34,10 @@ Values are copied from the owning prompt's `results/` output. Format: mean ± st
   - text: same video 51%, weak match 19%, median distance 34.3 vs 38.9 for a random training sample.
   - audio: same video 39%, weak match 13%, median distance 5.7 vs 7.7 for a random training sample.
   - visual: same video 47%, weak match 23%, median distance 17.9 vs 27.8 for a random training sample.
-- **P15** adds the manual-inspection results.
+- **P15 manual inspection** (`results/p15_manual_inspection/report.md`): 100 pairs per modality from training and
+  validation originals. Ratings are by a human who is not a Mandarin speaker (Amendment 1, the supervisor's decision).
+  - **Visual:** 96% unsuccessful, so **unsound**. C4, cross-modal inconsistency, was "no" in 93 pairs.
+  - **Audio** (non-semantic aspects only): 45% unsuccessful, so NEEDS-JUDGEMENT.
+  - **Text:** not inspected.
+  - **Overall:** P15 is **unsound**, and the study is BLOCKED pending the supervisor's decision.
+  - The example rows above are seeded draws from the test set and were not part of the inspected sample.
