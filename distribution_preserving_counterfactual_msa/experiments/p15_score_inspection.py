@@ -108,12 +108,13 @@ def score(ratings: pd.DataFrame, pairs: pd.DataFrame) -> tuple[pd.DataFrame, dic
     return df, out
 
 
-def plot(summary: dict[str, Any], path) -> None:
+def plot(summary: dict[str, Any], path, modalities: tuple[str, ...] = INSPECTED,
+         title: str = "P15 manual inspection: visual (C1–C4) and audio (non-semantic aspects only); text not inspected") -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    fig, (a, b) = plt.subplots(1, 2, figsize=(13, 4.4), facecolor=SURFACE, gridspec_kw={"width_ratios": [1, 1.3]})
+    fig, (a, b) = plt.subplots(1, 2, figsize=(13, 2.6 + 0.9 * len(modalities)), facecolor=SURFACE, gridspec_kw={"width_ratios": [1, 1.3]})
     pm = summary["per_modality"]
 
     def bars(ax, rows, keys, shares):
@@ -140,7 +141,7 @@ def plot(summary: dict[str, Any], path) -> None:
             t.set_color(INK_2)
         ax.legend(frameon=False, fontsize=8, labelcolor=INK_2, ncol=3, loc="lower left", bbox_to_anchor=(0, 1.0))
 
-    rows = [(pm[m]["label"], pm[m]) for m in INSPECTED]
+    rows = [(pm[m]["label"], pm[m]) for m in modalities]
     bars(a, rows, ("unsuccessful", "partially successful", "successful"), lambda e: e["share"])
     for x, txt, ha in ((0.30, "sound ≤ 30% ", "right"), (0.50, " unsound > 50%", "left")):
         a.axvline(x, color=MUTED, linestyle="--", linewidth=1)
@@ -150,11 +151,10 @@ def plot(summary: dict[str, Any], path) -> None:
     names = {"c1_target_changes": "C1 target changes", "c2_unrelated_minimal": "C2 unrelated minimal",
              "c3_nuisance_minimal": "C3 nuisance minimal", "c4_no_crossmodal_inconsistency": "C4 no inconsistency"}
     crit_rows = [(f"{m.capitalize()} · {names[c]}", {k: v / pm[m]["n"] for k, v in pm[m]["criteria"][c].items()})
-                 for m in INSPECTED for c in CRIT]
+                 for m in modalities for c in CRIT]
     bars(b, crit_rows, ("no", "partly", "yes"), lambda e: e)
     b.set_title("Ratings per criterion", color=INK, fontsize=10, loc="left", pad=22)
-    fig.suptitle("P15 manual inspection: visual (C1–C4) and audio (non-semantic aspects only); text not inspected",
-                 x=0.01, ha="left", color=INK, fontsize=12)
+    fig.suptitle(title, x=0.01, ha="left", color=INK, fontsize=12)
     fig.tight_layout()
     fig.savefig(path, dpi=150, facecolor=SURFACE)
     plt.close(fig)
