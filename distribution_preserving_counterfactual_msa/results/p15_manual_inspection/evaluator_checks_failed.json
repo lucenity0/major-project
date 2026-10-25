@@ -1,0 +1,9 @@
+{
+  "run_id": "evaluator_score_20261025T094901Z_seed0",
+  "complete": false,
+  "ids_match": true,
+  "visual_identical_to_saanvi": false,
+  "span_minutes": 1076.1869166666665,
+  "independence": true,
+  "passed": false
+}
