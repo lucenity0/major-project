@@ -1,0 +1,4 @@
+2026-10-25T11:08:39Z INFO run evaluator_score_20261025T110839Z_seed0 started: seed 0, device cuda, config sha256 34e11d783a0c, commit 6ebe13504655
+2026-10-25T11:08:39Z INFO checks before scoring: {'complete': True, 'ids_match': True, 'visual_identical_to_saanvi': False, 'span_minutes': 1168.5109833333333, 'independence': True, 'passed': True}
+2026-10-25T11:08:40Z INFO evaluator outcome (original protocol): unsound {'text': 'unsound', 'audio': 'unsound', 'visual': 'unsound'}
+2026-10-25T11:08:40Z INFO run evaluator_score_20261025T110839Z_seed0 completed after 1.2 s
