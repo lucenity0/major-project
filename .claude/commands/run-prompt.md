@@ -75,8 +75,10 @@ Hard-stop conditions:
 - validation/test information reaching candidate selection, thresholds or tuning
 - being pushed toward changing the intervention after seeing test results
 - any stopping-rule violation
-- a decision gate that is FAIL or NEEDS-JUDGEMENT (see CLAUDE.md)
-- inspection results (P15) showing the mechanism is unsound
+- a decision gate that is FAIL or NEEDS-JUDGEMENT (see CLAUDE.md). **Exception:** G2 (P17) and G3 (P18) are
+  recorded, not blocking (CLAUDE.md, "Supervisor decisions in force", decision 3). Write the outcome as the
+  criteria give it into the log, the PR and the issue comment, and continue with section 6.
+- inspection results (P15) showing the mechanism is unsound (P15 has since been closed by supervisor decision; see #16)
 
 If any of these triggers:
 
@@ -96,6 +98,12 @@ If any of these triggers:
    `phase-2.md`). Use the protocol's required evidence for that checkpoint as headings. Under each, list
    the concrete evidence with links to logs/results/tables, then the gate outcomes so far and open
    concerns. Do not block on it.
+4. Apply the "Supervisor decisions in force" in `CLAUDE.md`:
+   - the log has its `## In plain words` section
+   - P26, P27 and P29 produce both the main and the all-RQ version
+   - if this prompt completes a research question (P16, P18, P23, P25), write `paper/rq_summaries/RQn.md`
+5. Run `python3 scripts/export_supervisor.py`. It must finish without error. The export is git-ignored, so don't
+   commit it.
 
 ## 7. Ship
 
@@ -124,5 +132,11 @@ If any of these triggers:
    Never merge a draft or BLOCKED PR. If the merge command is not permitted on this machine, ask Saanvi to
    click **Merge pull request → "Create a merge commit"** on the PR page instead.
 3. `git switch main && git pull --ff-only`
-4. Report in a few lines: what was done, the headline numbers, any caveats, and the PR URL. Then tell her
-   `/clear`, then `/run-prompt next`.
+4. Run `python3 scripts/export_supervisor.py` again on the updated main. Then report in a few lines:
+   - what was done
+   - the headline numbers
+   - any caveats
+   - the PR URL
+   - the export folder it printed (that folder is what goes on the supervisor's pen drive)
+
+   Then tell her `/clear`, then `/run-prompt next`.
