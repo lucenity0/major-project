@@ -65,6 +65,18 @@ opens a **draft** PR, labels the issue `status:blocked`, explains the evidence a
 - Wait for the decision in the issue thread from Nafees or the professor. Then `/clear` and
   `/run-prompt N` again, and tell Claude what was decided.
 
+## The supervisor's Word export (pen drive)
+
+The professor reads the study in Word, per research question. After every prompt, Claude runs
+`python3 scripts/export_supervisor.py`, which rebuilds `paper/supervisor_export/Supervisor_Export_<date>/`:
+
+- one folder per research question (plus Foundation, Method, Paper and Checkpoints)
+- one .docx per finished prompt, with that prompt's figures next to it
+- a `00_README.docx`
+
+Copy that folder to the pen drive. Anyone can rebuild it from a fresh `git pull`; it needs nothing beyond Python 3.
+Don't edit the Word files by hand. Fix the log in git and re-export.
+
 ## Never
 
 - Never run any prompt on a different computer. `/run-prompt` checks the machine fingerprint recorded in P00.

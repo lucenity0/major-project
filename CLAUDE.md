@@ -111,7 +111,40 @@ Gates G1–G6 (P16, P17, P18, P20, P25, P28) and SR1 (P02) are judged only again
 pre-registered in `analysis/GATE_CRITERIA.md`. Outcome is PASS, FAIL or NEEDS-JUDGEMENT (no criterion
 exists, or the evidence is borderline). On FAIL, NEEDS-JUDGEMENT or any stopping-rule violation, take
 the **BLOCKED path** described in `.claude/commands/run-prompt.md`. Claude never redesigns the method
-by itself after a gate fails. Redesign is a human (supervisor) decision.
+by itself after a gate fails. Redesign is a human (supervisor) decision. The one exception is G2/G3
+(decision 3 below).
+
+## Supervisor decisions in force (Phase 2 Review 2, 2026-10-27)
+
+Recorded on #16 by @lucenity0. Where they differ from earlier instructions, these apply.
+
+1. **P15 is closed, not passed.** Both inspection results stay **unsound** and are reported as a negative
+   result. P14 is unchanged (the supervisor: the P14 results "are looking great alone"). The evaluator's
+   ratings were checked for a reversed yes/no scale, and there is no evidence of one, so nothing was
+   reversed. Never reverse, re-score or drop those ratings.
+2. **RQ2 is excluded from the main paper** (the supervisor: "drop any research question that relied on
+   P15"). Team decision: P17 and P18 still run in their normal order, as part of an **all-RQ version**
+   kept in case the supervisor brings RQ2 back. If RQ2 is ever reported, P15 is reported with it.
+3. **G2 (P17) and G3 (P18) do not block.** On FAIL or NEEDS-JUDGEMENT there, record the outcome
+   exactly as the pre-registered criteria give it and report it as a negative result. The PR is then
+   merged as DONE, and the next prompt may start. G1, G4, G5, G6 and every stopping rule still take the
+   BLOCKED path.
+4. **Two paper versions.** The *main* version covers RQ1, RQ3 and RQ4. The *all-RQ* version adds RQ2.
+   P26, P27 and P29 produce both:
+   - main outputs in their `results_dir`; all-RQ outputs in `results_dir/all_rq/`
+   - Tables 5 and 6 are all-RQ only
+   - P26's main table leaves out the target-change, drift and leakage columns
+   - P27's main analysis covers H1, H3 and H4; the all-RQ analysis adds H2
+   - P29's main selection leaves out the "successful/unsuccessful intervention" and "high/low leakage"
+     categories
+5. **The supervisor reads the study per research question, in Word, from a pen drive.** For every prompt:
+   - the experiment log gets an `## In plain words` section (format below)
+   - after the log is written, run `python3 scripts/export_supervisor.py`. It rebuilds the git-ignored
+     `paper/supervisor_export/` with one .docx per prompt, in per-RQ folders. Never hand-edit those files.
+   - a prompt that completes a research question (P16 → RQ1, P18 → RQ2, P23 → RQ3, P25 → RQ4) also writes
+     `paper/rq_summaries/RQn.md`. It contains: the question and hypothesis, the answer in plain words, the
+     key evidence table with CIs, the gate outcome(s), and the caveats.
+6. **The order is unchanged:** P16 → P30, one prompt per session, on Saanvi's laptop.
 
 ## Experiment log format (`paper/experiment_log/PNN.md`)
 
@@ -120,6 +153,8 @@ by itself after a gate fails. Redesign is a human (supervisor) decision.
 Issue: #<n> · PR: #<n> · Branch: pNN-<slug> · Status: DONE | BLOCKED
 Ran: <ISO start> → <ISO end> · Machine fingerprint: <16 hex> · Claude Code <version> · Model: <model id>
 
+## In plain words         (from P15 on: 4–6 sentences for the supervisor, no jargon — what was asked,
+                          what was done, what came out, what it means for the research question)
 ## What was done
 ## Key results            (the filled result table(s), with CIs / mean ± std)
 ## Files produced         (paths, with one line each)
