@@ -1,0 +1,3 @@
+2026-10-15T18:32:43Z INFO run prepare_20261015T183243Z_seed0 started: seed 0, device cuda, config sha256 34e11d783a0c, commit e6b9d1ab0f37
+2026-10-15T18:32:43Z INFO prepared 200 pairs for rating ({'visual': 100, 'audio': 100}; text not inspected, Amendment 1) in data/processed/p15_inspection
+2026-10-15T18:32:43Z INFO run prepare_20261015T183243Z_seed0 completed after 0.8 s

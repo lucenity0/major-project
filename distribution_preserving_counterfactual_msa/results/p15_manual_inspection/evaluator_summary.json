@@ -1,0 +1,177 @@
+{
+  "run_id": "evaluator_score_20261025T110839Z_seed0",
+  "protocol": "interventions/INSPECTION_PROTOCOL.md (Amendment 2)",
+  "inspector": [
+    "Mandarin-fluent evaluator"
+  ],
+  "per_modality": {
+    "text": {
+      "label": "text",
+      "n": 100,
+      "share": {
+        "successful": 0.01,
+        "partially successful": 0.06,
+        "unsuccessful": 0.93
+      },
+      "count": {
+        "successful": 1,
+        "partially successful": 6,
+        "unsuccessful": 93
+      },
+      "criteria": {
+        "c1_target_changes": {
+          "yes": 97,
+          "partly": 2,
+          "no": 1
+        },
+        "c2_unrelated_minimal": {
+          "yes": 2,
+          "partly": 17,
+          "no": 81
+        },
+        "c3_nuisance_minimal": {
+          "yes": 4,
+          "partly": 27,
+          "no": 69
+        },
+        "c4_no_crossmodal_inconsistency": {
+          "yes": 8,
+          "partly": 21,
+          "no": 71
+        }
+      },
+      "outcome": "unsound"
+    },
+    "audio": {
+      "label": "audio",
+      "n": 100,
+      "share": {
+        "successful": 0.0,
+        "partially successful": 0.04,
+        "unsuccessful": 0.96
+      },
+      "count": {
+        "successful": 0,
+        "partially successful": 4,
+        "unsuccessful": 96
+      },
+      "criteria": {
+        "c1_target_changes": {
+          "yes": 98,
+          "partly": 2,
+          "no": 0
+        },
+        "c2_unrelated_minimal": {
+          "yes": 2,
+          "partly": 6,
+          "no": 92
+        },
+        "c3_nuisance_minimal": {
+          "yes": 3,
+          "partly": 12,
+          "no": 85
+        },
+        "c4_no_crossmodal_inconsistency": {
+          "yes": 6,
+          "partly": 17,
+          "no": 77
+        }
+      },
+      "outcome": "unsound"
+    },
+    "visual": {
+      "label": "visual",
+      "n": 100,
+      "share": {
+        "successful": 0.0,
+        "partially successful": 0.1,
+        "unsuccessful": 0.9
+      },
+      "count": {
+        "successful": 0,
+        "partially successful": 10,
+        "unsuccessful": 90
+      },
+      "criteria": {
+        "c1_target_changes": {
+          "yes": 96,
+          "partly": 4,
+          "no": 0
+        },
+        "c2_unrelated_minimal": {
+          "yes": 9,
+          "partly": 6,
+          "no": 85
+        },
+        "c3_nuisance_minimal": {
+          "yes": 4,
+          "partly": 14,
+          "no": 82
+        },
+        "c4_no_crossmodal_inconsistency": {
+          "yes": 10,
+          "partly": 25,
+          "no": 65
+        }
+      },
+      "outcome": "unsound"
+    }
+  },
+  "outcome_original_protocol": "unsound",
+  "visual_agreement_with_saanvi": {
+    "c1_target_changes": {
+      "kappa": 0.10958904109589049,
+      "ci95": [
+        -0.016951482002590376,
+        0.27363283945351197
+      ],
+      "observed_agreement": 0.74,
+      "n_boot_finite": 1000
+    },
+    "c2_unrelated_minimal": {
+      "kappa": 0.07511561054868139,
+      "ci95": [
+        0.021523359329180897,
+        0.14120680061608126
+      ],
+      "observed_agreement": 0.26,
+      "n_boot_finite": 1000
+    },
+    "c3_nuisance_minimal": {
+      "kappa": 0.17329093799682033,
+      "ci95": [
+        0.057520329560395586,
+        0.29369697512605303
+      ],
+      "observed_agreement": 0.48,
+      "n_boot_finite": 1000
+    },
+    "c4_no_crossmodal_inconsistency": {
+      "kappa": 0.0661478599221789,
+      "ci95": [
+        -0.025641025641025546,
+        0.17228850078773114
+      ],
+      "observed_agreement": 0.64,
+      "n_boot_finite": 1000
+    },
+    "overall": {
+      "kappa": 0.09090909090909098,
+      "ci95": [
+        -0.0736247786881875,
+        0.3893176374092413
+      ],
+      "observed_agreement": 0.88,
+      "n_boot_finite": 1000
+    }
+  },
+  "checks": {
+    "complete": true,
+    "ids_match": true,
+    "visual_identical_to_saanvi": false,
+    "span_minutes": 1168.5109833333333,
+    "independence": true,
+    "passed": true
+  },
+  "amendment1_outcome": "unsound"
+}

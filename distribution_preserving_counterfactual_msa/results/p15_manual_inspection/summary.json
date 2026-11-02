@@ -1,0 +1,98 @@
+{
+  "run_id": "score_20261008T114907Z_seed0",
+  "protocol": "interventions/INSPECTION_PROTOCOL.md (Amendment 1)",
+  "inspector": [
+    "Saanvi"
+  ],
+  "per_modality": {
+    "visual": {
+      "label": "visual",
+      "n": 100,
+      "scope": "C1-C4 as pre-registered",
+      "share": {
+        "successful": 0.0,
+        "partially successful": 0.04,
+        "unsuccessful": 0.96
+      },
+      "count": {
+        "successful": 0,
+        "partially successful": 4,
+        "unsuccessful": 96
+      },
+      "criteria": {
+        "c1_target_changes": {
+          "yes": 73,
+          "partly": 18,
+          "no": 9
+        },
+        "c2_unrelated_minimal": {
+          "yes": 45,
+          "partly": 39,
+          "no": 16
+        },
+        "c3_nuisance_minimal": {
+          "yes": 7,
+          "partly": 58,
+          "no": 35
+        },
+        "c4_no_crossmodal_inconsistency": {
+          "yes": 5,
+          "partly": 2,
+          "no": 93
+        }
+      },
+      "outcome": "unsound"
+    },
+    "audio": {
+      "label": "audio (non-semantic aspects only)",
+      "n": 100,
+      "scope": "non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator",
+      "share": {
+        "successful": 0.06,
+        "partially successful": 0.49,
+        "unsuccessful": 0.45
+      },
+      "count": {
+        "successful": 6,
+        "partially successful": 49,
+        "unsuccessful": 45
+      },
+      "criteria": {
+        "c1_target_changes": {
+          "yes": 68,
+          "partly": 22,
+          "no": 10
+        },
+        "c2_unrelated_minimal": {
+          "yes": 59,
+          "partly": 28,
+          "no": 13
+        },
+        "c3_nuisance_minimal": {
+          "yes": 18,
+          "partly": 56,
+          "no": 26
+        },
+        "c4_no_crossmodal_inconsistency": {
+          "yes": 13,
+          "partly": 52,
+          "no": 35
+        }
+      },
+      "outcome": "NEEDS-JUDGEMENT"
+    },
+    "text": {
+      "label": "text",
+      "n": 100,
+      "scope": "not inspected manually (Amendment 1); recorded as a limitation",
+      "outcome": "not inspected"
+    }
+  },
+  "outcome": "unsound",
+  "limitations": [
+    "The Mandarin text was not inspected manually and the semantic content of the Mandarin speech was not assessed: P15 is not a semantic validation of the Mandarin text or speech.",
+    "Semantic minimality and cross-modal leakage are validated quantitatively in P17 (G2) and P18 (G3).",
+    "An audio 'successful' pair means the voice's emotion changes while speaking style, voice, recording and voice-face fit stay comparable; it says nothing about whether the meaning of what is said is comparable.",
+    "One rater, who is not a Mandarin speaker; no inter-rater agreement."
+  ]
+}

@@ -34,4 +34,20 @@ Values are copied from the owning prompt's `results/` output. Format: mean ± st
   - text: same video 51%, weak match 19%, median distance 34.3 vs 38.9 for a random training sample.
   - audio: same video 39%, weak match 13%, median distance 5.7 vs 7.7 for a random training sample.
   - visual: same video 47%, weak match 23%, median distance 17.9 vs 27.8 for a random training sample.
-- **P15** adds the manual-inspection results.
+- **P15 manual inspection:** 100 pairs per modality from training and validation originals, with two pre-registered
+  results. Both are **unsound**. The supervisor closed P15 as not passed (2026-10-27), and the outcome stays unsound
+  as a reported negative result. RQ2 is excluded from the main paper. A post-hoc scale-direction check
+  (`results/p15_manual_inspection/scale_direction_check.md`) found no sign that the evaluator used the scale backwards,
+  so no rating was reversed.
+  - **Mandarin-fluent evaluator** (`results/p15_manual_inspection/evaluator_report.md`, Amendment 2): all 300 pairs
+    under the original protocol.
+    - Unsuccessful: text 93%, audio 96%, visual 90%, so all three are **unsound**.
+    - The target attribute changed in almost every pair (C1 yes 96–98%). Unrelated content (C2) and nuisance factors
+      (C3) were mostly not preserved.
+  - **Second rater, not a Mandarin speaker** (`results/p15_manual_inspection/report.md`, Amendment 1):
+    - **Visual:** 96% unsuccessful, so **unsound**. C4, cross-modal inconsistency, was "no" in 93 pairs.
+    - **Audio** (non-semantic aspects only): 45% unsuccessful, so NEEDS-JUDGEMENT.
+    - **Text:** not inspected.
+  - **Visual agreement between the raters:** both call the same 87 pairs unsuccessful, but κ on the overall class is
+    0.09 [−0.07, 0.39], and per criterion it is 0.07–0.17.
+  - The example rows above are seeded draws from the test set and were not part of the inspected sample.

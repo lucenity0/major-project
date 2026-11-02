@@ -1,0 +1,158 @@
+{
+  "run_id": "posthoc_20261008T115116Z_seed0",
+  "status": "POST-HOC, not pre-registered; cannot change the P15 outcome",
+  "visual": {
+    "unsuccessful": 96,
+    "D1_criteria_among_unsuccessful": {
+      "c1_target_changes": {
+        "no": 9,
+        "only_no": 2
+      },
+      "c2_unrelated_minimal": {
+        "no": 16,
+        "only_no": 1
+      },
+      "c3_nuisance_minimal": {
+        "no": 35,
+        "only_no": 0
+      },
+      "c4_no_crossmodal_inconsistency": {
+        "no": 93,
+        "only_no": 54
+      }
+    },
+    "D2_by_candidate_source": {
+      "same_video": {
+        "False": {
+          "n": 52,
+          "unsuccessful": 1.0,
+          "no_share": {
+            "c1_target_changes": 0.057692307692307696,
+            "c2_unrelated_minimal": 0.17307692307692307,
+            "c3_nuisance_minimal": 0.34615384615384615,
+            "c4_no_crossmodal_inconsistency": 0.9807692307692307
+          }
+        },
+        "True": {
+          "n": 48,
+          "unsuccessful": 0.9166666666666666,
+          "no_share": {
+            "c1_target_changes": 0.125,
+            "c2_unrelated_minimal": 0.14583333333333334,
+            "c3_nuisance_minimal": 0.3541666666666667,
+            "c4_no_crossmodal_inconsistency": 0.875
+          }
+        }
+      },
+      "stage": {
+        "S1_same_video": {
+          "n": 48,
+          "unsuccessful": 0.9166666666666666,
+          "no_share": {
+            "c1_target_changes": 0.125,
+            "c2_unrelated_minimal": 0.14583333333333334,
+            "c3_nuisance_minimal": 0.3541666666666667,
+            "c4_no_crossmodal_inconsistency": 0.875
+          }
+        },
+        "S2_cross_video": {
+          "n": 52,
+          "unsuccessful": 1.0,
+          "no_share": {
+            "c1_target_changes": 0.057692307692307696,
+            "c2_unrelated_minimal": 0.17307692307692307,
+            "c3_nuisance_minimal": 0.34615384615384615,
+            "c4_no_crossmodal_inconsistency": 0.9807692307692307
+          }
+        }
+      }
+    }
+  },
+  "audio": {
+    "unsuccessful": 45,
+    "D1_criteria_among_unsuccessful": {
+      "c1_target_changes": {
+        "no": 10,
+        "only_no": 1
+      },
+      "c2_unrelated_minimal": {
+        "no": 13,
+        "only_no": 4
+      },
+      "c3_nuisance_minimal": {
+        "no": 26,
+        "only_no": 0
+      },
+      "c4_no_crossmodal_inconsistency": {
+        "no": 35,
+        "only_no": 9
+      }
+    },
+    "D2_by_candidate_source": {
+      "same_video": {
+        "False": {
+          "n": 72,
+          "unsuccessful": 0.4583333333333333,
+          "no_share": {
+            "c1_target_changes": 0.05555555555555555,
+            "c2_unrelated_minimal": 0.1111111111111111,
+            "c3_nuisance_minimal": 0.2638888888888889,
+            "c4_no_crossmodal_inconsistency": 0.3888888888888889
+          }
+        },
+        "True": {
+          "n": 28,
+          "unsuccessful": 0.42857142857142855,
+          "no_share": {
+            "c1_target_changes": 0.21428571428571427,
+            "c2_unrelated_minimal": 0.17857142857142858,
+            "c3_nuisance_minimal": 0.25,
+            "c4_no_crossmodal_inconsistency": 0.25
+          }
+        }
+      },
+      "stage": {
+        "S1_same_video": {
+          "n": 27,
+          "unsuccessful": 0.4074074074074074,
+          "no_share": {
+            "c1_target_changes": 0.2222222222222222,
+            "c2_unrelated_minimal": 0.18518518518518517,
+            "c3_nuisance_minimal": 0.2222222222222222,
+            "c4_no_crossmodal_inconsistency": 0.2222222222222222
+          }
+        },
+        "S2_cross_video": {
+          "n": 71,
+          "unsuccessful": 0.4647887323943662,
+          "no_share": {
+            "c1_target_changes": 0.056338028169014086,
+            "c2_unrelated_minimal": 0.11267605633802817,
+            "c3_nuisance_minimal": 0.2676056338028169,
+            "c4_no_crossmodal_inconsistency": 0.39436619718309857
+          }
+        },
+        "S3_same_video_no_nontarget_match": {
+          "n": 1,
+          "unsuccessful": 1.0,
+          "no_share": {
+            "c1_target_changes": 0.0,
+            "c2_unrelated_minimal": 0.0,
+            "c3_nuisance_minimal": 1.0,
+            "c4_no_crossmodal_inconsistency": 1.0
+          }
+        },
+        "S4_cross_video_no_nontarget_match": {
+          "n": 1,
+          "unsuccessful": 0.0,
+          "no_share": {
+            "c1_target_changes": 0.0,
+            "c2_unrelated_minimal": 0.0,
+            "c3_nuisance_minimal": 0.0,
+            "c4_no_crossmodal_inconsistency": 0.0
+          }
+        }
+      }
+    }
+  }
+}

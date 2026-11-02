@@ -1,0 +1,4 @@
+2026-10-25T09:49:01Z INFO run evaluator_score_20261025T094901Z_seed0 started: seed 0, device cuda, config sha256 34e11d783a0c, commit fb6d9b4403d8
+2026-10-25T09:49:01Z INFO checks before scoring: {'complete': False, 'ids_match': True, 'visual_identical_to_saanvi': False, 'span_minutes': 1076.1869166666665, 'independence': True, 'passed': False}
+2026-10-25T09:49:01Z ERROR a pre-registered check failed: nothing scored (report on #16)
+2026-10-25T09:49:01Z INFO run evaluator_score_20261025T094901Z_seed0 completed after 0.1 s

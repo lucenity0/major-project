@@ -1,0 +1,8 @@
+2026-11-02T07:01:35Z INFO run scale_check_20261102T070135Z_seed0 started: seed 0, device cuda, config sha256 34e11d783a0c, commit 5fa1d8d971fa
+2026-11-02T07:01:35Z ERROR run failed
+Traceback (most recent call last):
+  File "C:\Users\Saanvi S\Major_Project\distribution_preserving_counterfactual_msa\experiments\p15_scale_direction_check.py", line 109, in main
+    assert sv[CRIT].isin(FLIP).all(axis=None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+2026-11-02T07:01:35Z INFO run scale_check_20261102T070135Z_seed0 failed after 0.2 s

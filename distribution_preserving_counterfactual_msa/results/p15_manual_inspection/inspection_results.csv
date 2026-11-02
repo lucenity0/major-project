@@ -1,0 +1,301 @@
+pair_id,modality,original_id,original_split,candidate_id,c1_target_changes,c2_unrelated_minimal,c3_nuisance_minimal,c4_no_crossmodal_inconsistency,notes,inspector,overall,scope
+T001,text,video_0001$_$0020,train,video_0059$_$0010,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T002,text,video_0040$_$0032,train,video_0040$_$0006,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T003,text,video_0049$_$0004,train,video_0017$_$0017,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T004,text,video_0060$_$0017,train,video_0045$_$0012,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T005,text,video_0009$_$0015,valid,video_0009$_$0012,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T006,text,video_0042$_$0012,train,video_0028$_$0010,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T007,text,video_0056$_$0038,train,video_0056$_$0078,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T008,text,video_0045$_$0066,valid,video_0045$_$0099,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T009,text,video_0056$_$0028,train,video_0056$_$0067,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T010,text,video_0023$_$0056,train,video_0017$_$0007,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T011,text,video_0022$_$0018,train,video_0045$_$0084,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T012,text,video_0043$_$0060,train,video_0043$_$0018,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T013,text,video_0049$_$0009,train,video_0047$_$0002,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T014,text,video_0030$_$0032,train,video_0030$_$0026,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T015,text,video_0025$_$0027,valid,video_0043$_$0016,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T016,text,video_0015$_$0022,train,video_0043$_$0016,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T017,text,video_0008$_$0001,train,video_0043$_$0016,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T018,text,video_0007$_$0005,train,video_0059$_$0010,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T019,text,video_0045$_$0081,train,video_0045$_$0017,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T020,text,video_0025$_$0039,train,video_0025$_$0034,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T021,text,video_0013$_$0023,train,video_0017$_$0007,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T022,text,video_0054$_$0010,train,video_0054$_$0056,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T023,text,video_0031$_$0027,valid,video_0031$_$0017,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T024,text,video_0016$_$0029,train,video_0002$_$0002,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T025,text,video_0031$_$0006,valid,video_0047$_$0040,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T026,text,video_0054$_$0067,train,video_0054$_$0029,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T027,text,video_0023$_$0005,train,video_0023$_$0001,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T028,text,video_0011$_$0002,train,video_0011$_$0003,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T029,text,video_0042$_$0015,train,video_0012$_$0035,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T030,text,video_0016$_$0019,train,video_0017$_$0009,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T031,text,video_0008$_$0005,train,video_0017$_$0007,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T032,text,video_0043$_$0020,train,video_0056$_$0067,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T033,text,video_0054$_$0045,train,video_0054$_$0082,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T034,text,video_0053$_$0030,train,video_0014$_$0029,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T035,text,video_0038$_$0019,train,video_0038$_$0017,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T036,text,video_0002$_$0006,valid,video_0002$_$0027,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T037,text,video_0028$_$0015,train,video_0046$_$0016,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T038,text,video_0023$_$0055,train,video_0017$_$0007,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T039,text,video_0045$_$0082,valid,video_0045$_$0017,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T040,text,video_0060$_$0036,train,video_0060$_$0005,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T041,text,video_0012$_$0006,train,video_0024$_$0038,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T042,text,video_0009$_$0022,valid,video_0009$_$0012,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T043,text,video_0035$_$0010,train,video_0035$_$0009,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T044,text,video_0053$_$0034,train,video_0053$_$0002,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T045,text,video_0012$_$0030,train,video_0017$_$0017,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T046,text,video_0024$_$0032,train,video_0024$_$0111,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T047,text,video_0016$_$0002,train,video_0024$_$0016,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T048,text,video_0024$_$0043,train,video_0043$_$0016,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T049,text,video_0051$_$0059,valid,video_0051$_$0062,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T050,text,video_0014$_$0009,train,video_0014$_$0029,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T051,text,video_0024$_$0066,train,video_0030$_$0026,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T052,text,video_0046$_$0011,train,video_0046$_$0033,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T053,text,video_0045$_$0062,train,video_0014$_$0009,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T054,text,video_0025$_$0026,train,video_0045$_$0067,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T055,text,video_0036$_$0008,valid,video_0040$_$0038,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T056,text,video_0027$_$0042,train,video_0028$_$0010,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T057,text,video_0015$_$0026,train,video_0045$_$0067,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T058,text,video_0054$_$0076,train,video_0054$_$0127,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T059,text,video_0017$_$0013,train,video_0039$_$0003,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T060,text,video_0029$_$0006,train,video_0001$_$0024,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T061,text,video_0031$_$0008,valid,video_0031$_$0017,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T062,text,video_0046$_$0030,train,video_0012$_$0028,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T063,text,video_0002$_$0022,train,video_0024$_$0047,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T064,text,video_0054$_$0004,train,video_0054$_$0082,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T065,text,video_0012$_$0046,train,video_0012$_$0028,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T066,text,video_0056$_$0046,train,video_0001$_$0018,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T067,text,video_0016$_$0011,train,video_0030$_$0026,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T068,text,video_0017$_$0003,train,video_0017$_$0009,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T069,text,video_0054$_$0009,train,video_0054$_$0016,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T070,text,video_0024$_$0108,valid,video_0027$_$0041,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T071,text,video_0013$_$0028,valid,video_0013$_$0032,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T072,text,video_0054$_$0181,train,video_0054$_$0187,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T073,text,video_0009$_$0023,train,video_0047$_$0040,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T074,text,video_0058$_$0015,train,video_0056$_$0078,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T075,text,video_0055$_$0001,train,video_0047$_$0040,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T076,text,video_0010$_$0003,train,video_0010$_$0016,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T077,text,video_0054$_$0125,train,video_0054$_$0034,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T078,text,video_0053$_$0019,train,video_0053$_$0020,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T079,text,video_0038$_$0023,train,video_0057$_$0011,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T080,text,video_0057$_$0022,train,video_0045$_$0105,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T081,text,video_0054$_$0018,train,video_0051$_$0057,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T082,text,video_0005$_$0006,train,video_0030$_$0026,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T083,text,video_0045$_$0048,train,video_0045$_$0071,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T084,text,video_0014$_$0029,train,video_0014$_$0020,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T085,text,video_0044$_$0004,valid,video_0054$_$0096,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T086,text,video_0053$_$0026,train,video_0043$_$0016,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T087,text,video_0045$_$0049,train,video_0045$_$0084,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T088,text,video_0035$_$0019,train,video_0035$_$0021,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T089,text,video_0036$_$0007,valid,video_0017$_$0017,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T090,text,video_0026$_$0014,valid,video_0026$_$0025,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T091,text,video_0024$_$0111,train,video_0045$_$0099,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T092,text,video_0012$_$0043,train,video_0012$_$0028,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T093,text,video_0034$_$0001,valid,video_0026$_$0025,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T094,text,video_0047$_$0082,train,video_0047$_$0040,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T095,text,video_0053$_$0032,train,video_0001$_$0024,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T096,text,video_0056$_$0091,valid,video_0056$_$0067,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T097,text,video_0053$_$0003,train,video_0053$_$0002,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T098,text,video_0046$_$0029,train,video_0046$_$0033,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T099,text,video_0012$_$0033,train,video_0012$_$0036,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+T100,text,video_0045$_$0052,train,video_0045$_$0095,,,,,,,not inspected,not inspected manually (Amendment 1); recorded as a limitation
+A001,audio,video_0046$_$0058,train,video_0046$_$0041,yes,yes,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A002,audio,video_0051$_$0019,valid,video_0042$_$0003,yes,partly,yes,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A003,audio,video_0024$_$0060,train,video_0043$_$0045,yes,yes,yes,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A004,audio,video_0012$_$0044,valid,video_0054$_$0024,yes,yes,partly,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A005,audio,video_0054$_$0015,train,video_0054$_$0003,no,no,yes,yes,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A006,audio,video_0005$_$0006,train,video_0051$_$0069,yes,yes,partly,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A007,audio,video_0009$_$0032,train,video_0023$_$0054,yes,yes,partly,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A008,audio,video_0054$_$0156,train,video_0054$_$0024,partly,partly,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A009,audio,video_0054$_$0105,train,video_0054$_$0010,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A010,audio,video_0015$_$0011,valid,video_0024$_$0099,yes,partly,yes,yes,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A011,audio,video_0027$_$0047,valid,video_0046$_$0036,yes,yes,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A012,audio,video_0047$_$0087,valid,video_0047$_$0007,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A013,audio,video_0033$_$0004,train,video_0043$_$0045,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A014,audio,video_0002$_$0010,valid,video_0043$_$0045,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A015,audio,video_0044$_$0008,train,video_0053$_$0016,partly,partly,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A016,audio,video_0012$_$0045,valid,video_0043$_$0042,partly,partly,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A017,audio,video_0015$_$0037,train,video_0023$_$0017,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A018,audio,video_0034$_$0014,train,video_0025$_$0001,partly,partly,yes,yes,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A019,audio,video_0049$_$0010,train,video_0048$_$0030,yes,yes,yes,yes,,Saanvi,successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A020,audio,video_0046$_$0031,valid,video_0046$_$0015,partly,partly,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A021,audio,video_0058$_$0003,train,video_0051$_$0069,yes,yes,yes,yes,,Saanvi,successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A022,audio,video_0001$_$0024,train,video_0033$_$0003,partly,partly,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A023,audio,video_0011$_$0023,valid,video_0033$_$0003,yes,yes,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A024,audio,video_0031$_$0030,train,video_0029$_$0014,yes,yes,partly,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A025,audio,video_0007$_$0006,train,video_0007$_$0001,no,partly,yes,yes,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A026,audio,video_0046$_$0021,train,video_0051$_$0069,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A027,audio,video_0060$_$0004,train,video_0054$_$0022,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A028,audio,video_0053$_$0034,train,video_0054$_$0024,partly,partly,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A029,audio,video_0024$_$0081,train,video_0024$_$0114,yes,yes,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A030,audio,video_0027$_$0007,train,video_0043$_$0045,yes,yes,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A031,audio,video_0056$_$0065,train,video_0054$_$0024,yes,partly,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A032,audio,video_0043$_$0064,valid,video_0043$_$0042,partly,partly,yes,yes,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A033,audio,video_0013$_$0030,train,video_0043$_$0045,yes,yes,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A034,audio,video_0030$_$0026,train,video_0030$_$0039,yes,yes,yes,yes,,Saanvi,successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A035,audio,video_0054$_$0167,valid,video_0054$_$0076,yes,yes,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A036,audio,video_0037$_$0024,train,video_0025$_$0001,yes,yes,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A037,audio,video_0034$_$0010,train,video_0054$_$0114,yes,yes,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A038,audio,video_0006$_$0009,train,video_0002$_$0024,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A039,audio,video_0024$_$0013,valid,video_0025$_$0001,yes,partly,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A040,audio,video_0045$_$0042,train,video_0045$_$0025,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A041,audio,video_0031$_$0027,valid,video_0009$_$0016,yes,yes,yes,yes,,Saanvi,successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A042,audio,video_0026$_$0024,valid,video_0023$_$0054,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A043,audio,video_0054$_$0126,train,video_0054$_$0076,yes,yes,yes,yes,,Saanvi,successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A044,audio,video_0018$_$0007,train,video_0029$_$0014,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A045,audio,video_0040$_$0032,train,video_0051$_$0069,partly,partly,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A046,audio,video_0056$_$0003,train,video_0043$_$0045,yes,yes,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A047,audio,video_0047$_$0019,train,video_0055$_$0004,partly,partly,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A048,audio,video_0009$_$0016,train,video_0038$_$0014,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A049,audio,video_0051$_$0048,train,video_0024$_$0099,partly,partly,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A050,audio,video_0046$_$0049,train,video_0051$_$0069,yes,yes,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A051,audio,video_0045$_$0091,valid,video_0051$_$0069,yes,yes,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A052,audio,video_0034$_$0016,train,video_0052$_$0001,no,no,partly,partly,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A053,audio,video_0054$_$0165,train,video_0054$_$0024,yes,partly,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A054,audio,video_0054$_$0172,valid,video_0054$_$0076,yes,yes,yes,yes,,Saanvi,successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A055,audio,video_0036$_$0006,valid,video_0023$_$0054,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A056,audio,video_0050$_$0004,valid,video_0054$_$0038,yes,yes,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A057,audio,video_0028$_$0021,train,video_0023$_$0017,yes,partly,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A058,audio,video_0024$_$0098,train,video_0032$_$0018,partly,no,partly,partly,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A059,audio,video_0026$_$0021,train,video_0054$_$0022,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A060,audio,video_0041$_$0025,train,video_0030$_$0034,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A061,audio,video_0054$_$0153,train,video_0054$_$0038,partly,partly,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A062,audio,video_0054$_$0010,train,video_0054$_$0023,no,no,yes,yes,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A063,audio,video_0045$_$0048,train,video_0043$_$0045,partly,partly,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A064,audio,video_0035$_$0022,train,video_0051$_$0069,yes,partly,partly,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A065,audio,video_0060$_$0010,train,video_0054$_$0022,partly,no,partly,partly,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A066,audio,video_0013$_$0024,train,video_0047$_$0007,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A067,audio,video_0055$_$0033,train,video_0054$_$0022,yes,yes,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A068,audio,video_0008$_$0008,train,video_0032$_$0018,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A069,audio,video_0057$_$0001,train,video_0054$_$0024,partly,no,partly,partly,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A070,audio,video_0052$_$0009,train,video_0053$_$0023,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A071,audio,video_0055$_$0008,valid,video_0055$_$0022,yes,partly,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A072,audio,video_0023$_$0046,train,video_0023$_$0034,yes,partly,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A073,audio,video_0037$_$0004,train,video_0023$_$0054,partly,partly,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A074,audio,video_0028$_$0006,valid,video_0043$_$0045,no,no,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A075,audio,video_0052$_$0001,train,video_0054$_$0045,yes,yes,yes,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A076,audio,video_0039$_$0007,train,video_0023$_$0018,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A077,audio,video_0051$_$0056,train,video_0051$_$0047,no,no,partly,partly,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A078,audio,video_0043$_$0063,train,video_0043$_$0051,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A079,audio,video_0027$_$0041,train,video_0043$_$0045,no,no,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A080,audio,video_0010$_$0020,train,video_0051$_$0069,yes,yes,yes,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A081,audio,video_0024$_$0019,train,video_0054$_$0022,no,no,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A082,audio,video_0054$_$0058,valid,video_0054$_$0038,yes,yes,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A083,audio,video_0054$_$0091,train,video_0054$_$0021,no,no,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A084,audio,video_0040$_$0040,train,video_0049$_$0009,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A085,audio,video_0055$_$0027,train,video_0051$_$0069,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A086,audio,video_0021$_$0002,train,video_0014$_$0033,partly,partly,yes,yes,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A087,audio,video_0038$_$0025,train,video_0048$_$0030,partly,yes,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A088,audio,video_0048$_$0027,valid,video_0051$_$0069,yes,yes,yes,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A089,audio,video_0040$_$0020,train,video_0023$_$0017,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A090,audio,video_0038$_$0010,valid,video_0038$_$0016,partly,partly,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A091,audio,video_0046$_$0060,train,video_0054$_$0024,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A092,audio,video_0037$_$0016,valid,video_0029$_$0018,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A093,audio,video_0051$_$0020,valid,video_0051$_$0047,no,no,partly,partly,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A094,audio,video_0042$_$0008,train,video_0046$_$0008,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A095,audio,video_0039$_$0001,train,video_0043$_$0045,partly,no,partly,partly,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A096,audio,video_0054$_$0002,train,video_0054$_$0055,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A097,audio,video_0046$_$0050,valid,video_0046$_$0013,partly,partly,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A098,audio,video_0013$_$0004,train,video_0047$_$0007,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A099,audio,video_0027$_$0022,train,video_0054$_$0022,yes,partly,no,no,,Saanvi,unsuccessful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+A100,audio,video_0023$_$0050,valid,video_0023$_$0017,yes,yes,partly,partly,,Saanvi,partially successful,non-semantic aspects only (Amendment 1); semantic speech content: not assessed — requires a fluent Mandarin evaluator
+V001,visual,video_0036$_$0028,train,video_0023$_$0001,partly,yes,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V002,visual,video_0002$_$0013,train,video_0025$_$0011,partly,yes,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V003,visual,video_0009$_$0012,train,video_0012$_$0046,yes,partly,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V004,visual,video_0051$_$0042,train,video_0051$_$0014,yes,no,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V005,visual,video_0045$_$0035,train,video_0045$_$0002,no,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V006,visual,video_0002$_$0031,train,video_0002$_$0002,yes,no,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V007,visual,video_0024$_$0083,train,video_0024$_$0008,partly,no,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V008,visual,video_0028$_$0020,train,video_0045$_$0079,yes,partly,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V009,visual,video_0026$_$0019,train,video_0054$_$0018,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V010,visual,video_0056$_$0015,valid,video_0056$_$0053,yes,partly,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V011,visual,video_0047$_$0088,valid,video_0047$_$0024,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V012,visual,video_0045$_$0030,train,video_0045$_$0010,partly,yes,yes,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V013,visual,video_0054$_$0091,train,video_0054$_$0152,no,partly,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V014,visual,video_0027$_$0042,train,video_0045$_$0007,no,no,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V015,visual,video_0018$_$0011,train,video_0056$_$0066,partly,partly,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V016,visual,video_0045$_$0064,valid,video_0045$_$0043,partly,partly,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V017,visual,video_0035$_$0016,train,video_0035$_$0008,partly,partly,yes,yes,,Saanvi,partially successful,C1-C4 as pre-registered
+V018,visual,video_0047$_$0089,valid,video_0060$_$0042,yes,partly,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V019,visual,video_0043$_$0023,valid,video_0045$_$0043,yes,partly,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V020,visual,video_0011$_$0029,train,video_0012$_$0034,yes,partly,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V021,visual,video_0057$_$0001,train,video_0059$_$0005,yes,no,yes,yes,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V022,visual,video_0011$_$0006,train,video_0011$_$0003,yes,partly,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V023,visual,video_0060$_$0033,train,video_0060$_$0042,partly,no,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V024,visual,video_0054$_$0154,train,video_0054$_$0018,yes,partly,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V025,visual,video_0016$_$0020,valid,video_0016$_$0032,yes,no,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V026,visual,video_0042$_$0005,train,video_0059$_$0005,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V027,visual,video_0056$_$0009,train,video_0056$_$0057,yes,yes,yes,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V028,visual,video_0024$_$0023,train,video_0024$_$0112,yes,yes,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V029,visual,video_0001$_$0032,valid,video_0001$_$0013,yes,partly,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V030,visual,video_0027$_$0002,valid,video_0032$_$0005,yes,no,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V031,visual,video_0057$_$0016,train,video_0010$_$0035,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V032,visual,video_0047$_$0072,valid,video_0054$_$0018,no,partly,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V033,visual,video_0031$_$0004,train,video_0045$_$0035,yes,partly,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V034,visual,video_0012$_$0045,valid,video_0010$_$0011,yes,partly,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V035,visual,video_0031$_$0031,train,video_0014$_$0022,partly,partly,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V036,visual,video_0045$_$0017,train,video_0045$_$0054,no,yes,yes,yes,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V037,visual,video_0025$_$0042,train,video_0025$_$0011,yes,yes,partly,yes,,Saanvi,partially successful,C1-C4 as pre-registered
+V038,visual,video_0054$_$0071,train,video_0054$_$0177,yes,partly,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V039,visual,video_0024$_$0084,train,video_0024$_$0008,yes,partly,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V040,visual,video_0012$_$0034,train,video_0022$_$0003,yes,partly,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V041,visual,video_0037$_$0002,train,video_0038$_$0046,yes,no,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V042,visual,video_0056$_$0032,train,video_0024$_$0089,yes,partly,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V043,visual,video_0054$_$0033,train,video_0054$_$0101,no,yes,yes,yes,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V044,visual,video_0006$_$0009,train,video_0008$_$0005,yes,no,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V045,visual,video_0047$_$0017,train,video_0047$_$0001,yes,partly,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V046,visual,video_0054$_$0097,train,video_0054$_$0153,yes,no,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V047,visual,video_0025$_$0040,train,video_0046$_$0016,no,partly,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V048,visual,video_0051$_$0046,train,video_0051$_$0035,no,partly,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V049,visual,video_0037$_$0018,valid,video_0024$_$0044,yes,no,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V050,visual,video_0001$_$0001,train,video_0001$_$0030,yes,partly,partly,partly,,Saanvi,partially successful,C1-C4 as pre-registered
+V051,visual,video_0013$_$0030,train,video_0059$_$0005,partly,yes,yes,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V052,visual,video_0014$_$0020,train,video_0027$_$0016,yes,no,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V053,visual,video_0009$_$0039,train,video_0009$_$0033,yes,partly,partly,partly,,Saanvi,partially successful,C1-C4 as pre-registered
+V054,visual,video_0054$_$0096,train,video_0054$_$0078,partly,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V055,visual,video_0038$_$0046,train,video_0035$_$0008,partly,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V056,visual,video_0046$_$0017,valid,video_0005$_$0009,partly,partly,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V057,visual,video_0039$_$0007,train,video_0054$_$0144,partly,partly,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V058,visual,video_0053$_$0054,train,video_0016$_$0006,partly,partly,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V059,visual,video_0019$_$0004,train,video_0039$_$0007,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V060,visual,video_0040$_$0037,train,video_0052$_$0017,yes,partly,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V061,visual,video_0051$_$0014,train,video_0054$_$0078,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V062,visual,video_0058$_$0008,valid,video_0054$_$0018,yes,partly,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V063,visual,video_0009$_$0014,valid,video_0009$_$0033,yes,partly,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V064,visual,video_0030$_$0036,train,video_0045$_$0002,yes,partly,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V065,visual,video_0030$_$0035,train,video_0059$_$0005,yes,no,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V066,visual,video_0043$_$0049,train,video_0055$_$0029,yes,partly,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V067,visual,video_0024$_$0012,train,video_0024$_$0003,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V068,visual,video_0045$_$0008,train,video_0045$_$0048,yes,partly,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V069,visual,video_0030$_$0031,train,video_0054$_$0018,yes,partly,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V070,visual,video_0038$_$0027,train,video_0040$_$0043,yes,no,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V071,visual,video_0023$_$0036,train,video_0028$_$0010,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V072,visual,video_0014$_$0004,train,video_0012$_$0046,yes,partly,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V073,visual,video_0049$_$0011,train,video_0011$_$0003,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V074,visual,video_0053$_$0013,train,video_0053$_$0008,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V075,visual,video_0007$_$0006,train,video_0028$_$0010,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V076,visual,video_0042$_$0017,train,video_0025$_$0011,partly,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V077,visual,video_0054$_$0153,train,video_0054$_$0078,no,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V078,visual,video_0051$_$0010,train,video_0051$_$0014,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V079,visual,video_0038$_$0013,train,video_0059$_$0005,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V080,visual,video_0054$_$0078,train,video_0054$_$0018,partly,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V081,visual,video_0047$_$0053,train,video_0047$_$0001,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V082,visual,video_0038$_$0043,valid,video_0038$_$0029,yes,partly,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V083,visual,video_0024$_$0064,valid,video_0024$_$0047,partly,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V084,visual,video_0047$_$0057,train,video_0047$_$0001,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V085,visual,video_0054$_$0076,train,video_0054$_$0186,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V086,visual,video_0013$_$0018,valid,video_0013$_$0023,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V087,visual,video_0014$_$0002,train,video_0014$_$0022,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V088,visual,video_0029$_$0015,train,video_0053$_$0055,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V089,visual,video_0045$_$0079,train,video_0045$_$0043,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V090,visual,video_0031$_$0033,valid,video_0011$_$0003,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V091,visual,video_0010$_$0015,valid,video_0052$_$0017,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V092,visual,video_0037$_$0024,train,video_0046$_$0014,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V093,visual,video_0048$_$0020,train,video_0012$_$0033,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V094,visual,video_0029$_$0023,valid,video_0002$_$0002,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V095,visual,video_0024$_$0055,train,video_0024$_$0003,yes,yes,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V096,visual,video_0057$_$0004,train,video_0060$_$0042,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V097,visual,video_0053$_$0018,valid,video_0053$_$0029,yes,no,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V098,visual,video_0043$_$0038,train,video_0043$_$0014,yes,yes,partly,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V099,visual,video_0056$_$0037,valid,video_0056$_$0085,yes,partly,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
+V100,visual,video_0024$_$0063,train,video_0024$_$0034,yes,yes,no,no,,Saanvi,unsuccessful,C1-C4 as pre-registered
