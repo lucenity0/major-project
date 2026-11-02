@@ -2,7 +2,7 @@
   "run_id": "evaluator_score_20261025T110839Z_seed0",
   "protocol": "interventions/INSPECTION_PROTOCOL.md (Amendment 2)",
   "inspector": [
-    "Vanna"
+    "Mandarin-fluent evaluator"
   ],
   "per_modality": {
     "text": {

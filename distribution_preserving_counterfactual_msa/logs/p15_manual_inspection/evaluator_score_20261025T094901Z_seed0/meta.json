@@ -48,7 +48,7 @@
     "argv": [
       "C:\\Users\\Saanvi S\\Major_Project\\distribution_preserving_counterfactual_msa\\experiments\\p15_score_evaluator.py",
       "--ratings",
-      "data/processed/p15_inspection/evaluator/inspection_ratings_Vanna.csv"
+      "data/processed/p15_inspection/evaluator/inspection_ratings_Mandarin-fluent evaluator.csv"
     ]
   }
 }

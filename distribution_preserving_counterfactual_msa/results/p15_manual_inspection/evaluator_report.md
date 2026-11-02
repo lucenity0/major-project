@@ -1,6 +1,6 @@
 # P15 — Mandarin-fluent evaluator (Amendment 2): results
 
-Evaluator: Vanna (a human; fluent in Mandarin). Claude did not rate any pair. Original protocol, all 300 pairs; classes computed from C1–C4 by the pre-registered rule.
+Evaluator: Mandarin-fluent evaluator (a human; fluent in Mandarin). Claude did not rate any pair. Original protocol, all 300 pairs; classes computed from C1–C4 by the pre-registered rule.
 
 Checks before scoring: complete, IDs, independence (rating span 1169 min): passed.
 
