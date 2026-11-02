@@ -178,9 +178,10 @@ def main(argv: list[str] | None = None) -> int:
         L += ["", f"**All match: {'yes' if res['all_match'] else 'NO — stop and report'}.**", ""]
         if res["all_match"]:
             L += ["## Reading", "",
-                  "As rated, same-video candidates are judged more similar (fewer C3 \"no\"s) and closer candidates get more "
-                  "C3 \"yes\"s, as expected for a correctly oriented scale, and the visual ratings agree with Saanvi's far "
-                  "more often than a reversed reading would. A full reversal would make almost every pair unsuccessful (C1 "
+                  "As rated, same-video candidates are judged more similar (fewer C3 \"no\"s) in all three modalities, and "
+                  "in visual the closer candidates get more C3 \"yes\"s, as expected for a correctly oriented scale (text "
+                  "and audio have too few C3 \"yes\"s for the distance ordering to say anything). The visual ratings also "
+                  "agree with Saanvi's far more often than a reversed reading would. A full reversal would make almost every pair unsuccessful (C1 "
                   "becomes \"no\"). Only a C2–C4-only reversal would give \"sound\", and that is the reading the source and "
                   "agreement checks rule out. The recorded outcome stays **unsound**.", ""]
         write_json(out / "scale_direction_check.json", res)
