@@ -274,17 +274,16 @@ def figure_f2(inputs: dict[str, Any], fig_dir) -> str:
             ax.scatter(*pt.T, s=3, color=GRID, linewidths=0, label="training rows", rasterized=True)
             ax.scatter(*px.T, s=6, color=INK_2, alpha=0.55, linewidths=0, label="original (test)")
             out = ((py < lo) | (py > hi)).any(axis=1)
-            pc = np.clip(py, lo, hi)
+            inset = 0.02 * (hi - lo)  # off-scale points sit just inside the edge, so their marker stays visible
+            pc = np.clip(py, lo + inset, hi - inset)
             single = np.unique(np.round(py, 6), axis=0).shape[0] == 1
             ax.scatter(*pc.T, s=60 if single else 9, color=COLORS[key], edgecolors=SURFACE, linewidths=1.2 if single else 0.3,
                        marker="D" if single else "o", label="intervened", zorder=3)
-            notes = []
-            if single:
-                notes.append(f"all {len(py)} rows → one point")
+            note = f"all {len(py)} rows → one point" if single else ""
             if out.any():
-                notes.append(f"{int(out.sum())} off-scale (drawn on edge)")
-            if notes:
-                ax.text(0.02, 0.02, "\n".join(notes), transform=ax.transAxes, fontsize=7, color=INK_2, va="bottom")
+                note += ", off-scale (drawn at the edge)" if single else f"{int(out.sum())} off-scale (drawn at the edge)"
+            if note:
+                ax.text(0.02, 0.98, note, transform=ax.transAxes, fontsize=7, color=INK_2, va="top")
             ax.set_xlim(lo[0], hi[0])
             ax.set_ylim(lo[1], hi[1])
             if i == 0:
@@ -298,10 +297,10 @@ def figure_f2(inputs: dict[str, Any], fig_dir) -> str:
                Line2D([], [], marker="o", linestyle="", color=INK_2, markersize=5, label="original (test)"),
                Line2D([], [], marker="o", linestyle="", color=SURFACE, markeredgecolor=INK_2, markersize=6,
                       label="intervened (colour of the column)")]
-    fig.legend(handles=handles, loc="upper right", ncol=3, frameon=False, fontsize=8, labelcolor=INK_2)
     fig.suptitle("Original vs intervened test representations (first two principal components of the training z-space)",
-                 x=0.01, ha="left", color=INK, fontsize=12)
-    fig.tight_layout(rect=(0, 0, 1, 0.95))
+                 x=0.01, y=0.985, ha="left", color=INK, fontsize=12)
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.005, 0.955), ncol=3, frameon=False, fontsize=8, labelcolor=INK_2)
     path = fig_dir / "f2_original_vs_intervened.png"
     fig.savefig(path, dpi=150, facecolor=SURFACE)
     plt.close(fig)
@@ -317,9 +316,9 @@ def figure_f3(blocks: dict[str, Any], reference: dict[str, Any], fig_dir) -> str
     import matplotlib.pyplot as plt
 
     fig, axes = plt.subplots(2, 3, figsize=(14, 7.4), facecolor=SURFACE)
-    metrics = (("mmd2", "mmd2_draws", "MMD² (unbiased, RBF)"), ("knn_shift", "knn_draws", "k-NN distance shift (z-units)"))
+    metrics = (("mmd2", "mmd2_draws", "MMD² (unbiased, RBF)", 4), ("knn_shift", "knn_draws", "k-NN distance shift (z-units)", 2))
     ylab = [LABEL[k].replace(" (reference)", "\n(reference)") for k in TABLE]
-    for i, (est_key, draw_key, xlabel) in enumerate(metrics):
+    for i, (est_key, draw_key, xlabel, digits) in enumerate(metrics):
         for j, m in enumerate(F.MODALITIES):
             ax = axes[i, j]
             _style(ax)
@@ -336,12 +335,12 @@ def figure_f3(blocks: dict[str, Any], reference: dict[str, Any], fig_dir) -> str
                         edgecolor=SURFACE if k == "random" else None)
                 if cut:
                     ax.plot([cap * 0.93, cap * 0.97], [y - 0.36, y + 0.36], color=SURFACE, linewidth=3)
-                    ax.text(cap * 0.9, y, f"{v:.3g} (cut)", va="center", ha="right", fontsize=7.5, color=INK)
+                    ax.text(cap * 0.9, y, f"{v:.{digits}f} (cut)", va="center", ha="right", fontsize=7.5, color=INK)
                 else:
                     ax.hlines(y, c[0], c[1], color=INK_2, linewidth=1.2)
                     ax.vlines([c[0], c[1]], y - 0.1, y + 0.1, color=INK_2, linewidth=1.2)
                     edge = max(v, c[1]) if v >= 0 else min(v, c[0])
-                    ax.text(edge + (0.02 if v >= 0 else -0.02) * (cap - lo_lim), y, f"{v:.3g}", va="center",
+                    ax.text(edge + (0.02 if v >= 0 else -0.02) * (cap - lo_lim), y, f"{v:.{digits}f}", va="center",
                             ha="left" if v >= 0 else "right", fontsize=7.5, color=INK_2)
             ax.axvline(0, color=AXIS, linewidth=1)
             ref = reference[m][est_key]
@@ -352,11 +351,12 @@ def figure_f3(blocks: dict[str, Any], reference: dict[str, Any], fig_dir) -> str
             ax.set_xlabel(xlabel, color=INK_2, fontsize=8)
             if i == 0:
                 ax.set_title(m.capitalize(), color=INK, fontsize=10, loc="left")
-    fig.text(0.01, 0.015, "Bars: point estimate on the 457 test rows; whiskers: 95% paired bootstrap CI (1,000 resamples); "
-             "dashed line: natural validation-vs-test difference (P13). Lower is closer to the data distribution.",
+    fig.text(0.01, 0.012, "Bars: point estimate on the 457 test rows; whiskers: 95% paired bootstrap CI (1,000 resamples); "
+             "dashed line: natural validation-vs-test difference (P13).\nMMD²: lower = closer to the original distribution. "
+             "k-NN shift: > 0 = moved away from the training data; < 0 = moved towards its dense centre (mean replacement by construction).",
              color=MUTED, fontsize=8)
     fig.suptitle("Distribution shift by intervention (test rows)", x=0.01, ha="left", color=INK, fontsize=12)
-    fig.tight_layout(rect=(0, 0.035, 1, 0.94))
+    fig.tight_layout(rect=(0, 0.055, 1, 0.95))
     path = fig_dir / "f3_distribution_shift_comparison.png"
     fig.savefig(path, dpi=150, facecolor=SURFACE)
     plt.close(fig)
