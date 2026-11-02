@@ -64,3 +64,17 @@ replacement, which reuses training representations, that row is excluded from it
 d_5. The 5 nearest *other* training rows are used. Without this, a replacement would score distance 0 to itself.
 That would measure membership in the training set, not typicality. Everything else is unchanged, and P13's numbers
 are unaffected, because no conventional intervention reproduces a training row.
+
+## Implementation note (P16, committed before any shift of the proposed intervention was computed)
+
+The definitions above are unchanged. Only the implementation of the amendment was corrected.
+- **The bug.** `TrainNeighbours.distance` recognised "the row itself" as a neighbour at distance exactly 0. The
+  brute-force distances carry rounding error of about 1e-6, so a training row's distance to itself is usually not
+  exactly 0. Checked on training rows only: exact 0 for just 15% (text), 61% (audio) and 8% (visual) of rows. Most
+  replacements would therefore have counted themselves, which biases d_5 of the proposed intervention downwards.
+- **The fix.** The caller now passes which training row each replacement is (`own_row`), and that row is left out
+  by identity.
+  - An original that merely duplicates a training row is not a replacement, so its plain 5 nearest rows are used.
+    This affects 11 validation and 4 test rows, which are exact copies of a training row in some modality.
+- **P13 is unaffected.** All P13 inputs (validation and test originals, zero, mean, all noise levels) give
+  bit-identical d_5 values under the old and the new code. The old rule never triggered on them.

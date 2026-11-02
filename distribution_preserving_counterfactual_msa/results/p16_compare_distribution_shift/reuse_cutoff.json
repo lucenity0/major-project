@@ -1,0 +1,301 @@
+{
+  "prompt": "P16",
+  "step": "pre-registration of the highly-reused cut-off",
+  "run_id": "reuse_cutoff_20261102T072325Z_seed0",
+  "run_dir": "logs/p16_compare_distribution_shift/reuse_cutoff_20261102T072325Z_seed0",
+  "git_commit": "3b64dbf33c88c16241c475365dc9ea2c38467054",
+  "source": "results/p14_candidate_replacements/candidates.csv (train and valid rows only)",
+  "candidates_sha256": "0233cc85b263882143ef3912f24868588d6a71cc73806b5b26175cf80c7aef40",
+  "rule": "tau_m = 90th percentile (numpy linear) of rho_i over pooled train+valid originals of modality m; an original is excluded when rho_s(c_i) > tau_m in its own split",
+  "percentile": 90,
+  "tau": {
+    "audio": 0.06656912948061448,
+    "text": 0.02857142857142857,
+    "visual": 0.01978021978021978
+  },
+  "tau_in_test_originals": {
+    "audio": 30.42209217264082,
+    "text": 13.057142857142857,
+    "visual": 9.03956043956044
+  },
+  "train_valid_reuse": {
+    "audio": {
+      "train": {
+        "originals": 1367,
+        "distinct_candidates": 197,
+        "max_reuse": 127,
+        "reuse_percentiles": {
+          "50": 2.0,
+          "75": 6.0,
+          "90": 16.400000000000006,
+          "99": 80.43999999999991
+        },
+        "reuse_distribution": {
+          "1": {
+            "candidates": 78,
+            "originals_share": 0.0570592538405267
+          },
+          "2-5": {
+            "candidates": 67,
+            "originals_share": 0.1324067300658376
+          },
+          "6-10": {
+            "candidates": 23,
+            "originals_share": 0.12801755669348938
+          },
+          "11-20": {
+            "candidates": 15,
+            "originals_share": 0.16825164594001463
+          },
+          ">20": {
+            "candidates": 14,
+            "originals_share": 0.5142648134601316
+          }
+        },
+        "top_k_share": {
+          "1": 0.09290416971470374,
+          "5": 0.3057790782735918,
+          "10": 0.44476956839795173
+        },
+        "excluded_share": 0.09290416971470374
+      },
+      "valid": {
+        "originals": 455,
+        "distinct_candidates": 118,
+        "max_reuse": 31,
+        "reuse_percentiles": {
+          "50": 2.0,
+          "75": 4.0,
+          "90": 10.0,
+          "99": 28.319999999999993
+        },
+        "reuse_distribution": {
+          "1": {
+            "candidates": 53,
+            "originals_share": 0.11648351648351649
+          },
+          "2-5": {
+            "candidates": 42,
+            "originals_share": 0.2725274725274725
+          },
+          "6-10": {
+            "candidates": 12,
+            "originals_share": 0.1956043956043956
+          },
+          "11-20": {
+            "candidates": 8,
+            "originals_share": 0.22857142857142856
+          },
+          ">20": {
+            "candidates": 3,
+            "originals_share": 0.18681318681318682
+          }
+        },
+        "top_k_share": {
+          "1": 0.06813186813186813,
+          "5": 0.2571428571428571,
+          "10": 0.3912087912087912
+        },
+        "excluded_share": 0.06813186813186813
+      }
+    },
+    "text": {
+      "train": {
+        "originals": 1367,
+        "distinct_candidates": 235,
+        "max_reuse": 51,
+        "reuse_percentiles": {
+          "50": 3.0,
+          "75": 7.0,
+          "90": 14.599999999999994,
+          "99": 39.29999999999998
+        },
+        "reuse_distribution": {
+          "1": {
+            "candidates": 67,
+            "originals_share": 0.04901243599122165
+          },
+          "2-5": {
+            "candidates": 97,
+            "originals_share": 0.2238478419897586
+          },
+          "6-10": {
+            "candidates": 38,
+            "originals_share": 0.2077542062911485
+          },
+          "11-20": {
+            "candidates": 20,
+            "originals_share": 0.2194586686174104
+          },
+          ">20": {
+            "candidates": 13,
+            "originals_share": 0.29992684711046086
+          }
+        },
+        "top_k_share": {
+          "1": 0.03730797366495977,
+          "5": 0.15362106803218728,
+          "10": 0.25237746891002194
+        },
+        "excluded_share": 0.10168251645940014
+      },
+      "valid": {
+        "originals": 455,
+        "distinct_candidates": 174,
+        "max_reuse": 25,
+        "reuse_percentiles": {
+          "50": 2.0,
+          "75": 3.0,
+          "90": 5.0,
+          "99": 13.54000000000002
+        },
+        "reuse_distribution": {
+          "1": {
+            "candidates": 81,
+            "originals_share": 0.17802197802197803
+          },
+          "2-5": {
+            "candidates": 78,
+            "originals_share": 0.4967032967032967
+          },
+          "6-10": {
+            "candidates": 12,
+            "originals_share": 0.2087912087912088
+          },
+          "11-20": {
+            "candidates": 2,
+            "originals_share": 0.06153846153846154
+          },
+          ">20": {
+            "candidates": 1,
+            "originals_share": 0.054945054945054944
+          }
+        },
+        "top_k_share": {
+          "1": 0.054945054945054944,
+          "5": 0.16043956043956045,
+          "10": 0.25274725274725274
+        },
+        "excluded_share": 0.08791208791208792
+      }
+    },
+    "visual": {
+      "train": {
+        "originals": 1367,
+        "distinct_candidates": 245,
+        "max_reuse": 45,
+        "reuse_percentiles": {
+          "50": 3.0,
+          "75": 7.0,
+          "90": 14.0,
+          "99": 30.0
+        },
+        "reuse_distribution": {
+          "1": {
+            "candidates": 58,
+            "originals_share": 0.04242867593269934
+          },
+          "2-5": {
+            "candidates": 115,
+            "originals_share": 0.25091441111923923
+          },
+          "6-10": {
+            "candidates": 36,
+            "originals_share": 0.20921726408193123
+          },
+          "11-20": {
+            "candidates": 27,
+            "originals_share": 0.29846378931967815
+          },
+          ">20": {
+            "candidates": 9,
+            "originals_share": 0.19897585954645208
+          }
+        },
+        "top_k_share": {
+          "1": 0.03291880029261156,
+          "5": 0.12874908558888076,
+          "10": 0.21360643745427946
+        },
+        "excluded_share": 0.10899780541331383
+      },
+      "valid": {
+        "originals": 455,
+        "distinct_candidates": 163,
+        "max_reuse": 14,
+        "reuse_percentiles": {
+          "50": 2.0,
+          "75": 4.0,
+          "90": 6.0,
+          "99": 9.759999999999991
+        },
+        "reuse_distribution": {
+          "1": {
+            "candidates": 59,
+            "originals_share": 0.12967032967032968
+          },
+          "2-5": {
+            "candidates": 86,
+            "originals_share": 0.5582417582417583
+          },
+          "6-10": {
+            "candidates": 16,
+            "originals_share": 0.2571428571428571
+          },
+          "11-20": {
+            "candidates": 2,
+            "originals_share": 0.054945054945054944
+          },
+          ">20": {
+            "candidates": 0,
+            "originals_share": 0.0
+          }
+        },
+        "top_k_share": {
+          "1": 0.03076923076923077,
+          "5": 0.11428571428571428,
+          "10": 0.2
+        },
+        "excluded_share": 0.054945054945054944
+      }
+    }
+  },
+  "considered_percentiles": {
+    "audio": {
+      "90": {
+        "tau": 0.06656912948061448,
+        "excluded_share_train": 0.09290416971470374,
+        "excluded_share_valid": 0.06813186813186813
+      },
+      "95": {
+        "tau": 0.09290416971470374,
+        "excluded_share_train": 0.0,
+        "excluded_share_valid": 0.0
+      }
+    },
+    "text": {
+      "90": {
+        "tau": 0.02857142857142857,
+        "excluded_share_train": 0.10168251645940014,
+        "excluded_share_valid": 0.08791208791208792
+      },
+      "95": {
+        "tau": 0.03438185808339429,
+        "excluded_share_train": 0.03730797366495977,
+        "excluded_share_valid": 0.054945054945054944
+      }
+    },
+    "visual": {
+      "90": {
+        "tau": 0.01978021978021978,
+        "excluded_share_train": 0.10899780541331383,
+        "excluded_share_valid": 0.054945054945054944
+      },
+      "95": {
+        "tau": 0.03076923076923077,
+        "excluded_share_train": 0.06510607168983175,
+        "excluded_share_valid": 0.0
+      }
+    }
+  }
+}

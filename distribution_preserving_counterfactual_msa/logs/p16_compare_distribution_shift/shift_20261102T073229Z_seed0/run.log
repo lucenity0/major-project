@@ -1,0 +1,36 @@
+2026-11-02T07:32:29Z INFO run shift_20261102T073229Z_seed0 started: seed 0, device cuda, config sha256 34e11d783a0c, commit f6d3763c9bcc
+2026-11-02T07:33:11Z INFO text   zero           MMD2 0.4836 [0.4793, 0.4896] | kNN shift +5.641 [+5.313, +5.953]
+2026-11-02T07:33:11Z INFO text   mean           MMD2 0.0530 [0.0516, 0.0565] | kNN shift -10.327 [-10.656, -10.016]
+2026-11-02T07:33:11Z INFO text   noise_mild     MMD2 0.0006 [0.0008, 0.0010] | kNN shift +3.003 [+2.956, +3.048]
+2026-11-02T07:33:11Z INFO text   noise_medium   MMD2 0.0294 [0.0297, 0.0309] | kNN shift +10.761 [+10.658, +10.864]
+2026-11-02T07:33:11Z INFO text   noise_severe   MMD2 0.2453 [0.2437, 0.2514] | kNN shift +32.614 [+32.408, +32.820]
+2026-11-02T07:33:11Z INFO text   proposed       MMD2 0.0089 [0.0085, 0.0125] | kNN shift -1.731 [-2.038, -1.392]
+2026-11-02T07:33:11Z INFO text   random         MMD2 0.0005 [0.0015, 0.0031] | kNN shift -0.142 [-0.556, +0.300]
+2026-11-02T07:33:11Z INFO text   proposed - zero         dMMD2 -0.4747 [-0.4791, -0.4688] lower | dkNN -7.372 [-7.620, -7.099] lower
+2026-11-02T07:33:11Z INFO text   proposed - mean         dMMD2 -0.0441 [-0.0464, -0.0406] lower | dkNN +8.596 [+8.349, +8.869] higher
+2026-11-02T07:33:11Z INFO text   proposed - noise_medium dMMD2 -0.0205 [-0.0220, -0.0178] lower | dkNN -12.492 [-12.766, -12.207] lower
+2026-11-02T07:33:11Z INFO text   reuse sensitivity: 409 kept, 48 excluded
+2026-11-02T07:33:52Z INFO audio  zero           MMD2 1.4531 [1.4366, 1.4709] | kNN shift +9.276 [+9.195, +9.351]
+2026-11-02T07:33:52Z INFO audio  mean           MMD2 0.0615 [0.0578, 0.0671] | kNN shift -1.315 [-1.397, -1.241]
+2026-11-02T07:33:52Z INFO audio  noise_mild     MMD2 0.0011 [0.0010, 0.0017] | kNN shift +0.692 [+0.662, +0.726]
+2026-11-02T07:33:52Z INFO audio  noise_medium   MMD2 0.0339 [0.0324, 0.0372] | kNN shift +2.390 [+2.322, +2.459]
+2026-11-02T07:33:52Z INFO audio  noise_severe   MMD2 0.2596 [0.2517, 0.2720] | kNN shift +6.931 [+6.790, +7.074]
+2026-11-02T07:33:52Z INFO audio  proposed       MMD2 0.0115 [0.0099, 0.0158] | kNN shift -0.237 [-0.320, -0.162]
+2026-11-02T07:33:52Z INFO audio  random         MMD2 -0.0006 [0.0000, 0.0031] | kNN shift -0.008 [-0.126, +0.095]
+2026-11-02T07:33:52Z INFO audio  proposed - zero         dMMD2 -1.4416 [-1.4592, -1.4235] lower | dkNN -9.513 [-9.558, -9.468] lower
+2026-11-02T07:33:52Z INFO audio  proposed - mean         dMMD2 -0.0500 [-0.0545, -0.0451] lower | dkNN +1.078 [+1.034, +1.124] higher
+2026-11-02T07:33:52Z INFO audio  proposed - noise_medium dMMD2 -0.0224 [-0.0260, -0.0180] lower | dkNN -2.627 [-2.709, -2.546] lower
+2026-11-02T07:33:52Z INFO audio  reuse sensitivity: 410 kept, 47 excluded
+2026-11-02T07:34:36Z INFO visual zero           MMD2 1.5703 [1.5490, 1.5916] | kNN shift +114.661 [+114.374, +114.947]
+2026-11-02T07:34:36Z INFO visual mean           MMD2 0.0935 [0.0848, 0.1046] | kNN shift -3.112 [-3.400, -2.826]
+2026-11-02T07:34:36Z INFO visual noise_mild     MMD2 0.0060 [0.0061, 0.0069] | kNN shift +6.076 [+5.975, +6.187]
+2026-11-02T07:34:36Z INFO visual noise_medium   MMD2 0.0852 [0.0831, 0.0901] | kNN shift +17.315 [+17.142, +17.494]
+2026-11-02T07:34:36Z INFO visual noise_severe   MMD2 0.4219 [0.4080, 0.4402] | kNN shift +42.502 [+42.245, +42.759]
+2026-11-02T07:34:36Z INFO visual proposed       MMD2 0.0021 [0.0014, 0.0065] | kNN shift -0.595 [-0.954, -0.255]
+2026-11-02T07:34:36Z INFO visual random         MMD2 -0.0004 [-0.0001, 0.0048] | kNN shift +0.143 [-0.268, +0.581]
+2026-11-02T07:34:36Z INFO visual proposed - zero         dMMD2 -1.5682 [-1.5890, -1.5449] lower | dkNN -115.256 [-115.494, -115.014] lower
+2026-11-02T07:34:36Z INFO visual proposed - mean         dMMD2 -0.0914 [-0.1007, -0.0826] lower | dkNN +2.517 [+2.280, +2.759] higher
+2026-11-02T07:34:36Z INFO visual proposed - noise_medium dMMD2 -0.0831 [-0.0879, -0.0784] lower | dkNN -17.910 [-18.184, -17.654] lower
+2026-11-02T07:34:36Z INFO visual reuse sensitivity: 421 kept, 36 excluded
+2026-11-02T07:34:36Z INFO Gate G1: PASS (9 of 9 primary differences significantly lower, 0 significantly higher; secondary ok: True)
+2026-11-02T07:34:55Z INFO run shift_20261102T073229Z_seed0 completed after 145.8 s

@@ -1,0 +1,5 @@
+2026-11-02T07:23:25Z INFO run reuse_cutoff_20261102T072325Z_seed0 started: seed 0, device cuda, config sha256 34e11d783a0c, commit 3b64dbf33c88
+2026-11-02T07:23:25Z INFO audio  tau = 0.06657 (= 30.42 of 457 test originals) | excluded train 0.093 valid 0.068
+2026-11-02T07:23:25Z INFO text   tau = 0.02857 (= 13.06 of 457 test originals) | excluded train 0.102 valid 0.088
+2026-11-02T07:23:25Z INFO visual tau = 0.01978 (= 9.04 of 457 test originals) | excluded train 0.109 valid 0.055
+2026-11-02T07:23:25Z INFO run reuse_cutoff_20261102T072325Z_seed0 completed after 0.2 s

@@ -200,3 +200,66 @@ Outcome:
 
 Leakage of the conventional interventions is reported descriptively. Own-modality probes p_{m→m} are not used in
 G3, because selection relies on the same kind of probe, which would make that measure circular.
+
+---
+
+## Candidate-reuse sensitivity (P16–P18): pre-registered in P16
+
+Written on 2026-11-02 at the start of P16, before any P16 test result was computed (supervisor decision 4 on #16).
+The cut-off was computed by `experiments/p16_reuse_cutoff.py` (run
+`logs/p16_compare_distribution_shift/reuse_cutoff_20261102T072325Z_seed0`, commit `3b64dbf`). The script drops
+every test row of `results/p14_candidate_replacements/candidates.csv` before it computes anything. The values are in
+`results/p16_compare_distribution_shift/reuse_cutoff.json`, and the code is in `analysis/reuse.py`.
+
+**What was already known.** The P14 report lists the number of distinct candidates and the maximum reuse per
+modality and split, test included. Nothing else about test reuse had been looked at, and no P16 statistic existed.
+
+### Reuse statistics (P16, P17 and P18 report them per modality and split)
+
+- u_s(c) = the number of originals of split s whose proposed candidate (for target m) is c.
+- ρ_s(c) = u_s(c) / n_s, the share of the split's originals served by c. Each original i has ρ_i = ρ_s(c_i).
+- Reported:
+  - the number of distinct candidates
+  - the reuse distribution: the number of candidates, and the share of originals they serve, with reuse 1, 2–5,
+    6–10, 11–20 and > 20; plus the 50th/75th/90th/99th percentiles of u_s over distinct candidates
+  - the maximum reuse
+  - the share of originals served by the 1, 5 and 10 most-reused candidates
+
+### The "highly reused" cut-off
+
+- τ_m = the **90th percentile** (numpy, linear interpolation) of ρ_i over the pooled **training and validation**
+  originals of modality m.
+- An original is served by a highly reused candidate when ρ_s(c_i) > τ_m in its own split (strictly greater).
+
+| Modality | τ_m | On the 457 test originals | Excluded: train | Excluded: valid |
+|---|---:|---|---:|---:|
+| Text | 0.02857 | candidate serves ≥ 14 originals | 10.2% | 8.8% |
+| Audio | 0.06657 | candidate serves ≥ 31 originals | 9.3% | 6.8% |
+| Visual | 0.01978 | candidate serves ≥ 10 originals | 10.9% | 5.5% |
+
+**Why the 90th percentile.** It targets the tenth of originals served by the most-reused candidates. The 95th
+percentile was also looked at, on training and validation only, and rejected. In audio it coincides with the single
+largest hub (one candidate serves 9.3% of training originals), so it would exclude no audio original in train or
+valid, and the sensitivity analysis would be empty there. No other value was considered.
+
+### Sensitivity analysis
+
+- For target modality m, it excludes the test originals whose candidate is highly reused (ρ_test(c_i) > τ_m).
+- Nothing else changes:
+  - candidates are never re-selected
+  - same metrics, same conventional interventions, applied to the same remaining rows
+- Bootstrap: 1,000 paired resamples of the remaining rows, RNG `derive_seed(0, "bootstrap", PNN, "reuse-sensitivity", m)`.
+- It is reported alongside the main analysis and **does not change any gate outcome**. G1–G3 are judged on the main
+  analysis only.
+
+### P16 reporting (descriptive, not part of G1)
+
+- **Conditions.** Table 4 reports zero, mean, noise-medium (the G1 reference) and the proposed intervention. Mild
+  and severe noise are reported in `report.md`, as in P13.
+- **Random training replacement** (CANDIDATE_SPEC §7). Reported descriptively, with the same metrics. It separates
+  "replacing with any real training sample" from the effect of the selection constraints. Not part of G1.
+- **Validation-vs-test reference row.** Copied from P13.
+- **Table 4's "Overall MMD" column.** P13 pre-registered no cross-modality aggregate, and the prompt forbids an
+  arbitrary composite score. The column is therefore "—", and G1 is judged per modality.
+- **Consistency check.** The zero, mean and noise point estimates (MMD² and k-NN shift) must reproduce P13's exactly
+  (same data, same estimators). Only their CIs differ, because P16 uses its own bootstrap seed.
