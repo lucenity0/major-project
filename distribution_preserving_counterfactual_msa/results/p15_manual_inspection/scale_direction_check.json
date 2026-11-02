@@ -1,0 +1,346 @@
+{
+  "run_id": "scale_check_20261102T070239Z_seed0",
+  "status": "POST-HOC, not pre-registered; cannot change the P15 outcome; nothing is reversed or re-scored",
+  "S1_no_share_by_source": {
+    "text": {
+      "cross-video": {
+        "n": 51,
+        "C3_no": {
+          "as_rated": 0.9411764705882353,
+          "if_reversed": 0.0
+        },
+        "C2_no": {
+          "as_rated": 0.9411764705882353,
+          "if_reversed": 0.0
+        }
+      },
+      "same-video": {
+        "n": 49,
+        "C3_no": {
+          "as_rated": 0.42857142857142855,
+          "if_reversed": 0.08163265306122448
+        },
+        "C2_no": {
+          "as_rated": 0.673469387755102,
+          "if_reversed": 0.04081632653061224
+        }
+      }
+    },
+    "audio": {
+      "cross-video": {
+        "n": 72,
+        "C3_no": {
+          "as_rated": 0.9861111111111112,
+          "if_reversed": 0.0
+        },
+        "C2_no": {
+          "as_rated": 0.9722222222222222,
+          "if_reversed": 0.013888888888888888
+        }
+      },
+      "same-video": {
+        "n": 28,
+        "C3_no": {
+          "as_rated": 0.5,
+          "if_reversed": 0.10714285714285714
+        },
+        "C2_no": {
+          "as_rated": 0.7857142857142857,
+          "if_reversed": 0.03571428571428571
+        }
+      }
+    },
+    "visual": {
+      "cross-video": {
+        "n": 52,
+        "C3_no": {
+          "as_rated": 0.9230769230769231,
+          "if_reversed": 0.019230769230769232
+        },
+        "C2_no": {
+          "as_rated": 0.9230769230769231,
+          "if_reversed": 0.038461538461538464
+        }
+      },
+      "same-video": {
+        "n": 48,
+        "C3_no": {
+          "as_rated": 0.7083333333333334,
+          "if_reversed": 0.0625
+        },
+        "C2_no": {
+          "as_rated": 0.7708333333333334,
+          "if_reversed": 0.14583333333333334
+        }
+      }
+    }
+  },
+  "S2_median_distance_by_c3": {
+    "text": {
+      "yes": {
+        "n": 4,
+        "median_distance": 31.378535499999998
+      },
+      "partly": {
+        "n": 27,
+        "median_distance": 35.514467
+      },
+      "no": {
+        "n": 69,
+        "median_distance": 34.086307
+      }
+    },
+    "audio": {
+      "yes": {
+        "n": 3,
+        "median_distance": 5.911097
+      },
+      "partly": {
+        "n": 12,
+        "median_distance": 6.2486315
+      },
+      "no": {
+        "n": 85,
+        "median_distance": 5.735904
+      }
+    },
+    "visual": {
+      "yes": {
+        "n": 4,
+        "median_distance": 11.131907
+      },
+      "partly": {
+        "n": 14,
+        "median_distance": 16.690677
+      },
+      "no": {
+        "n": 82,
+        "median_distance": 18.55873
+      }
+    }
+  },
+  "S3_visual_agreement_with_saanvi": {
+    "n": 100,
+    "as_rated": {
+      "C1": 0.74,
+      "C2": 0.26,
+      "C3": 0.48,
+      "C4": 0.64
+    },
+    "evaluator_reversed": {
+      "C1": 0.1,
+      "C2": 0.38,
+      "C3": 0.13,
+      "C4": 0.09
+    }
+  },
+  "S4_class_shares": {
+    "as_rated": {
+      "per_modality": {
+        "text": {
+          "n": 100,
+          "shares": {
+            "successful": 0.01,
+            "partially successful": 0.06,
+            "unsuccessful": 0.93
+          },
+          "rule_would_give": "unsound"
+        },
+        "audio": {
+          "n": 100,
+          "shares": {
+            "successful": 0.0,
+            "partially successful": 0.04,
+            "unsuccessful": 0.96
+          },
+          "rule_would_give": "unsound"
+        },
+        "visual": {
+          "n": 100,
+          "shares": {
+            "successful": 0.0,
+            "partially successful": 0.1,
+            "unsuccessful": 0.9
+          },
+          "rule_would_give": "unsound"
+        }
+      },
+      "evaluator_outcome_rule_would_give": "unsound"
+    },
+    "full_reversal_C1_C4": {
+      "per_modality": {
+        "text": {
+          "n": 100,
+          "shares": {
+            "successful": 0.0,
+            "partially successful": 0.02,
+            "unsuccessful": 0.98
+          },
+          "rule_would_give": "unsound"
+        },
+        "audio": {
+          "n": 100,
+          "shares": {
+            "successful": 0.0,
+            "partially successful": 0.0,
+            "unsuccessful": 1.0
+          },
+          "rule_would_give": "unsound"
+        },
+        "visual": {
+          "n": 100,
+          "shares": {
+            "successful": 0.0,
+            "partially successful": 0.02,
+            "unsuccessful": 0.98
+          },
+          "rule_would_give": "unsound"
+        }
+      },
+      "evaluator_outcome_rule_would_give": "unsound"
+    },
+    "reversal_C2_C4_only": {
+      "per_modality": {
+        "text": {
+          "n": 100,
+          "shares": {
+            "successful": 0.51,
+            "partially successful": 0.38,
+            "unsuccessful": 0.11
+          },
+          "rule_would_give": "sound"
+        },
+        "audio": {
+          "n": 100,
+          "shares": {
+            "successful": 0.67,
+            "partially successful": 0.24,
+            "unsuccessful": 0.09
+          },
+          "rule_would_give": "sound"
+        },
+        "visual": {
+          "n": 100,
+          "shares": {
+            "successful": 0.6,
+            "partially successful": 0.25,
+            "unsuccessful": 0.15
+          },
+          "rule_would_give": "sound"
+        }
+      },
+      "evaluator_outcome_rule_would_give": "sound"
+    }
+  },
+  "comparison_with_issue_16": [
+    {
+      "item": "C3 'no' same-video text (%)",
+      "posted": 43,
+      "reproduced": 43,
+      "match": true
+    },
+    {
+      "item": "C3 'no' same-video audio (%)",
+      "posted": 50,
+      "reproduced": 50,
+      "match": true
+    },
+    {
+      "item": "C3 'no' same-video visual (%)",
+      "posted": 71,
+      "reproduced": 71,
+      "match": true
+    },
+    {
+      "item": "C3 'no' cross-video text (%)",
+      "posted": 94,
+      "reproduced": 94,
+      "match": true
+    },
+    {
+      "item": "C3 'no' cross-video audio (%)",
+      "posted": 99,
+      "reproduced": 99,
+      "match": true
+    },
+    {
+      "item": "C3 'no' cross-video visual (%)",
+      "posted": 92,
+      "reproduced": 92,
+      "match": true
+    },
+    {
+      "item": "visual median distance, C3 yes",
+      "posted": 11.1,
+      "reproduced": 11.1,
+      "match": true
+    },
+    {
+      "item": "visual median distance, C3 partly",
+      "posted": 16.7,
+      "reproduced": 16.7,
+      "match": true
+    },
+    {
+      "item": "visual median distance, C3 no",
+      "posted": 18.6,
+      "reproduced": 18.6,
+      "match": true
+    },
+    {
+      "item": "visual agreement C1, as rated (%)",
+      "posted": 74,
+      "reproduced": 74,
+      "match": true
+    },
+    {
+      "item": "visual agreement C3, as rated (%)",
+      "posted": 48,
+      "reproduced": 48,
+      "match": true
+    },
+    {
+      "item": "visual agreement C4, as rated (%)",
+      "posted": 64,
+      "reproduced": 64,
+      "match": true
+    },
+    {
+      "item": "visual agreement C1, reversed (%)",
+      "posted": 10,
+      "reproduced": 10,
+      "match": true
+    },
+    {
+      "item": "visual agreement C3, reversed (%)",
+      "posted": 13,
+      "reproduced": 13,
+      "match": true
+    },
+    {
+      "item": "visual agreement C4, reversed (%)",
+      "posted": 9,
+      "reproduced": 9,
+      "match": true
+    },
+    {
+      "item": "full reversal: unsuccessful range (%)",
+      "posted": [
+        98,
+        100
+      ],
+      "reproduced": [
+        98,
+        100
+      ],
+      "match": true
+    },
+    {
+      "item": "C2-C4-only reversal: outcome the rule would give",
+      "posted": "sound",
+      "reproduced": "sound",
+      "match": true
+    }
+  ],
+  "all_match": true
+}
