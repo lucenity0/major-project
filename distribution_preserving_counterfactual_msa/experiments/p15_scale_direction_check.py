@@ -106,7 +106,7 @@ def main(argv: list[str] | None = None) -> int:
         vis = ev[ev["modality"] == "visual"].set_index("pair_id")
         vis_rev = rev[rev["modality"] == "visual"].set_index("pair_id")
         sv = sa[sa["modality"] == "visual"].set_index("pair_id").loc[vis.index]
-        assert sv[CRIT].isin(FLIP).all(axis=None)
+        assert sv[CRIT].isin(list(FLIP)).all(axis=None)
         res["S3_visual_agreement_with_saanvi"] = {
             "n": int(len(vis)),
             "as_rated": {SHORT[c]: float((vis[c] == sv[c]).mean()) for c in CRIT},
