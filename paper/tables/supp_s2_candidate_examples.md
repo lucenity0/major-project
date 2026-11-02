@@ -35,7 +35,10 @@ Values are copied from the owning prompt's `results/` output. Format: mean ± st
   - audio: same video 39%, weak match 13%, median distance 5.7 vs 7.7 for a random training sample.
   - visual: same video 47%, weak match 23%, median distance 17.9 vs 27.8 for a random training sample.
 - **P15 manual inspection:** 100 pairs per modality from training and validation originals, with two pre-registered
-  results. Both are **unsound**, and the study is BLOCKED pending the supervisor's decision.
+  results. Both are **unsound**. The supervisor closed P15 as not passed (2026-10-27), and the outcome stays unsound
+  as a reported negative result. RQ2 is excluded from the main paper. A post-hoc scale-direction check
+  (`results/p15_manual_inspection/scale_direction_check.md`) found no sign that the evaluator used the scale backwards,
+  so no rating was reversed.
   - **Mandarin-fluent evaluator** (`results/p15_manual_inspection/evaluator_report.md`, Amendment 2): all 300 pairs
     under the original protocol.
     - Unsuccessful: text 93%, audio 96%, visual 90%, so all three are **unsound**.
