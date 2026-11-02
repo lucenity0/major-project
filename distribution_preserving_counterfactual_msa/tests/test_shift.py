@@ -25,8 +25,16 @@ def test_knn_shift_positive_when_moved_away_from_training_data():
 
 
 def test_training_rows_do_not_count_themselves():
+    # high-dimensional rows far from the origin, where brute-force distances of a row to itself are not exactly 0
     rng = np.random.default_rng(2)
-    train = rng.normal(size=(200, 3))
+    train = rng.normal(loc=3.0, size=(200, 768)).astype(np.float32).astype(np.float64)
     nbrs = TrainNeighbours(train)
-    d_train_row = nbrs.distance(train[:5])
-    assert (d_train_row > 0).all()  # leave-one-out for exact training rows (SHIFT_METRICS amendment)
+    rows = np.arange(5)
+    d_loo = nbrs.distance(train[rows], own_row=rows)  # leave-one-out for exact training rows (SHIFT_METRICS amendment)
+    full = np.sqrt(((train[rows, None, :] - train[None, :, :]) ** 2).sum(-1))
+    full[rows, rows] = np.inf
+    assert np.allclose(d_loo, np.sort(full, axis=1)[:, :5].mean(1), rtol=1e-9, atol=1e-6)
+    # without the identity the row counts itself (distance ~0), so the mean over 5 neighbours is clearly smaller
+    assert (nbrs.distance(train[rows]) < d_loo - 1.0).all()
+    # an own_row of -1 means "not a training row": plain k nearest
+    assert np.array_equal(nbrs.distance(train[rows], own_row=np.full(5, -1)), nbrs.distance(train[rows]))

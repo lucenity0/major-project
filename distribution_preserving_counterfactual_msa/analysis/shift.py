@@ -48,18 +48,27 @@ class TrainNeighbours:
         self.k = k
         self.nn = NearestNeighbors(n_neighbors=k, algorithm="brute", metric="euclidean").fit(np.asarray(train_z, dtype=np.float64))
 
-    def distance(self, v: np.ndarray) -> np.ndarray:
-        """Mean distance to the k nearest training rows. A query identical to a training row does not count that
-        row as its own neighbour (SHIFT_METRICS.md amendment, P14): the k nearest OTHER rows are used."""
-        dist, _ = self.nn.kneighbors(np.asarray(v, dtype=np.float64), n_neighbors=self.k + 1)
-        self_match = dist[:, 0] == 0.0
-        return np.where(self_match, dist[:, 1:].mean(axis=1), dist[:, : self.k].mean(axis=1))
+    def distance(self, v: np.ndarray, own_row: np.ndarray | None = None) -> np.ndarray:
+        """Mean distance to the k nearest training rows.
+
+        own_row[i] is the position, among the fitted training rows, of the training row that query i reproduces
+        (a counterfactual replacement), or -1. That row is left out of its own neighbour set (SHIFT_METRICS.md
+        amendment, P14), so the k nearest OTHER rows are used. Identity is passed explicitly: the brute-force
+        distances carry rounding error of about 1e-6, so "distance exactly 0" does not detect the row itself (P16).
+        """
+        dist, idx = self.nn.kneighbors(np.asarray(v, dtype=np.float64), n_neighbors=self.k + 1)
+        if own_row is None:
+            return dist[:, : self.k].mean(axis=1)
+        other = idx != np.asarray(own_row).reshape(-1, 1)
+        first_k = np.argsort(~other, axis=1, kind="stable")[:, : self.k]  # the first k neighbours that are not the row itself
+        return np.take_along_axis(dist, first_k, axis=1).mean(axis=1)
 
 
-def knn_shift_with_ci(x: np.ndarray, y: np.ndarray, nbrs: TrainNeighbours, boot_idx: np.ndarray, paired: bool = True
-                      ) -> tuple[float, list[float], dict[str, float]]:
-    """Mean over rows of d_5(y_i) - d_5(x_i) (paired) with a percentile CI; unpaired: mean d_5(y) - mean d_5(x)."""
-    dx, dy = nbrs.distance(x), nbrs.distance(y)
+def knn_shift_with_ci(x: np.ndarray, y: np.ndarray, nbrs: TrainNeighbours, boot_idx: np.ndarray, paired: bool = True,
+                      y_own_row: np.ndarray | None = None) -> tuple[float, list[float], dict[str, float]]:
+    """Mean over rows of d_5(y_i) - d_5(x_i) (paired) with a percentile CI; unpaired: mean d_5(y) - mean d_5(x).
+    y_own_row: for replacements by training rows, which training row each y_i is (see TrainNeighbours.distance)."""
+    dx, dy = nbrs.distance(x), nbrs.distance(y, y_own_row)
     if paired:
         diff = dy - dx
         est = float(diff.mean())
