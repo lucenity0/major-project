@@ -254,12 +254,15 @@ def figure_distributions(cmc_p: dict[str, Any], q: dict[str, Any], n: int, fig_d
             ax.hlines(y, *e["ci"], color=INK, linewidth=2.2, zorder=4)
             ax.plot(e["estimate"], y, marker="D", markersize=7, markerfacecolor=COLORS[c], markeredgecolor=INK,
                     markeredgewidth=1.0, linestyle="", zorder=5)
-            ax.annotate(f"{e['estimate']:+.3f}", (hi, y), xytext=(0, 0), textcoords="offset points", ha="right",
+            ax.annotate(f"{e['estimate']:+.3f}", (hi + 0.6, y), xytext=(0, 0), textcoords="offset points", ha="right",
                         va="center", color=INK_2, fontsize=7.5)
+        ax.axvspan(hi + 0.12, hi + 0.65, color=SURFACE, zorder=1.5, linewidth=0)  # label column, clear of the data
+        ax.annotate("mean", (hi + 0.6, -0.5), ha="right", va="center", color=MUTED, fontsize=7)
         ax.set_yticks(range(len(FIGURE)), [LABEL[c] if c != "random" else "Random training\n(reference)" for c in FIGURE])
         ax.tick_params(axis="y", colors=INK_2, labelsize=8.5)
         ax.set_ylim(len(FIGURE) - 0.4, -0.6)
-        ax.set_xlim(lo - 0.05, hi + 0.25)
+        ax.set_xlim(lo - 0.05, hi + 0.65)
+        ax.set_xticks([t for t in np.arange(-2.0, 2.01, 0.5) if lo - 0.05 <= t <= hi + 0.05])
         ax.set_title(f"{NAME[m]} intervened", color=INK, fontsize=10, loc="left")
         ax.set_xlabel("CMC = L(y, ŷ_CF) − L(y, ŷ)   (positive: error increased)", color=INK_2, fontsize=8)
     handles = [Line2D([], [], marker="D", markersize=7, markerfacecolor=MUTED, markeredgecolor=INK, linestyle="", label="mean"),
@@ -271,7 +274,7 @@ def figure_distributions(cmc_p: dict[str, Any], q: dict[str, Any], n: int, fig_d
     fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.005, 0.935), ncol=4, frameon=False, fontsize=8.5, labelcolor=INK_2)
     fig.text(0.01, 0.012, "L = absolute error with prediction and label clipped to [−1, 1]. Noise = medium severity (s = 1.0). "
              "Proposed = P14 distribution-preserving candidate; random = uniform training draw (CANDIDATE_SPEC §7).\n"
-             "Counterfactual contribution estimates, not causal effects. Mean value printed at the right of each row. "
+             "Counterfactual contribution estimates, not causal effects. Mean value printed in the column at the right of each panel. "
              "CI: 1,000 bootstrap resamples of test rows, shared by every condition.", color=MUTED, fontsize=7.5, linespacing=1.5)
     fig.tight_layout(rect=(0, 0.07, 1, 0.92))
     path = fig_dir / "cmc_distributions.png"
