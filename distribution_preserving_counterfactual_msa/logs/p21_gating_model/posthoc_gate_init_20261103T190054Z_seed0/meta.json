@@ -1,0 +1,52 @@
+{
+  "run_id": "posthoc_gate_init_20261103T190054Z_seed0",
+  "prompt": "P21",
+  "slug": "gating_model",
+  "name": "posthoc_gate_init",
+  "status": "completed",
+  "started": "2026-11-03T19:00:54Z",
+  "finished": "2026-11-03T19:00:54Z",
+  "duration_s": 0.232,
+  "seed": {
+    "seed": 0,
+    "deterministic": true,
+    "cublas_workspace_config": ":4096:8",
+    "pythonhashseed": null
+  },
+  "device": "cuda",
+  "config_sha256": "34e11d783a0c9244871fddde1f9bc6df9f39456ea9e4ffaf51ab2655a1e04a39",
+  "environment": {
+    "python": "3.12.10",
+    "python_executable": "C:\\Users\\Saanvi S\\Major_Project\\distribution_preserving_counterfactual_msa\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine_fingerprint": "a4709e9c5b97ab43",
+    "recorded_fingerprint": "a4709e9c5b97ab43",
+    "git": {
+      "commit": "88c447eeee3da7f1b34f45b5b68d8c2f3349f83b",
+      "branch": "p21-gating-model",
+      "dirty": false,
+      "changed_files": []
+    },
+    "torch": {
+      "version": "2.14.1+cu130",
+      "cuda_available": true,
+      "cuda_runtime": "13.0",
+      "cudnn": 92400,
+      "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "gpu_capability": "8.6"
+    },
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.14.1+cu130",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.11.2",
+      "tqdm": "4.70.1"
+    },
+    "argv": [
+      "C:\\Users\\Saanvi S\\Major_Project\\distribution_preserving_counterfactual_msa\\experiments\\p21_posthoc_gate_init.py"
+    ]
+  }
+}

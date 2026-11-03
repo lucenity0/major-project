@@ -1,0 +1,19 @@
+2026-11-03T18:55:43Z INFO run gating_20261103T185543Z_seed0 started: seed 0, device cuda, config sha256 34e11d783a0c, commit 17b8f471d8b0
+2026-11-03T18:55:44Z INFO P21: gating model on concat (dims [768, 33, 706]); train 1367, valid 455; 12 configs x 5 seeds
+2026-11-03T18:56:01Z INFO config  0 {'hidden': 64, 'dropout': 0.0, 'lr': 0.001}: mean val MAE 0.4458
+2026-11-03T18:56:21Z INFO config  1 {'hidden': 64, 'dropout': 0.0, 'lr': 0.0001}: mean val MAE 0.4429
+2026-11-03T18:56:41Z INFO config  2 {'hidden': 64, 'dropout': 0.3, 'lr': 0.001}: mean val MAE 0.4496
+2026-11-03T18:57:04Z INFO config  3 {'hidden': 64, 'dropout': 0.3, 'lr': 0.0001}: mean val MAE 0.4375
+2026-11-03T18:57:19Z INFO config  4 {'hidden': 128, 'dropout': 0.0, 'lr': 0.001}: mean val MAE 0.4367
+2026-11-03T18:57:37Z INFO config  5 {'hidden': 128, 'dropout': 0.0, 'lr': 0.0001}: mean val MAE 0.4324
+2026-11-03T18:57:54Z INFO config  6 {'hidden': 128, 'dropout': 0.3, 'lr': 0.001}: mean val MAE 0.4439
+2026-11-03T18:58:14Z INFO config  7 {'hidden': 128, 'dropout': 0.3, 'lr': 0.0001}: mean val MAE 0.4279
+2026-11-03T18:58:31Z INFO config  8 {'hidden': 256, 'dropout': 0.0, 'lr': 0.001}: mean val MAE 0.4400
+2026-11-03T18:58:50Z INFO config  9 {'hidden': 256, 'dropout': 0.0, 'lr': 0.0001}: mean val MAE 0.4347
+2026-11-03T18:59:10Z INFO config 10 {'hidden': 256, 'dropout': 0.3, 'lr': 0.001}: mean val MAE 0.4461
+2026-11-03T18:59:30Z INFO config 11 {'hidden': 256, 'dropout': 0.3, 'lr': 0.0001}: mean val MAE 0.4324
+2026-11-03T18:59:30Z INFO selected config 7 {'hidden': 128, 'dropout': 0.3, 'lr': 0.0001} on validation only
+2026-11-03T18:59:30Z INFO checks: {'device_max_abs_diff': 9.5367431640625e-07, 'raw_vs_z_max_abs_diff': 7.152557373046875e-07, 'weight_sum_max_abs_dev': 1.1920928955078125e-07}
+2026-11-03T18:59:37Z INFO TEST (5 seeds): MAE 0.4134 ± 0.0085, Pearson 0.6409 ± 0.0145
+2026-11-03T18:59:37Z INFO TEST mean weights (primary): {'text': 0.337, 'audio': 0.3225, 'visual': 0.3405}; entropy 0.921
+2026-11-03T18:59:37Z INFO run gating_20261103T185543Z_seed0 completed after 234.1 s

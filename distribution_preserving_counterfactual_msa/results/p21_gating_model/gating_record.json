@@ -1,0 +1,117 @@
+{
+  "prompt": "P21",
+  "frozen_by_run": "gating_20261103T185543Z_seed0",
+  "git_commit": "17b8f471d8b0ae2523cb15a842dff575067130cf",
+  "spec": "models/GATING_SPEC.md",
+  "selection": {
+    "by": "lowest mean validation MAE over seeds 0-4 (validation only)",
+    "config_index": 7,
+    "grid": {
+      "hidden": [
+        64,
+        128,
+        256
+      ],
+      "dropout": [
+        0.0,
+        0.3
+      ],
+      "lr": [
+        0.001,
+        0.0001
+      ]
+    }
+  },
+  "model": {
+    "type": "GatedFusionRegressor",
+    "input": "concat",
+    "modalities": [
+      "text",
+      "audio",
+      "visual"
+    ],
+    "dims": [
+      768,
+      33,
+      706
+    ],
+    "hidden": 128,
+    "dropout": 0.3,
+    "lr": 0.0001,
+    "target": "M",
+    "weights": "w = softmax(W_g [z_T ; z_A ; z_V] + b_g), one scalar per modality, sums to 1",
+    "inference": "CPU, float32; input = raw pooled r_m -> frozen z-score -> concat"
+  },
+  "primary_seed": 0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "checkpoints": {
+    "seed0": {
+      "path": "results/p21_gating_model/checkpoints/seed0.pt",
+      "sha256": "11b442435e1f48d368b2fd1a1269f4d700a81a3f727a1e1dab02caeb1128c423"
+    },
+    "seed1": {
+      "path": "results/p21_gating_model/checkpoints/seed1.pt",
+      "sha256": "b01f90820ccd712a0f980e9a84f80c08e1022e2672eb3a13d0841190d2be0eae"
+    },
+    "seed2": {
+      "path": "results/p21_gating_model/checkpoints/seed2.pt",
+      "sha256": "8fefc6359185a42c6b488c13fa4f1e4d2c922dd2d985b3edf4554b324ffeb75d"
+    },
+    "seed3": {
+      "path": "results/p21_gating_model/checkpoints/seed3.pt",
+      "sha256": "bd93e0347b4fd99c137b2133e925d1b73f6078f04de09c4076e6f05280156bc1"
+    },
+    "seed4": {
+      "path": "results/p21_gating_model/checkpoints/seed4.pt",
+      "sha256": "80aeb7bee9df12192648e838789381a8ab08ec8d802a30ce87bc25c62343f0c0"
+    }
+  },
+  "preprocessing": {
+    "feature_spec": {
+      "path": "features/feature_spec.json",
+      "sha256": "ec2d81f0cc52267975772d48f9f1666a3f4f25ebcf3e1c679482a7049d049c92"
+    },
+    "normalization": {
+      "path": "features/normalization_train.json",
+      "sha256": "e2c824176c9370993e5ae90dfc7850b8b7da11d6bd69ecaf9e9cb498d8290130"
+    },
+    "manifest": {
+      "path": "features/manifest.csv",
+      "sha256": "fbaab9f28baac30db9e1fcd7d1d7da7cb36b32c9de23417f427bda4d33cdc81b"
+    },
+    "exclusions": {
+      "path": "data/splits/exclusions.csv",
+      "sha256": "3f73fbfda85b445252e5c110fb9e3170c489c9c5f3ce1bf8c39474f1abc51782"
+    },
+    "array_text_raw": {
+      "path": "features/text/ch_sims_text_raw.npy",
+      "sha256": "4afccf2b58912131cc45c4fa82b9a4e172fc94494338ede79af72e27a4f0380c"
+    },
+    "array_text_z": {
+      "path": "features/text/ch_sims_text_z.npy",
+      "sha256": "66e95ec499ed8bf2e19ff639ced12e81ce7a989d3442b38fbf3ce90b92e33371"
+    },
+    "array_audio_raw": {
+      "path": "features/audio/ch_sims_audio_raw.npy",
+      "sha256": "9ac86e889ce653b4583ad17c10a254df81068c4af2fb0ff7fb01952531caee73"
+    },
+    "array_audio_z": {
+      "path": "features/audio/ch_sims_audio_z.npy",
+      "sha256": "58595089835b27b7711058389c265eb922d9f2eb54303ad8cc840ca7a0fd6a03"
+    },
+    "array_visual_raw": {
+      "path": "features/visual/ch_sims_visual_raw.npy",
+      "sha256": "e259f26996e3ac5607d8fa05d868ba1baed3a5e4169e27b515ffbf154df9b83e"
+    },
+    "array_visual_z": {
+      "path": "features/visual/ch_sims_visual_z.npy",
+      "sha256": "a41be3141b5a9f3a515a8fdec9d8a39a3aa19a495e39ef556980ce7795d4f689"
+    }
+  }
+}

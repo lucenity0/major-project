@@ -1,0 +1,288 @@
+{
+  "prompt": "P21",
+  "kind": "post-hoc diagnostic, not pre-registered; descriptive only",
+  "run_id": "posthoc_gate_init_20261103T190054Z_seed0",
+  "git_commit": "88c447eeee3da7f1b34f45b5b68d8c2f3349f83b",
+  "splits": {
+    "test": {
+      "rows": 457,
+      "per_seed": {
+        "0": {
+          "mean_abs_change": 0.13489604368619076,
+          "pearson_trained_vs_init": {
+            "text": 0.30718450515757906,
+            "audio": 0.2591255795686227,
+            "visual": -0.005117480663737926
+          },
+          "init_mean_weight": {
+            "text": 0.32644865125482925,
+            "audio": 0.3409355063647586,
+            "visual": 0.332615843584814
+          },
+          "init_sd_weight": {
+            "text": 0.12743576309157809,
+            "audio": 0.14035042757399274,
+            "visual": 0.15010971944887916
+          },
+          "trained_sd_weight": {
+            "text": 0.1272821267102649,
+            "audio": 0.14130504998392912,
+            "visual": 0.14578754941979014
+          },
+          "init_entropy": 0.9200668896803011,
+          "trained_entropy": 0.9205699016345749,
+          "gate_weight_relative_change": 0.39559444785118103,
+          "top_same_as_init": 0.43982494529540483
+        },
+        "1": {
+          "mean_abs_change": 0.11538490576565641,
+          "pearson_trained_vs_init": {
+            "text": 0.4974676520242213,
+            "audio": 0.54081591102699,
+            "visual": 0.471673462487099
+          },
+          "init_mean_weight": {
+            "text": 0.3371063745998384,
+            "audio": 0.33052984557850223,
+            "visual": 0.33236378361572894
+          },
+          "init_sd_weight": {
+            "text": 0.18755368293783123,
+            "audio": 0.1444509893174301,
+            "visual": 0.1251497602524281
+          },
+          "trained_sd_weight": {
+            "text": 0.11984246950567727,
+            "audio": 0.14350888752952726,
+            "visual": 0.13399016659094037
+          },
+          "init_entropy": 0.900347399522601,
+          "trained_entropy": 0.9272459655145756,
+          "gate_weight_relative_change": 0.29440444707870483,
+          "top_same_as_init": 0.5251641137855579
+        },
+        "2": {
+          "mean_abs_change": 0.1148020539984357,
+          "pearson_trained_vs_init": {
+            "text": 0.3260320535970668,
+            "audio": 0.41715500317432064,
+            "visual": 0.5447771431211935
+          },
+          "init_mean_weight": {
+            "text": 0.3364890853974243,
+            "audio": 0.34923793772068407,
+            "visual": 0.31427297384133746
+          },
+          "init_sd_weight": {
+            "text": 0.13391507958982335,
+            "audio": 0.156768868209339,
+            "visual": 0.14311191416732813
+          },
+          "trained_sd_weight": {
+            "text": 0.12252749605577234,
+            "audio": 0.14520557584808608,
+            "visual": 0.13863181553129078
+          },
+          "init_entropy": 0.912963423417117,
+          "trained_entropy": 0.9231194632103477,
+          "gate_weight_relative_change": 0.291789710521698,
+          "top_same_as_init": 0.5361050328227571
+        },
+        "3": {
+          "mean_abs_change": 0.099679184756578,
+          "pearson_trained_vs_init": {
+            "text": 0.4057752977270097,
+            "audio": 0.6416872365204014,
+            "visual": 0.6259753602318273
+          },
+          "init_mean_weight": {
+            "text": 0.3401313999940843,
+            "audio": 0.32695792193974915,
+            "visual": 0.3329106768678784
+          },
+          "init_sd_weight": {
+            "text": 0.1287035697039362,
+            "audio": 0.14653670209569047,
+            "visual": 0.11919267468161862
+          },
+          "trained_sd_weight": {
+            "text": 0.12559513648769416,
+            "audio": 0.13881891503032795,
+            "visual": 0.1526524353661757
+          },
+          "init_entropy": 0.9284413796509483,
+          "trained_entropy": 0.9181061488910133,
+          "gate_weight_relative_change": 0.22379091382026672,
+          "top_same_as_init": 0.5711159737417943
+        },
+        "4": {
+          "mean_abs_change": 0.12294471166188121,
+          "pearson_trained_vs_init": {
+            "text": 0.3610553409451356,
+            "audio": 0.3911794961011424,
+            "visual": 0.5025546726816874
+          },
+          "init_mean_weight": {
+            "text": 0.33854261849328254,
+            "audio": 0.32128567586059903,
+            "visual": 0.3401717020431024
+          },
+          "init_sd_weight": {
+            "text": 0.12827995530819578,
+            "audio": 0.12014656978042537,
+            "visual": 0.1293681462511445
+          },
+          "trained_sd_weight": {
+            "text": 0.153635956001483,
+            "audio": 0.1537837505350277,
+            "visual": 0.1661019731887815
+          },
+          "init_entropy": 0.9349252816804792,
+          "trained_entropy": 0.893175290905431,
+          "gate_weight_relative_change": 0.331582635641098,
+          "top_same_as_init": 0.5229759299781181
+        }
+      }
+    },
+    "valid": {
+      "rows": 455,
+      "per_seed": {
+        "0": {
+          "mean_abs_change": 0.13655047960487288,
+          "pearson_trained_vs_init": {
+            "text": 0.2865209692417314,
+            "audio": 0.27652847445946466,
+            "visual": -0.1023501239721304
+          },
+          "init_mean_weight": {
+            "text": 0.32158051342754573,
+            "audio": 0.3344371595215257,
+            "visual": 0.3439823280569616
+          },
+          "init_sd_weight": {
+            "text": 0.13695735590920718,
+            "audio": 0.14190475160186783,
+            "visual": 0.17069392007884024
+          },
+          "trained_sd_weight": {
+            "text": 0.12607778442323167,
+            "audio": 0.13320509512509385,
+            "visual": 0.14277001096237754
+          },
+          "init_entropy": 0.9069144531282848,
+          "trained_entropy": 0.9221892643706016,
+          "gate_weight_relative_change": 0.39559444785118103,
+          "top_same_as_init": 0.45494505494505494
+        },
+        "1": {
+          "mean_abs_change": 0.10938978883106903,
+          "pearson_trained_vs_init": {
+            "text": 0.44550317318708016,
+            "audio": 0.462826152185565,
+            "visual": 0.6031989422726438
+          },
+          "init_mean_weight": {
+            "text": 0.33663171680419,
+            "audio": 0.33451440909488517,
+            "visual": 0.328853875553174
+          },
+          "init_sd_weight": {
+            "text": 0.19036439753164575,
+            "audio": 0.14505147019423337,
+            "visual": 0.1253867839864547
+          },
+          "trained_sd_weight": {
+            "text": 0.1179849197848331,
+            "audio": 0.13659098877546436,
+            "visual": 0.1255862932818538
+          },
+          "init_entropy": 0.897133769088994,
+          "trained_entropy": 0.9327302369762562,
+          "gate_weight_relative_change": 0.29440444707870483,
+          "top_same_as_init": 0.5428571428571428
+        },
+        "2": {
+          "mean_abs_change": 0.12274384255838264,
+          "pearson_trained_vs_init": {
+            "text": 0.3610926696700941,
+            "audio": 0.21758598577849697,
+            "visual": 0.2932480303887881
+          },
+          "init_mean_weight": {
+            "text": 0.3281306060215274,
+            "audio": 0.34012345704812924,
+            "visual": 0.3317459396281085
+          },
+          "init_sd_weight": {
+            "text": 0.13479532162622038,
+            "audio": 0.15664124070800553,
+            "visual": 0.15712365099540793
+          },
+          "trained_sd_weight": {
+            "text": 0.12450512156892737,
+            "audio": 0.1393885248641924,
+            "visual": 0.12105957618919976
+          },
+          "init_entropy": 0.9082348801139895,
+          "trained_entropy": 0.9308092548288089,
+          "gate_weight_relative_change": 0.291789710521698,
+          "top_same_as_init": 0.4835164835164835
+        },
+        "3": {
+          "mean_abs_change": 0.09725284250896601,
+          "pearson_trained_vs_init": {
+            "text": 0.4792456059052935,
+            "audio": 0.7196901696282043,
+            "visual": 0.6777390590834491
+          },
+          "init_mean_weight": {
+            "text": 0.3392996813487876,
+            "audio": 0.32564651696727825,
+            "visual": 0.3350537987118894
+          },
+          "init_sd_weight": {
+            "text": 0.13007579950096101,
+            "audio": 0.15655258675172756,
+            "visual": 0.1291497902451491
+          },
+          "trained_sd_weight": {
+            "text": 0.12481734150331437,
+            "audio": 0.147046711626001,
+            "visual": 0.15750796960211647
+          },
+          "init_entropy": 0.9203585692261976,
+          "trained_entropy": 0.9118721095285577,
+          "gate_weight_relative_change": 0.22379091382026672,
+          "top_same_as_init": 0.589010989010989
+        },
+        "4": {
+          "mean_abs_change": 0.12191423968438207,
+          "pearson_trained_vs_init": {
+            "text": 0.39799193508703945,
+            "audio": 0.3403480457713134,
+            "visual": 0.5332838380098074
+          },
+          "init_mean_weight": {
+            "text": 0.34058158549961154,
+            "audio": 0.3224282212964781,
+            "visual": 0.3369901916073574
+          },
+          "init_sd_weight": {
+            "text": 0.13366752183207173,
+            "audio": 0.1136189570285962,
+            "visual": 0.12451051277259627
+          },
+          "trained_sd_weight": {
+            "text": 0.1509636101491974,
+            "audio": 0.15512658620807696,
+            "visual": 0.16512377976901235
+          },
+          "init_entropy": 0.936943780848999,
+          "trained_entropy": 0.8922665355628234,
+          "gate_weight_relative_change": 0.331582635641098,
+          "top_same_as_init": 0.4747252747252747
+        }
+      }
+    }
+  }
+}
