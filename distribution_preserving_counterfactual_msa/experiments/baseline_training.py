@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import itertools
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +21,7 @@ import numpy as np
 import pandas as pd
 import torch
 import torch.nn.functional as nnf
+from torch import nn
 
 from analysis.metrics import METRICS, bootstrap_ci, regression_metrics, seed_mean
 from common import ch_sims
@@ -44,9 +46,11 @@ def load_inputs(input_name: str) -> tuple[pd.DataFrame, np.ndarray, np.ndarray, 
 
 
 def train_one(x_tr: torch.Tensor, y_tr: torch.Tensor, x_va: torch.Tensor, y_va: np.ndarray, hp: dict[str, Any],
-              seed: int, cfg: dict[str, Any], device: torch.device) -> dict[str, Any]:
+              seed: int, cfg: dict[str, Any], device: torch.device,
+              build: Callable[[], nn.Module] | None = None) -> dict[str, Any]:
+    """`build` creates the model after seeding (default: the baseline head; P21/P22 pass their own model)."""
     set_seed(seed)
-    model = MLPRegressor(x_tr.shape[1], hp["hidden"], hp["dropout"]).to(device)
+    model = (build() if build is not None else MLPRegressor(x_tr.shape[1], hp["hidden"], hp["dropout"])).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=hp["lr"])
     gen = torch_generator(seed)
     n, bs = len(x_tr), cfg["batch_size"]
