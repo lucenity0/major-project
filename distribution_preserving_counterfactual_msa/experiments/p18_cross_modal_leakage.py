@@ -259,10 +259,11 @@ def figure(q: dict[str, Any], quality: dict[str, Any], fig_dir) -> str:
                  "(457 test rows)", x=0.01, y=0.985, ha="left", color=INK, fontsize=12)
     fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.005, 0.935), ncol=len(TABLE), frameon=False, fontsize=8.5,
                labelcolor=INK_2)
-    fig.text(0.01, 0.015, "Leakage → k: mean |p_m→k(z_m(intervened)) − p_m→k(z_m(original))|, frozen ridge probes fitted on "
-             "training rows (validation r shown). Shaded row: probe target change (descriptive; partly circular for the proposed "
-             "intervention). Whiskers: 95% paired bootstrap CI (1,000 resamples).", color=MUTED, fontsize=7.5)
-    fig.tight_layout(rect=(0, 0.05, 1, 0.93))
+    fig.text(0.01, 0.012, "Leakage → k: mean |p_m→k(z_m(intervened)) − p_m→k(z_m(original))|, frozen ridge probes fitted on "
+             "training rows (validation r shown). Whiskers: 95% paired bootstrap CI (1,000 resamples).\nShaded row: probe "
+             "target change (descriptive; partly circular for the proposed intervention, whose selection used the own-modality "
+             "probe).", color=MUTED, fontsize=7.5, linespacing=1.5)
+    fig.tight_layout(rect=(0, 0.07, 1, 0.93))
     path = fig_dir / "leakage_by_condition.png"
     fig.savefig(path, dpi=150, facecolor=SURFACE)
     plt.close(fig)
