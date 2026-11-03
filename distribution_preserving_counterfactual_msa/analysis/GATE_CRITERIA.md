@@ -298,3 +298,62 @@ or NEEDS-JUDGEMENT is recorded exactly as the criteria give it and reported as a
 - **F4.** Per target modality: the target change and the two non-target drifts, proposed vs random, with 95% CIs.
 - **Nothing else.** No per-stage, weak-match or same-video breakdown is run. CANDIDATE_SPEC §4 allows these as
   optional sensitivity analyses; neither the prompt nor G2 asks for them.
+
+---
+
+## P18 reporting (descriptive, not part of G3): pre-registered in P18
+
+Written on 2026-11-03 at the start of P18, before any P18 probe was fitted and before any P18 statistic was computed.
+Nothing about cross-modal probes had been computed before; the only probes fitted so far are P14's own-modality
+selection probes (`results/p14_candidate_replacements/selection_probes.json`). G3 itself is the P14 section above
+and is not changed here. Under supervisor decision 3 (#16, 2026-10-27), a G3 outcome of FAIL or NEEDS-JUDGEMENT is
+recorded exactly as the criteria give it and reported as a negative result; it does not block.
+
+- **Probes (frozen, train-only).** Nine ridge probes p_{m→k}, one per (m, k) ∈ {T, A, V}², each from z_m to the
+  CH-SIMS label l_k: the six cross-modal probes (k ≠ m) used by G3, and the three own-modality probes (k = m).
+  - Input: the stored z arrays (`features/<m>/ch_sims_<m>_z.npy`, the P14 input) of the 1,367 usable training rows;
+    target: their training labels l_k. Alpha by validation MSE over {0.1, 1, 10, 100, 1000, 10000}, ties to the
+    smaller alpha (`interventions.counterfactual.fit_probe`, unchanged). The final probe is refit on training rows
+    only. Validation and test rows never enter a fit.
+  - The architecture is fixed as linear ridge (the P14 pre-registration). No other architecture, feature subset or
+    alpha grid is tried. No threshold is chosen: G3 compares CIs with 0.
+  - The three own-modality probes must reproduce P14's selection probes (same alpha, coefficients equal to float
+    tolerance); the run asserts this.
+  - Coefficients and intercepts are saved in `results/p18_cross_modal_leakage/leakage_probes.json` with its SHA-256,
+    and are not refitted afterwards. Reported per probe: alpha, validation MSE and validation Pearson r. A weak probe
+    (validation r near 0) carries little modality-k information, so its leakage is small for every intervention and
+    must be read next to its validation r.
+- **Inputs to the probes.** Every evaluated representation (originals, proposed and random replacements, zero, mean
+  and noise) goes through the same frozen normalization `common.features.normalize` of the raw pooled
+  representation, as in P16. Stored z and normalized raw differ by float32 rounding only (≤ 1.5e-6).
+- **Rows.** All 457 test rows for every target modality (each has a P14 candidate and a random draw).
+  `candidates.csv` is checksum-verified against P14, and τ_m is recomputed from train/valid and must equal P16's
+  pre-registered value.
+- **Bootstrap.** One matrix of 1,000 × 457 row indices from `derive_seed(0, "bootstrap", "P18")`, shared by every
+  quantity, condition and target modality. Every difference is therefore paired.
+- **"Target change" column of Table 6 (descriptive).** The probe-based target change
+  TC_m = mean |p_{m→m}(z_m(c)) − p_{m→m}(z_m(x))|, with the own-modality probe, in the same units as the leakage
+  cells and defined for every condition, conventional ones included. For the proposed intervention it is partly
+  circular: selection set the direction from p_{m→m}(z_m(x)) and required an opposite-side training label, so it is
+  not independent evidence of target change (this is why G3 excludes own-modality probes). The label-based target
+  change of Table 5 (P17) is the semantic-supervision measure; Table 6's notes cite it and it is not recomputed here.
+- **Conventional interventions (descriptive).** Zero, mean and noise (mild, medium, severe), regenerated exactly as in
+  P16 (same functions, training means and RNG seeds). Their leakage and probe target change are computed with the same
+  probes and bootstrap. Table 6 shows zero, mean and noise-medium; mild and severe are in `report.md`. Also reported,
+  descriptively: the paired differences Leakage_{m→k}(proposed) − Leakage_{m→k}(conventional) for conventional ∈
+  {zero, mean, noise-medium}, 18 in all. They do not enter G3.
+- **Validation reference.** The same point estimates on the validation originals with a candidate (455). Validation
+  chose ε in P14 and the probes' alpha here, so it is not held out; it only shows whether test behaves like
+  validation.
+- **Reuse.** As pre-registered in the P16 section: statistics per modality and split, and the sensitivity analysis on
+  the kept test rows (per-modality bootstrap `derive_seed(0, "bootstrap", "P18", "reuse-sensitivity", m)`), covering
+  the proposed and random replacements and the six G3 differences, with the G3 rule recomputed descriptively. It does
+  not change G3. The conventional interventions do not depend on candidates and are not repeated there.
+- **Table 6.** Rows Text CF, Audio CF and Visual CF are the proposed intervention: TC_m in "Target change" and
+  Leakage_{m→k} in the leakage columns, with the target's own leakage cell "—". The random replacement and then zero,
+  mean and noise-medium follow as reference rows. Below: the six G3 differences. Point estimates on the 457 test rows
+  with 95% percentile CIs. Table 6 belongs to the all-RQ version (supervisor decision 2).
+- **Figure.** One supporting figure (Table 6 has no paper figure): per target modality, the two leakage cells and TC_m
+  for the proposed, random, zero, mean and noise-medium conditions, with 95% CIs.
+- **Nothing else.** No per-stage, weak-match or same-video breakdown, no signed or directional leakage, no
+  normalised or composite leakage score, and no test-set probe-quality statistic.
