@@ -1,0 +1,30 @@
+2026-11-03T18:37:40Z INFO run stability_20261103T183740Z_seed0 started: seed 0, device cuda, config sha256 34e11d783a0c, commit 32d75120ef72
+2026-11-03T18:37:41Z INFO P20: 457 test rows, 5 frozen models (primary 0), 1000 resamples; undefined rankings {'zero': 4, 'mean': 0, 'noise_mild': 157, 'noise_medium': 130, 'noise_severe': 101, 'proposed': 3, 'random': 9}
+2026-11-03T18:37:51Z INFO sample-level zero done
+2026-11-03T18:38:00Z INFO sample-level mean done
+2026-11-03T18:38:10Z INFO sample-level noise_mild done
+2026-11-03T18:38:20Z INFO sample-level noise_medium done
+2026-11-03T18:38:30Z INFO sample-level noise_severe done
+2026-11-03T18:38:39Z INFO sample-level proposed done
+2026-11-03T18:38:49Z INFO sample-level random done
+2026-11-03T18:38:49Z INFO zero          PA 0.630 [0.616, 0.642] | tau 0.334 [0.304, 0.361] | rho 0.352 [0.320, 0.382] | pop.ref 0.471 | pairs 0.523-0.786 | excluded 0 | set V > T > A (2/5, boot 0.998)
+2026-11-03T18:38:49Z INFO mean          PA 0.776 [0.760, 0.791] | tau 0.565 [0.532, 0.596] | rho 0.606 [0.572, 0.639] | pop.ref 0.658 | pairs 0.759-0.801 | excluded 0 | set T > V > A (5/5, boot 1.000)
+2026-11-03T18:38:49Z INFO noise_mild    PA 0.716 [0.698, 0.732] | tau 0.450 [0.415, 0.480] | rho 0.490 [0.453, 0.522] | pop.ref 0.610 | pairs 0.689-0.755 | excluded 17 | set T > V > A (5/5, boot 1.000)
+2026-11-03T18:38:49Z INFO noise_medium  PA 0.704 [0.687, 0.721] | tau 0.431 [0.400, 0.466] | rho 0.473 [0.440, 0.509] | pop.ref 0.599 | pairs 0.687-0.726 | excluded 12 | set T > V > A (5/5, boot 1.000)
+2026-11-03T18:38:49Z INFO noise_severe  PA 0.689 [0.672, 0.706] | tau 0.415 [0.381, 0.447] | rho 0.454 [0.417, 0.487] | pop.ref 0.574 | pairs 0.655-0.712 | excluded 9 | set T > V > A (5/5, boot 1.000)
+2026-11-03T18:38:49Z INFO proposed      PA 0.813 [0.798, 0.828] | tau 0.641 [0.612, 0.670] | rho 0.683 [0.653, 0.713] | pop.ref 0.697 | pairs 0.800-0.831 | excluded 0 | set T > V > A (5/5, boot 1.000)
+2026-11-03T18:38:49Z INFO random        PA 0.771 [0.757, 0.787] | tau 0.563 [0.535, 0.594] | rho 0.608 [0.579, 0.639] | pop.ref 0.654 | pairs 0.748-0.798 | excluded 0 | set T > V > A (5/5, boot 1.000)
+2026-11-03T18:38:49Z INFO proposed - zero         spearman  +0.3308 [+0.2882, +0.3707] higher
+2026-11-03T18:38:49Z INFO proposed - mean         spearman  +0.0770 [+0.0416, +0.1107] higher
+2026-11-03T18:38:49Z INFO proposed - noise_medium spearman  +0.2101 [+0.1662, +0.2546] higher
+2026-11-03T18:38:49Z INFO proposed - random       spearman  +0.0755 [+0.0349, +0.1112] higher
+2026-11-03T18:38:49Z INFO proposed - zero         kendall   +0.3068 [+0.2677, +0.3466] higher
+2026-11-03T18:38:49Z INFO proposed - mean         kendall   +0.0763 [+0.0413, +0.1087] higher
+2026-11-03T18:38:49Z INFO proposed - noise_medium kendall   +0.2097 [+0.1681, +0.2518] higher
+2026-11-03T18:38:49Z INFO proposed - random       kendall   +0.0779 [+0.0375, +0.1134] higher
+2026-11-03T18:38:49Z INFO proposed - zero         agreement +0.1836 [+0.1645, +0.2032] higher
+2026-11-03T18:38:49Z INFO proposed - mean         agreement +0.0373 [+0.0196, +0.0546] higher
+2026-11-03T18:38:49Z INFO proposed - noise_medium agreement +0.1093 [+0.0875, +0.1314] higher
+2026-11-03T18:38:49Z INFO proposed - random       agreement +0.0419 [+0.0221, +0.0595] higher
+2026-11-03T18:38:49Z INFO G4 (pairwise ranking agreement): PASS; descriptive with Spearman PASS, Kendall PASS
+2026-11-03T18:38:50Z INFO run stability_20261103T183740Z_seed0 completed after 70.1 s
