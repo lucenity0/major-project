@@ -190,7 +190,7 @@ def figure_f4(q: dict[str, Any], fig_dir) -> str:
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
 
-    fig, axes = plt.subplots(1, 3, figsize=(14, 4.4), facecolor=SURFACE, sharex=True)
+    fig, axes = plt.subplots(1, 3, figsize=(14, 4.0), facecolor=SURFACE, sharex=True)
     offset = {"proposed": -0.14, "random": 0.14}
     marker = {"proposed": dict(marker="o", markersize=8, markerfacecolor=COLORS["proposed"], markeredgecolor=SURFACE, markeredgewidth=1.5),
               "random": dict(marker="D", markersize=7, markerfacecolor=SURFACE, markeredgecolor=COLORS["random"], markeredgewidth=2)}
@@ -219,14 +219,14 @@ def figure_f4(q: dict[str, Any], fig_dir) -> str:
         ax.set_ylim(2.6, -0.6)
         ax.set_xlim(0, hi * 1.18)
         ax.set_title(f"{NAME[m]} CF (target: {NAME[m].lower()})", color=INK, fontsize=10, loc="left")
-        ax.set_xlabel("Mean |change| of the CH-SIMS unimodal label (scale −1 … 1)", color=INK_2, fontsize=8)
+        ax.set_xlabel("Mean |Δ unimodal label| (labels in [−1, 1])", color=INK_2, fontsize=8)
     handles = [Line2D([], [], color=COLORS[k], linewidth=2, label=LABEL[k], **marker[k]) for k in KINDS]
-    fig.suptitle("Target semantic change versus non-target drift (457 test rows)", x=0.01, y=0.98, ha="left", color=INK, fontsize=12)
-    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.005, 0.925), ncol=2, frameon=False, fontsize=8.5, labelcolor=INK_2)
+    fig.suptitle("Target semantic change versus non-target drift (457 test rows)", x=0.01, y=0.985, ha="left", color=INK, fontsize=12)
+    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.005, 0.935), ncol=2, frameon=False, fontsize=8.5, labelcolor=INK_2)
     fig.text(0.01, 0.015, "Shaded row: target change (higher = the intended attribute changed more). Other rows: drift of the "
              "non-target attributes (lower = better kept). Whiskers: 95% paired bootstrap CI (1,000 resamples). "
              "Labels are semantic supervision, not causal ground truth.", color=MUTED, fontsize=7.5)
-    fig.tight_layout(rect=(0, 0.05, 1, 0.86))
+    fig.tight_layout(rect=(0, 0.05, 1, 0.95))
     path = fig_dir / "f4_target_change_vs_drift.png"
     fig.savefig(path, dpi=150, facecolor=SURFACE)
     plt.close(fig)
