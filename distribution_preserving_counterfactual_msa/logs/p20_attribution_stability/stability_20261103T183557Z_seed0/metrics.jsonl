@@ -1,0 +1,7 @@
+{"time": "2026-11-03T18:37:07Z", "step": null, "condition": "zero", "agreement": 0.6296377340141015, "kendall": 0.3340455212463412, "spearman": 0.35244826887938674}
+{"time": "2026-11-03T18:37:07Z", "step": null, "condition": "mean", "agreement": 0.775929978118162, "kendall": 0.5645583809247118, "spearman": 0.6062723672220863}
+{"time": "2026-11-03T18:37:07Z", "step": null, "condition": "noise_mild", "agreement": 0.7155555555555555, "kendall": 0.4495294781091824, "spearman": 0.4896338337109056}
+{"time": "2026-11-03T18:37:07Z", "step": null, "condition": "noise_medium", "agreement": 0.703920099875156, "kendall": 0.4311275952440098, "spearman": 0.47316786221999524}
+{"time": "2026-11-03T18:37:07Z", "step": null, "condition": "noise_severe", "agreement": 0.689360119047619, "kendall": 0.41548902077137606, "spearman": 0.4537781304833764}
+{"time": "2026-11-03T18:37:07Z", "step": null, "condition": "proposed", "agreement": 0.8132020423048869, "kendall": 0.6408489999743555, "spearman": 0.6832292482085842}
+{"time": "2026-11-03T18:37:07Z", "step": null, "condition": "random", "agreement": 0.7713347921225383, "kendall": 0.5629000376457063, "spearman": 0.6077574781358458}

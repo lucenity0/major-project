@@ -357,3 +357,51 @@ recorded exactly as the criteria give it and reported as a negative result; it d
   for the proposed, random, zero, mean and noise-medium conditions, with 95% CIs.
 - **Nothing else.** No per-stage, weak-match or same-video breakdown, no signed or directional leakage, no
   normalised or composite leakage score, and no test-set probe-quality statistic.
+
+---
+
+## G4 (P20): is attribution stable? Pre-registered in P20
+
+Written on 2026-11-03 at the start of P20, before any stability statistic was computed. What was already known is
+listed in `analysis/STABILITY_SPEC.md` §0: P19's mean CMC and mean normalized contributions, their 5-seed mean ± std,
+and their set-level ordering. No per-row ranking and no Spearman, Kendall or ranking-agreement value existed. All
+definitions are in `STABILITY_SPEC.md`.
+
+- **Question** (problem statement §10, Gate 4): "Is attribution stable?" If not satisfied: "Investigate intervention
+  variance." It is tested as **H3**: the proposed counterfactual contribution is more stable across random seeds
+  than the conventional interventions' (RQ3). This mirrors G1, which tested H1 against the same three conventional
+  interventions.
+- **Random seeds** = the 5 frozen baseline seed models (STABILITY_SPEC §1). This choice is fixed.
+- **Primary statistic:** PA_I, the seed stability of the per-row modality ranking under intervention I, measured by
+  pairwise ranking agreement (STABILITY_SPEC §3–§4), on the 457 test rows.
+- **Comparisons:** Δ_I = PA_proposed − PA_I, for I ∈ {zero, mean, noise (medium)}. They use a paired bootstrap with
+  1,000 resamples of test rows from `derive_seed(0, "bootstrap", "P20")`. "Significantly > 0 / < 0" means the 95%
+  percentile CI lies entirely above / below 0.
+
+### Outcome
+
+- **PASS:** all three Δ_I are significantly > 0, **and** the 95% CI of PA_proposed lies entirely above 0.5.
+- **FAIL:** any Δ_I is significantly < 0, **or** the 95% CI of PA_proposed does not lie entirely above 0.5. In the
+  second case the proposed attribution is not shown to be more reproducible than two independent random rankings.
+- **NEEDS-JUDGEMENT:** anything else. For example, no Δ_I is significantly < 0, the floor holds, and at least one
+  Δ_I is not significant.
+
+G4 blocks. Supervisor decision 3 (#16) exempts only G2 and G3, so FAIL or NEEDS-JUDGEMENT takes the BLOCKED path.
+
+### Why this form
+
+- **Pairwise ranking agreement as the single primary statistic:**
+  - it is defined for every pair of defined rankings, ties included
+  - its chance level is exactly 0.5
+  - for strict rankings of three modalities, Kendall τ = 2 · PA − 1, so the gate does not hinge on a choice between
+    two near-identical statistics
+- **The 0.5 floor** is the analytic chance level of two independent uniformly random rankings. It is not tuned and
+  not estimated from data.
+- **Noise (medium)** is the reference severity of Table 3, G1 and Table 7.
+
+### Reported alongside, not changing G4
+
+- the same rule recomputed with Spearman ρ and Kendall τ_b
+- proposed − random
+- the per-seed-pair spread, the per-modality-pair agreement and the population-ranking reference
+- cross-intervention agreement, set-level rankings and sample-level reproducibility (STABILITY_SPEC §5–§7)
