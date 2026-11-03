@@ -243,7 +243,7 @@ def figure(seed_q: dict[str, Any], cross_q: list[dict[str, Any]], n: int, fig_di
 
     fig = plt.figure(figsize=(15, 5.6), facecolor=SURFACE)
     gs = fig.add_gridspec(1, 4, width_ratios=[1, 1, 1, 1.25], wspace=0.35)
-    lim = {"spearman": (-0.05, 1.0), "kendall": (-0.05, 1.0), "agreement": (0.45, 1.0)}
+    lim = {"spearman": (-0.05, 1.0), "kendall": (-0.05, 1.0), "agreement": (0.4, 1.0)}
     for k, s_ in enumerate(("spearman", "kendall", "agreement")):
         ax = fig.add_subplot(gs[0, k])
         _axes(ax)
@@ -298,8 +298,9 @@ def figure(seed_q: dict[str, Any], cross_q: list[dict[str, Any]], n: int, fig_di
     for side in ax.spines.values():
         side.set_visible(False)
     ax.tick_params(colors=INK_2, labelsize=8, length=0)
-    ax.set_title("Agreement between interventions (PA, primary model)", color=INK, fontsize=10, loc="left")
-    ax.annotate(f"range {vals.min():.3f}–{vals.max():.3f}; colour scale 0.5 (chance) → 1.0", (0, 1), xycoords="axes fraction",
+    ax.set_title("Agreement between interventions", color=INK, fontsize=10, loc="left")
+    ax.annotate(f"PA, primary model; range {vals.min():.3f}–{vals.max():.3f}
+colour: ≤ 0.5 (chance) lightest → 1.0 darkest", (0, 1), xycoords="axes fraction",
                 xytext=(0, -2), textcoords="offset points", va="top", color=MUTED, fontsize=7)
 
     handles = [Line2D([], [], marker="o", markersize=8, markerfacecolor=MUTED, markeredgecolor=SURFACE, linestyle="", label="estimate"),
@@ -367,8 +368,10 @@ def write_report(path, res: dict[str, Any]) -> None:
         L.append(f"| {LABEL[c]} | {_fmt(q['agreement'])} | {q['agreement']['seed_pairs_min']:.3f}–{q['agreement']['seed_pairs_max']:.3f} "
                  f"({q['agreement']['seed_pairs_std']:.3f}) | {_fmt(q['kendall'])} | {_fmt(q['spearman'])} | {q['excluded_rows']} | "
                  f"{_fmt(q['population_reference'])} | {_diff(q['agreement_minus_population_reference'])} |")
-    L += ["", "Rankings undefined (all three |CMC| equal), per model: " +
-          "; ".join(f"{LABEL[c]} {sum(v.values())}" for c, v in res["undefined_rankings"].items() if sum(v.values())) + ".", "",
+    L += ["", "Rankings undefined (all three |CMC| equal), summed over the 5 models (per model, seeds 0–4): " +
+          "; ".join(f"{LABEL[c]} {sum(v.values())} ({', '.join(map(str, v.values()))})"
+                    for c, v in res["undefined_rankings"].items() if sum(v.values())) +
+          ". A row is excluded from seed stability only when no model pair has two defined rankings.", "",
           "## Agreement per modality pair (share of row × seed-pair cases with the same order)", "",
           "| Intervention | " + " | ".join(PAIR_NAMES) + " |", "|---|---|---|---|"]
     for c in CONDITIONS:
