@@ -1,0 +1,21 @@
+2026-11-03T19:13:27Z INFO run attention_20261103T191327Z_seed0 started: seed 0, device cuda, config sha256 34e11d783a0c, commit f720cec8398c
+2026-11-03T19:13:28Z INFO P22: attention model on concat (dims [768, 33, 706]); train 1367, valid 455; 12 configs x 5 seeds
+2026-11-03T19:13:45Z INFO config  0 {'hidden': 64, 'dropout': 0.0, 'lr': 0.001}: mean val MAE 0.4349
+2026-11-03T19:14:08Z INFO config  1 {'hidden': 64, 'dropout': 0.0, 'lr': 0.0001}: mean val MAE 0.4320
+2026-11-03T19:14:25Z INFO config  2 {'hidden': 64, 'dropout': 0.3, 'lr': 0.001}: mean val MAE 0.4333
+2026-11-03T19:14:50Z INFO config  3 {'hidden': 64, 'dropout': 0.3, 'lr': 0.0001}: mean val MAE 0.4291
+2026-11-03T19:15:06Z INFO config  4 {'hidden': 128, 'dropout': 0.0, 'lr': 0.001}: mean val MAE 0.4338
+2026-11-03T19:15:26Z INFO config  5 {'hidden': 128, 'dropout': 0.0, 'lr': 0.0001}: mean val MAE 0.4294
+2026-11-03T19:15:48Z INFO config  6 {'hidden': 128, 'dropout': 0.3, 'lr': 0.001}: mean val MAE 0.4314
+2026-11-03T19:16:10Z INFO config  7 {'hidden': 128, 'dropout': 0.3, 'lr': 0.0001}: mean val MAE 0.4271
+2026-11-03T19:16:28Z INFO config  8 {'hidden': 256, 'dropout': 0.0, 'lr': 0.001}: mean val MAE 0.4341
+2026-11-03T19:16:46Z INFO config  9 {'hidden': 256, 'dropout': 0.0, 'lr': 0.0001}: mean val MAE 0.4302
+2026-11-03T19:17:02Z INFO config 10 {'hidden': 256, 'dropout': 0.3, 'lr': 0.001}: mean val MAE 0.4347
+2026-11-03T19:17:21Z INFO config 11 {'hidden': 256, 'dropout': 0.3, 'lr': 0.0001}: mean val MAE 0.4271
+2026-11-03T19:17:21Z INFO selected config 11 {'hidden': 256, 'dropout': 0.3, 'lr': 0.0001} on validation only
+2026-11-03T19:17:22Z INFO checks: {'device_max_abs_diff': 4.76837158203125e-07, 'raw_vs_z_max_abs_diff': 4.76837158203125e-07, 'weight_sum_max_abs_dev': 1.341104507446289e-07, 'own_score_max_abs_diff': 0.0}
+2026-11-03T19:17:28Z INFO init comparison (test): {'0': (0.0694, 0.418), '1': (0.0906, 0.405), '2': (0.0845, 0.409), '3': (0.1104, 0.414), '4': (0.0841, 0.302)}
+2026-11-03T19:17:28Z INFO gating agreement (test, primary): {'pearson': {'text': 0.5180540502066254, 'audio': 0.2404760759143014, 'visual': 0.372906380608676}, 'mean_abs_diff': {'text': 0.09457210352010331, 'audio': 0.11276670080051004, 'visual': 0.11102203714138381}, 'top_agreement': 0.474835886214442}
+2026-11-03T19:17:29Z INFO TEST (5 seeds): MAE 0.4082 ± 0.0051, Pearson 0.6501 ± 0.0094
+2026-11-03T19:17:29Z INFO TEST mean weights (primary): {'text': 0.3631, 'audio': 0.2831, 'visual': 0.3538}; entropy 0.970
+2026-11-03T19:17:29Z INFO run attention_20261103T191327Z_seed0 completed after 241.5 s
