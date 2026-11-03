@@ -263,3 +263,38 @@ valid, and the sensitivity analysis would be empty there. No other value was con
   arbitrary composite score. The column is therefore "—", and G1 is judged per modality.
 - **Consistency check.** The zero, mean and noise point estimates (MMD² and k-NN shift) must reproduce P13's exactly
   (same data, same estimators). Only their CIs differ, because P16 uses its own bootstrap seed.
+
+---
+
+## P17 reporting (descriptive, not part of G2): pre-registered in P17
+
+Written on 2026-11-03 at the start of P17, before any P17 statistic was computed. Apart from the six Supplementary S2
+examples in the P14 report, no test original's unimodal label had been compared with its candidate's. G2 itself is
+the P14 section above and is not changed here. Under supervisor decision 3 (#16, 2026-10-27), a G2 outcome of FAIL
+or NEEDS-JUDGEMENT is recorded exactly as the criteria give it and reported as a negative result; it does not block.
+
+- **Labels.** CH-SIMS `regression_labels_T/A/V` of the original x (test row) and of the candidate c (training row),
+  used as semantic supervision, not causal ground truth (SR5). No probe estimate enters any P17 metric. Test labels
+  are used only to evaluate; nothing is selected, thresholded or tuned on them.
+- **Rows and inputs.** All 457 test rows, for every target modality (each has a P14 candidate and a random draw).
+  `candidates.csv` is checksum-verified against P14, and τ_m is recomputed from train/valid and must equal P16's
+  pre-registered value.
+- **Bootstrap.** One matrix of 1,000 × 457 row indices from `derive_seed(0, "bootstrap", "P17")`, shared by every
+  quantity and every target modality. Every difference in G2 (a)–(c) is therefore paired.
+- **Sign-flip rate (descriptive).** The share of originals with sign(l_m(c)) ≠ sign(l_m(x)), P14's "true flip rate".
+  Because sign(0) = 0, an original with l_m(x) = 0 counts as flipped whenever l_m(c) ≠ 0 (always, for the proposed
+  candidate, since |l_m(c)| ≥ δ). The number of such originals is reported, and so is the flip rate over the
+  originals with l_m(x) ≠ 0. Both for the proposed and the random replacement, with bootstrap CIs.
+- **Conventional interventions.** Zero, mean and noise do not substitute a natural sample, so the intervened
+  representation has no CH-SIMS annotation, and label-based target change and drift are undefined. They are not
+  computed, and Table 5 says so. (P18 reports probe-based leakage for the conventional interventions descriptively.)
+- **Table 5.** The rows Text CF, Audio CF and Visual CF are the proposed intervention: TargetChange_m in "Target
+  change" and Drift_{m,k} in the drift columns, with the target's own drift cell "—". The random replacement follows
+  as reference rows. Point estimates on the 457 test rows with 95% percentile CIs.
+- **Validation reference.** The same point estimates on the 455 validation originals are reported next to test.
+  Validation was used to choose ε in P14, so it is not held out; it only shows whether test behaves like validation.
+- **Reuse.** As pre-registered above: statistics per modality and split, and the sensitivity analysis on the kept
+  test rows, where (a)–(c) are recomputed descriptively. It does not change G2.
+- **F4.** Per target modality: the target change and the two non-target drifts, proposed vs random, with 95% CIs.
+- **Nothing else.** No per-stage, weak-match or same-video breakdown is run. CANDIDATE_SPEC §4 allows these as
+  optional sensitivity analyses; neither the prompt nor G2 asks for them.

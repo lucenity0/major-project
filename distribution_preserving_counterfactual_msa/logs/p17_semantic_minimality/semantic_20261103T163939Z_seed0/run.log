@@ -1,0 +1,27 @@
+2026-11-03T16:39:39Z INFO run semantic_20261103T163939Z_seed0 started: seed 0, device cuda, config sha256 34e11d783a0c, commit 91107c077290
+2026-11-03T16:39:40Z INFO text   proposed target change 1.100 [1.053, 1.147] | drift audio 0.558 [0.524, 0.594] | drift visual 0.490 [0.455, 0.526] | flip 0.915
+2026-11-03T16:39:40Z INFO text   random   target change 0.698 [0.653, 0.744] | drift audio 0.709 [0.664, 0.758] | drift visual 0.783 [0.727, 0.842] | flip 0.632
+2026-11-03T16:39:40Z INFO text   (a)         +0.402 [+0.338, +0.465] higher (required higher)
+2026-11-03T16:39:40Z INFO text   (b) audio   -0.151 [-0.201, -0.100] lower (required lower)
+2026-11-03T16:39:40Z INFO text   (b) visual  -0.293 [-0.355, -0.228] lower (required lower)
+2026-11-03T16:39:40Z INFO text   (c) audio   +0.542 [+0.489, +0.589] higher (required higher)
+2026-11-03T16:39:40Z INFO text   (c) visual  +0.610 [+0.552, +0.668] higher (required higher)
+2026-11-03T16:39:40Z INFO text   reuse sensitivity: 409 kept, 48 excluded
+2026-11-03T16:39:40Z INFO audio  proposed target change 0.820 [0.770, 0.866] | drift text 0.402 [0.369, 0.434] | drift visual 0.553 [0.515, 0.594] | flip 0.678
+2026-11-03T16:39:40Z INFO audio  random   target change 0.747 [0.699, 0.795] | drift text 0.738 [0.689, 0.786] | drift visual 0.811 [0.754, 0.870] | flip 0.624
+2026-11-03T16:39:40Z INFO audio  (a)         +0.073 [+0.002, +0.143] higher (required higher)
+2026-11-03T16:39:40Z INFO audio  (b) text    -0.336 [-0.389, -0.282] lower (required lower)
+2026-11-03T16:39:40Z INFO audio  (b) visual  -0.259 [-0.326, -0.194] lower (required lower)
+2026-11-03T16:39:40Z INFO audio  (c) text    +0.418 [+0.366, +0.469] higher (required higher)
+2026-11-03T16:39:40Z INFO audio  (c) visual  +0.267 [+0.216, +0.319] higher (required higher)
+2026-11-03T16:39:40Z INFO audio  reuse sensitivity: 410 kept, 47 excluded
+2026-11-03T16:39:40Z INFO visual proposed target change 1.149 [1.097, 1.202] | drift text 0.378 [0.347, 0.409] | drift audio 0.571 [0.536, 0.606] | flip 0.814
+2026-11-03T16:39:40Z INFO visual random   target change 0.832 [0.776, 0.890] | drift text 0.702 [0.656, 0.749] | drift audio 0.732 [0.683, 0.780] | flip 0.608
+2026-11-03T16:39:40Z INFO visual (a)         +0.318 [+0.243, +0.390] higher (required higher)
+2026-11-03T16:39:40Z INFO visual (b) text    -0.325 [-0.374, -0.270] lower (required lower)
+2026-11-03T16:39:40Z INFO visual (b) audio   -0.161 [-0.213, -0.107] lower (required lower)
+2026-11-03T16:39:40Z INFO visual (c) text    +0.772 [+0.714, +0.831] higher (required higher)
+2026-11-03T16:39:40Z INFO visual (c) audio   +0.578 [+0.525, +0.632] higher (required higher)
+2026-11-03T16:39:40Z INFO visual reuse sensitivity: 421 kept, 36 excluded
+2026-11-03T16:39:40Z INFO Gate G2: PASS (15 of 15 conditions hold, 0 significant in the opposite direction)
+2026-11-03T16:39:41Z INFO run semantic_20261103T163939Z_seed0 completed after 2.3 s
