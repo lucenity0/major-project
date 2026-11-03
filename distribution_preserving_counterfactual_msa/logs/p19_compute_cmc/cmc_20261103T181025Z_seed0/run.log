@@ -1,0 +1,37 @@
+2026-11-03T18:10:25Z INFO run cmc_20261103T181025Z_seed0 started: seed 0, device cuda, config sha256 34e11d783a0c, commit 6240ce8679f8
+2026-11-03T18:10:26Z INFO P19: 457 test rows, 5 frozen models (primary seed 0), 7 conditions x 3 modalities
+2026-11-03T18:10:27Z INFO zero          text   CMC +0.1579 [+0.1192, +0.1994] | C 0.301 [0.278, 0.325] (457 rows) | +0.64 / -0.36 / 0 0.00 | 5 seeds +0.1585 +/- 0.0155
+2026-11-03T18:10:28Z INFO zero          audio  CMC +0.0903 [+0.0589, +0.1213] | C 0.252 [0.239, 0.265] (457 rows) | +0.56 / -0.38 / 0 0.06 | 5 seeds +0.0705 +/- 0.0294
+2026-11-03T18:10:28Z INFO zero          visual CMC +0.4053 [+0.3420, +0.4748] | C 0.447 [0.425, 0.467] (457 rows) | +0.65 / -0.29 / 0 0.06 | 5 seeds +0.2359 +/- 0.1290
+2026-11-03T18:10:28Z INFO mean          text   CMC +0.1385 [+0.1022, +0.1754] | C 0.535 [0.511, 0.559] (457 rows) | +0.63 / -0.37 / 0 0.00 | 5 seeds +0.1343 +/- 0.0077
+2026-11-03T18:10:28Z INFO mean          audio  CMC +0.0069 [+0.0002, +0.0133] | C 0.133 [0.120, 0.146] (457 rows) | +0.53 / -0.40 / 0 0.07 | 5 seeds +0.0075 +/- 0.0025
+2026-11-03T18:10:28Z INFO mean          visual CMC +0.0482 [+0.0268, +0.0721] | C 0.333 [0.311, 0.353] (457 rows) | +0.56 / -0.41 / 0 0.02 | 5 seeds +0.0524 +/- 0.0074
+2026-11-03T18:10:28Z INFO noise_mild    text   CMC +0.0079 [-0.0020, +0.0180] | C 0.488 [0.465, 0.511] (432 rows) | +0.47 / -0.47 / 0 0.06 | 5 seeds +0.0030 +/- 0.0043
+2026-11-03T18:10:28Z INFO noise_mild    audio  CMC -0.0010 [-0.0037, +0.0018] | C 0.160 [0.148, 0.173] (432 rows) | +0.48 / -0.44 / 0 0.08 | 5 seeds -0.0010 +/- 0.0006
+2026-11-03T18:10:28Z INFO noise_mild    visual CMC +0.0052 [-0.0017, +0.0118] | C 0.352 [0.331, 0.375] (432 rows) | +0.47 / -0.46 / 0 0.07 | 5 seeds +0.0048 +/- 0.0019
+2026-11-03T18:10:28Z INFO noise_medium  text   CMC +0.0293 [+0.0111, +0.0475] | C 0.485 [0.460, 0.508] (436 rows) | +0.52 / -0.43 / 0 0.06 | 5 seeds +0.0287 +/- 0.0071
+2026-11-03T18:10:28Z INFO noise_medium  audio  CMC +0.0092 [+0.0041, +0.0141] | C 0.169 [0.155, 0.184] (436 rows) | +0.56 / -0.37 / 0 0.07 | 5 seeds +0.0069 +/- 0.0022
+2026-11-03T18:10:28Z INFO noise_medium  visual CMC +0.0168 [+0.0039, +0.0296] | C 0.346 [0.324, 0.368] (436 rows) | +0.50 / -0.43 / 0 0.07 | 5 seeds +0.0151 +/- 0.0058
+2026-11-03T18:10:28Z INFO noise_severe  text   CMC +0.1113 [+0.0777, +0.1432] | C 0.479 [0.455, 0.502] (442 rows) | +0.60 / -0.35 / 0 0.05 | 5 seeds +0.0972 +/- 0.0150
+2026-11-03T18:10:28Z INFO noise_severe  audio  CMC +0.0072 [-0.0031, +0.0169] | C 0.178 [0.162, 0.194] (442 rows) | +0.51 / -0.43 / 0 0.06 | 5 seeds +0.0099 +/- 0.0038
+2026-11-03T18:10:28Z INFO noise_severe  visual CMC +0.0621 [+0.0402, +0.0823] | C 0.343 [0.322, 0.365] (442 rows) | +0.58 / -0.36 / 0 0.07 | 5 seeds +0.0546 +/- 0.0064
+2026-11-03T18:10:28Z INFO proposed      text   CMC +0.2469 [+0.1988, +0.2953] | C 0.561 [0.535, 0.586] (457 rows) | +0.68 / -0.32 / 0 0.00 | 5 seeds +0.2549 +/- 0.0139
+2026-11-03T18:10:28Z INFO proposed      audio  CMC +0.0106 [+0.0038, +0.0172] | C 0.102 [0.092, 0.112] (457 rows) | +0.52 / -0.41 / 0 0.07 | 5 seeds +0.0114 +/- 0.0020
+2026-11-03T18:10:28Z INFO proposed      visual CMC +0.1070 [+0.0793, +0.1361] | C 0.337 [0.315, 0.361] (457 rows) | +0.60 / -0.36 / 0 0.04 | 5 seeds +0.1059 +/- 0.0059
+2026-11-03T18:10:28Z INFO random        text   CMC +0.2115 [+0.1679, +0.2541] | C 0.531 [0.508, 0.553] (456 rows) | +0.64 / -0.35 / 0 0.01 | 5 seeds +0.2110 +/- 0.0120
+2026-11-03T18:10:28Z INFO random        audio  CMC +0.0079 [-0.0022, +0.0173] | C 0.138 [0.126, 0.150] (456 rows) | +0.51 / -0.43 / 0 0.07 | 5 seeds +0.0057 +/- 0.0039
+2026-11-03T18:10:28Z INFO random        visual CMC +0.0888 [+0.0618, +0.1182] | C 0.331 [0.311, 0.352] (456 rows) | +0.61 / -0.37 / 0 0.02 | 5 seeds +0.0890 +/- 0.0085
+2026-11-03T18:10:28Z INFO proposed - zero         text   +0.0891 [+0.0553, +0.1196] higher
+2026-11-03T18:10:28Z INFO proposed - mean         text   +0.1084 [+0.0783, +0.1368] higher
+2026-11-03T18:10:28Z INFO proposed - noise_medium text   +0.2176 [+0.1707, +0.2670] higher
+2026-11-03T18:10:28Z INFO proposed - random       text   +0.0354 [-0.0123, +0.0793] not significant
+2026-11-03T18:10:28Z INFO proposed - zero         audio  -0.0796 [-0.1122, -0.0477] lower
+2026-11-03T18:10:28Z INFO proposed - mean         audio  +0.0037 [-0.0020, +0.0092] not significant
+2026-11-03T18:10:28Z INFO proposed - noise_medium audio  +0.0014 [-0.0070, +0.0096] not significant
+2026-11-03T18:10:28Z INFO proposed - random       audio  +0.0028 [-0.0055, +0.0115] not significant
+2026-11-03T18:10:28Z INFO proposed - zero         visual -0.2983 [-0.3642, -0.2316] lower
+2026-11-03T18:10:28Z INFO proposed - mean         visual +0.0588 [+0.0387, +0.0787] higher
+2026-11-03T18:10:28Z INFO proposed - noise_medium visual +0.0902 [+0.0594, +0.1208] higher
+2026-11-03T18:10:28Z INFO proposed - random       visual +0.0181 [-0.0088, +0.0441] not significant
+2026-11-03T18:10:28Z INFO checks: P09 reference 5.00e-08, stored conventional {'zero': '5.0e-08', 'mean': '5.0e-08', 'noise_mild': '5.0e-08', 'noise_medium': '5.0e-08', 'noise_severe': '5.0e-08'}, MAE change 3.71e-09, rounding 5.00e-08
+2026-11-03T18:10:28Z INFO run cmc_20261103T181025Z_seed0 completed after 3.1 s
