@@ -299,8 +299,7 @@ def figure(seed_q: dict[str, Any], cross_q: list[dict[str, Any]], n: int, fig_di
         side.set_visible(False)
     ax.tick_params(colors=INK_2, labelsize=8, length=0)
     ax.set_title("Agreement between interventions", color=INK, fontsize=10, loc="left")
-    ax.annotate(f"PA, primary model; range {vals.min():.3f}–{vals.max():.3f}
-colour: ≤ 0.5 (chance) lightest → 1.0 darkest", (0, 1), xycoords="axes fraction",
+    ax.annotate(f"PA, primary model; range {vals.min():.3f}–{vals.max():.3f}\ncolour: ≤ 0.5 (chance) lightest → 1.0 darkest", (0, 1), xycoords="axes fraction",
                 xytext=(0, -2), textcoords="offset points", va="top", color=MUTED, fontsize=7)
 
     handles = [Line2D([], [], marker="o", markersize=8, markerfacecolor=MUTED, markeredgecolor=SURFACE, linestyle="", label="estimate"),
