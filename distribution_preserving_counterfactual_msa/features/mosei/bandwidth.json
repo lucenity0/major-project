@@ -1,0 +1,9 @@
+{
+  "definition": "median Euclidean distance over all pairs of the training rows' z_m (SHIFT_METRICS.md)",
+  "n_train": 16326,
+  "bandwidth": {
+    "text": 38.85787057004798,
+    "audio": 10.610262550442899,
+    "visual": 7.605855040381266
+  }
+}

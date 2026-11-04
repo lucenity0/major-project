@@ -1,0 +1,93 @@
+{
+  "spec_document": "analysis/EXTERNAL_MOSEI_SPEC.md (section 2); pipeline of features/FEATURE_SPEC.md",
+  "source": {
+    "path": "data/raw/CMU-MOSEI/Processed/unaligned_50.pkl",
+    "sha256": "ad8b23d50557045e7d47959ce6c5b955d8d983f2979c7d9b7b9226f6dd6fec1f"
+  },
+  "pooling": "mean over valid steps (text: attention-mask tokens incl. [CLS]/[SEP]; audio/visual: first *_lengths frames)",
+  "dropped_dims": {
+    "text": [],
+    "audio": [],
+    "visual": []
+  },
+  "dims": {
+    "text": 768,
+    "audio": 74,
+    "visual": 35
+  },
+  "rows": 22856,
+  "row_order": "sorted by sample id (manifest.csv)",
+  "normalization": {
+    "path": "features/mosei/normalization_train.json",
+    "sha256": "1866c5cf99869f7ab1e6d252c98cbdbe0cb7ffae69a06e76881f45eb17cf7a41",
+    "n_train": 16326
+  },
+  "manifest": {
+    "path": "features/mosei/manifest.csv",
+    "sha256": "9f3b7f970e018c9394d021d26a3b6a0bbf477ad7014b73ac88aa22fa1f97fd4e"
+  },
+  "bandwidth": {
+    "path": "features/mosei/bandwidth.json",
+    "sha256": "51ee40c67fce54900b04c3a3ebed2b000bb62dddb7cb9045db3a42281e9282e9"
+  },
+  "arrays": {
+    "text_raw": {
+      "path": "features/mosei/mosei_text_raw.npy",
+      "shape": [
+        22856,
+        768
+      ],
+      "dtype": "float32",
+      "sha256": "a9199c255b299622bde840b60f2e2eaf5e358d30ccfda434833bfa3d5d254a00"
+    },
+    "text_z": {
+      "path": "features/mosei/mosei_text_z.npy",
+      "shape": [
+        22856,
+        768
+      ],
+      "dtype": "float32",
+      "sha256": "034e4f810caab2eaabc26c1f86d29a1f86cd002ae9694e71efbf6ddfeeaed32a"
+    },
+    "audio_raw": {
+      "path": "features/mosei/mosei_audio_raw.npy",
+      "shape": [
+        22856,
+        74
+      ],
+      "dtype": "float32",
+      "sha256": "97b69467475b54b02bf3bb83787abaf32d900f75cf598375f8839fb585759139"
+    },
+    "audio_z": {
+      "path": "features/mosei/mosei_audio_z.npy",
+      "shape": [
+        22856,
+        74
+      ],
+      "dtype": "float32",
+      "sha256": "33abe92655b02b263e842528185183b1d833559fe25bc8bebe2a1fcb7a81c778"
+    },
+    "visual_raw": {
+      "path": "features/mosei/mosei_visual_raw.npy",
+      "shape": [
+        22856,
+        35
+      ],
+      "dtype": "float32",
+      "sha256": "c9244229d6f50c7e5e2ec3b6db6fa065e5b494bdc154c7b9e2d965d89da41d12"
+    },
+    "visual_z": {
+      "path": "features/mosei/mosei_visual_z.npy",
+      "shape": [
+        22856,
+        35
+      ],
+      "dtype": "float32",
+      "sha256": "fd625a18e430610ce52aa82bda664f607ba77161d4025f2553f2b7e111d6e362"
+    }
+  },
+  "built_by": {
+    "run_id": "features_20261104T142808Z_seed0",
+    "git_commit": "96679ee30f0a5cc7d64dbf080695cc2e433a5f34"
+  }
+}
