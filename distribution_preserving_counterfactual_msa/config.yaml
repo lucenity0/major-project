@@ -27,6 +27,21 @@ datasets:
       published_sha256:     # from the MMSA README
         Processed/unaligned_39.pkl: c9e20c13ec0454d98bb9c1e520e490c75146bfa2dfeeea78d84de047dbdd442f
       downloaded: "2026-10-01"
+  cmu_mosei:                # CMU-MOSEI exactly as released by MMSA; external validation only (P28)
+    label_csv: data/raw/CMU-MOSEI/label.csv
+    features_pkl: data/raw/CMU-MOSEI/Processed/unaligned_50.pkl
+    raw_zip: data/raw/CMU-MOSEI/Raw.zip
+    raw_dir: data/raw/CMU-MOSEI/Raw   # Raw.zip extracted as-is by the P28 audit
+    source:
+      release: MMSA dataset release of CMU-MOSEI, thuiar/MMSA README section "2. Datasets"
+      readme: https://github.com/thuiar/MMSA/blob/master/README.md#2-datasets
+      folder: https://drive.google.com/drive/folders/1umLIjIlL8Y1oWYzU2L6UyPTHFQx7RREB
+      file_ids:             # Google Drive file IDs inside that folder
+        label.csv: 17_IhQLXHqON78XX5i0h9c0ywXXpt60PX
+        Processed/unaligned_50.pkl: 13yKFqrS6v95QzH29h-zSg7ZuJdn6G5yA
+        Raw.zip: 1LKsuRkO0MqfdLZIyjoBgEEQPH8napiKi
+      published_sha256:     # from the MMSA README
+        Processed/unaligned_50.pkl: ad8b23d50557045e7d47959ce6c5b955d8d983f2979c7d9b7b9226f6dd6fec1f
 
 reproducibility:
   seed: 0                   # seed of a single-seed run (multi-seed runs pass each seed to Run explicitly)
