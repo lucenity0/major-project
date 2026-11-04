@@ -368,10 +368,10 @@ def figure_weight_vs_contribution(W, own, summary, sample_q, primary: int, n: in
             ax.set_yticks(np.arange(0, 1.01, 0.25))
             ax.set_aspect("equal", adjustable="box")
             e = sample_q[f]["proposed"][m]["spearman"]
-            ax.set_title(f"ρ {e['estimate']:+.2f} [{e['ci'][0]:+.2f}, {e['ci'][1]:+.2f}]", color=INK_2, fontsize=8, loc="right")
             ax.annotate("w = C", (0.86, 0.80), color=MUTED, fontsize=7, rotation=45, ha="center", va="center")
             ax.set_title(f"{FAMILY[f]} · {NAME[m]}", color=INK, fontsize=9.5, loc="left")
-            ax.set_xlabel(f"learned weight w_{m[0].upper()}", color=INK_2, fontsize=8)
+            ax.set_xlabel(f"learned weight w_{m[0].upper()}   (ρ {e['estimate']:+.2f} [{e['ci'][0]:+.2f}, {e['ci'][1]:+.2f}])",
+                          color=INK_2, fontsize=8)
             if j == 0:
                 ax.set_ylabel("own C_m, proposed intervention", color=INK_2, fontsize=8)
         bx = axes[r, 3]
