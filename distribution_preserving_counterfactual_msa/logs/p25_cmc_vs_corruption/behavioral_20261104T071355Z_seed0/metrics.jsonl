@@ -1,0 +1,15 @@
+{"time": "2026-11-04T07:14:40Z", "step": null, "condition": "zero", "severity": "mild", "spearman": 0.06507405579436285, "kendall": 0.04339296802127568}
+{"time": "2026-11-04T07:14:40Z", "step": null, "condition": "mean", "severity": "mild", "spearman": 0.1570214662457976, "kendall": 0.11036083394867768}
+{"time": "2026-11-04T07:14:40Z", "step": null, "condition": "noise_medium", "severity": "mild", "spearman": 0.08692920198888117, "kendall": 0.05823468047845944}
+{"time": "2026-11-04T07:14:40Z", "step": null, "condition": "proposed", "severity": "mild", "spearman": 0.11234184699763342, "kendall": 0.07835236327275893}
+{"time": "2026-11-04T07:14:40Z", "step": null, "condition": "random", "severity": "mild", "spearman": 0.1109303131504632, "kendall": 0.07530191068405954}
+{"time": "2026-11-04T07:14:40Z", "step": null, "condition": "zero", "severity": "medium", "spearman": 0.13591951199709107, "kendall": 0.09159203448710998}
+{"time": "2026-11-04T07:14:40Z", "step": null, "condition": "mean", "severity": "medium", "spearman": 0.22704570234368293, "kendall": 0.15859666765872688}
+{"time": "2026-11-04T07:14:40Z", "step": null, "condition": "noise_medium", "severity": "medium", "spearman": 0.09223437775340841, "kendall": 0.06346930575026341}
+{"time": "2026-11-04T07:14:40Z", "step": null, "condition": "proposed", "severity": "medium", "spearman": 0.20083915340464015, "kendall": 0.1414271280492938}
+{"time": "2026-11-04T07:14:40Z", "step": null, "condition": "random", "severity": "medium", "spearman": 0.18246907056230197, "kendall": 0.12773167952908657}
+{"time": "2026-11-04T07:14:40Z", "step": null, "condition": "zero", "severity": "severe", "spearman": 0.15131712497008767, "kendall": 0.10176789354991188}
+{"time": "2026-11-04T07:14:40Z", "step": null, "condition": "mean", "severity": "severe", "spearman": 0.2993981939425471, "kendall": 0.21235546798566104}
+{"time": "2026-11-04T07:14:40Z", "step": null, "condition": "noise_medium", "severity": "severe", "spearman": 0.09761274245984469, "kendall": 0.06929041437029461}
+{"time": "2026-11-04T07:14:40Z", "step": null, "condition": "proposed", "severity": "severe", "spearman": 0.23529403290921627, "kendall": 0.1629227802916876}
+{"time": "2026-11-04T07:14:40Z", "step": null, "condition": "random", "severity": "severe", "spearman": 0.24457763952207792, "kendall": 0.1730320681462936}
