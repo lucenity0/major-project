@@ -218,7 +218,7 @@ def _axes(ax, grid_axis: str = "x") -> None:
         ax.spines[side].set_visible(False)
     ax.spines["bottom"].set_color(AXIS)
     ax.tick_params(colors=MUTED, labelsize=8, length=0)
-    getattr(ax, f"{grid_axis}axis").grid(True, color=GRID, linewidth=0.8)
+    (ax if grid_axis == "both" else getattr(ax, f"{grid_axis}axis")).grid(True, color=GRID, linewidth=0.8)
     ax.set_axisbelow(True)
 
 
