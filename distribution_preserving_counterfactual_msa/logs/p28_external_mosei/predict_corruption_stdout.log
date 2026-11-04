@@ -1,0 +1,31 @@
+2026-11-04T15:10:26Z INFO run predict_corruption_20261104T151025Z_seed0 started: seed 0, device cuda, config sha256 96a041d24442, commit 0f8f94b3cbb7 (uncommitted changes)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  11%|█         | 21/199 [00:00<00:01, 167.93it/s]Loading weights:  19%|█▉        | 38/199 [00:00<00:01, 154.30it/s]Loading weights:  27%|██▋       | 54/199 [00:00<00:01, 143.86it/s]Loading weights:  35%|███▍      | 69/199 [00:00<00:00, 143.73it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 417.63it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: google-bert/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+2026-11-04T15:13:52Z INFO corrupted 500 / 6530 rows (text cache 1955)
+2026-11-04T15:17:10Z INFO corrupted 1000 / 6530 rows (text cache 3889)
+2026-11-04T15:20:17Z INFO corrupted 1500 / 6530 rows (text cache 5764)
+2026-11-04T15:23:47Z INFO corrupted 2000 / 6530 rows (text cache 7689)
+2026-11-04T15:27:16Z INFO corrupted 2500 / 6530 rows (text cache 9633)
+2026-11-04T15:30:41Z INFO corrupted 3000 / 6530 rows (text cache 11624)
+2026-11-04T15:34:03Z INFO corrupted 3500 / 6530 rows (text cache 13617)
+2026-11-04T15:37:28Z INFO corrupted 4000 / 6530 rows (text cache 15611)
+2026-11-04T15:40:48Z INFO corrupted 4500 / 6530 rows (text cache 17600)
+2026-11-04T15:44:07Z INFO corrupted 5000 / 6530 rows (text cache 19586)
+2026-11-04T15:47:24Z INFO corrupted 5500 / 6530 rows (text cache 21569)
+2026-11-04T15:50:42Z INFO corrupted 6000 / 6530 rows (text cache 23562)
+2026-11-04T15:54:00Z INFO corrupted 6500 / 6530 rows (text cache 25551)
+2026-11-04T15:54:17Z INFO corruption done: {'rows': 6530, 'checks': {'C1_max_abs_diff': 4.519202879493811e-05, 'C1_tol': 0.0001, 'C2_exact': True, 'C4_nested': True}}
+2026-11-04T15:54:17Z INFO run predict_corruption_20261104T151025Z_seed0 completed after 2632.1 s
+exit 0
