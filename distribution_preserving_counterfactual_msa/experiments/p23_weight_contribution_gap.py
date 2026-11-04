@@ -353,7 +353,7 @@ def figure_weight_vs_contribution(W, own, summary, sample_q, primary: int, n: in
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
 
-    fig, axes = plt.subplots(2, 4, figsize=(16, 8.4), facecolor=SURFACE, gridspec_kw={"width_ratios": [1, 1, 1, 1.25]})
+    fig, axes = plt.subplots(2, 4, figsize=(16, 7.8), facecolor=SURFACE, gridspec_kw={"width_ratios": [1, 1, 1, 1.25]})
     offsets = dict(zip(SHOWN, np.linspace(-0.26, 0.26, len(SHOWN))))
     for r, f in enumerate(FAMILIES):
         w, c_norm = W[f][primary], own[f][primary][2]
@@ -368,8 +368,7 @@ def figure_weight_vs_contribution(W, own, summary, sample_q, primary: int, n: in
             ax.set_yticks(np.arange(0, 1.01, 0.25))
             ax.set_aspect("equal", adjustable="box")
             e = sample_q[f]["proposed"][m]["spearman"]
-            ax.annotate(f"across-row ρ = {e['estimate']:+.2f}\n[{e['ci'][0]:+.2f}, {e['ci'][1]:+.2f}]", (0.97, 0.97),
-                        xycoords="axes fraction", ha="right", va="top", color=INK_2, fontsize=7.5)
+            ax.set_title(f"ρ {e['estimate']:+.2f} [{e['ci'][0]:+.2f}, {e['ci'][1]:+.2f}]", color=INK_2, fontsize=8, loc="right")
             ax.annotate("w = C", (0.86, 0.80), color=MUTED, fontsize=7, rotation=45, ha="center", va="center")
             ax.set_title(f"{FAMILY[f]} · {NAME[m]}", color=INK, fontsize=9.5, loc="left")
             ax.set_xlabel(f"learned weight w_{m[0].upper()}", color=INK_2, fontsize=8)
@@ -409,10 +408,10 @@ def figure_weight_vs_contribution(W, own, summary, sample_q, primary: int, n: in
     fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.005, 0.955), ncol=4, frameon=False, fontsize=8, labelcolor=INK_2)
     fig.text(0.01, 0.012, "C_m = |CMC_m| / Σ_k |CMC_k| of the same model (own CMC); w_m = the model's gate (P21) or attention (P22) "
              "weight on the original row. Both sum to 1 per row. Dashed: w = C (scatter) and equal share 1/3 (right).\n"
-             "Whiskers: 95% bootstrap CI of mean C_m (1,000 resamples). Noise = medium severity. An agreement diagnostic: "
-             "learned weights are not counterfactual contribution estimates, and neither is a causal effect.",
-             color=MUTED, fontsize=7.5, linespacing=1.5)
-    fig.tight_layout(rect=(0, 0.06, 1, 0.885))
+             "ρ = Spearman correlation of w_m and C_m across the test rows (proposed). Whiskers: 95% bootstrap CI (1,000 resamples). "
+             "Noise = medium severity.\nAn agreement diagnostic: learned weights are not counterfactual contribution estimates, and "
+             "neither is a causal effect.", color=MUTED, fontsize=7.5, linespacing=1.5)
+    fig.tight_layout(rect=(0, 0.085, 1, 0.905))
     path = fig_dir / "weight_vs_contribution.png"
     fig.savefig(path, dpi=150, facecolor=SURFACE)
     plt.close(fig)
@@ -444,14 +443,14 @@ def figure_wcg(W, own, q, primary: int, n: int, fig_dir: Path) -> str:
             ax.hlines(y, *e["wcg"]["ci"], color=INK, linewidth=2.2, zorder=4)
             ax.plot(e["wcg"]["estimate"], y, marker="D", markersize=7, markerfacecolor=COLORS[cnd], markeredgecolor=INK,
                     markeredgewidth=1.0, linestyle="", zorder=6)
-            ax.plot(e["uniform_wcg"]["estimate"], y - 0.40, marker="v", markersize=7, color=INK_2, linestyle="", zorder=5)
-            ax.plot(e["unpaired"]["wcg"]["estimate"], y - 0.40, marker="o", markersize=7, markerfacecolor=SURFACE,
+            ax.plot(e["uniform_wcg"]["estimate"], y - 0.43, marker="v", markersize=7, color=INK_2, linestyle="", zorder=5)
+            ax.plot(e["unpaired"]["wcg"]["estimate"], y + 0.43, marker="^", markersize=7, markerfacecolor=SURFACE,
                     markeredgecolor=INK_2, markeredgewidth=1.4, linestyle="", zorder=5)
             ax.annotate(f"{e['wcg']['estimate']:.3f}", (xmax + 0.1, y), ha="right", va="center", color=INK_2, fontsize=7.5)
         ax.annotate("mean", (xmax + 0.1, -0.62), ha="right", va="center", color=MUTED, fontsize=7)
         ax.set_yticks(range(len(SHOWN)), [LABEL[c] if c != "random" else "Random training\n(reference)" for c in SHOWN])
         ax.tick_params(axis="y", colors=INK_2, labelsize=8.5)
-        ax.set_ylim(len(SHOWN) - 0.4, -0.8)
+        ax.set_ylim(len(SHOWN) - 0.4, -0.75)
         ax.set_xlim(0, xmax + 0.1)
         ax.set_xticks(np.arange(0, 0.61, 0.1))
         ax.set_title(f"{FAMILY[f]} model (own CMC)", color=INK, fontsize=10, loc="left")
@@ -460,16 +459,16 @@ def figure_wcg(W, own, q, primary: int, n: int, fig_dir: Path) -> str:
                Line2D([], [], color=INK, linewidth=2.2, label="95% bootstrap CI of the mean"),
                plt.Rectangle((0, 0), 1, 1, fill=False, edgecolor=INK_2, label="median and interquartile range"),
                Line2D([], [], marker="o", markersize=4, color=MUTED, alpha=0.6, linestyle="", label="one test row"),
-               Line2D([], [], marker="v", markersize=7, color=INK_2, linestyle="", label="mean WCG of equal weights (1/3 each)"),
-               Line2D([], [], marker="o", markersize=7, markerfacecolor=SURFACE, markeredgecolor=INK_2, markeredgewidth=1.4,
-                      linestyle="", label="mean WCG with rows paired at random")]
+               Line2D([], [], marker="v", markersize=7, color=INK_2, linestyle="", label="mean WCG of equal weights (1/3 each), above the box"),
+               Line2D([], [], marker="^", markersize=7, markerfacecolor=SURFACE, markeredgecolor=INK_2, markeredgewidth=1.4,
+                      linestyle="", label="mean WCG with rows paired at random, below the box")]
     fig.suptitle(f"Weight–Contribution Gap per test row ({n} test rows, primary models)", x=0.01, y=0.985, ha="left",
                  color=INK, fontsize=12)
     fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.005, 0.935), ncol=3, frameon=False, fontsize=8.5, labelcolor=INK_2)
     fig.text(0.01, 0.012, "w_m = learned weight on the original row; C_m = |CMC_m| / Σ_k |CMC_k| of the same model. Noise = medium "
              "severity. Mean printed at the right of each panel. CI: 1,000 bootstrap resamples of test rows.\n"
              "A low WCG is an agreement diagnostic, not evidence of causal faithfulness.", color=MUTED, fontsize=7.5, linespacing=1.5)
-    fig.tight_layout(rect=(0, 0.07, 1, 0.85))
+    fig.tight_layout(rect=(0, 0.07, 1, 0.885))
     path = fig_dir / "wcg_distribution.png"
     fig.savefig(path, dpi=150, facecolor=SURFACE)
     plt.close(fig)
