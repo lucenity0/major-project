@@ -1,0 +1,55 @@
+2026-11-04T07:10:22Z INFO run behavioral_20261104T071022Z_seed0 started: seed 0, device cuda, config sha256 34e11d783a0c, commit 3ef2dd232fd3
+2026-11-04T07:10:23Z INFO P25: 457 test rows (1371 pooled pairs), 5 frozen models (primary 0), 1000 cluster-bootstrap resamples
+2026-11-04T07:10:29Z INFO correlations zero         done (6 s)
+2026-11-04T07:10:36Z INFO correlations mean         done (12 s)
+2026-11-04T07:10:42Z INFO correlations noise_mild   done (19 s)
+2026-11-04T07:10:48Z INFO correlations noise_medium done (25 s)
+2026-11-04T07:10:54Z INFO correlations noise_severe done (31 s)
+2026-11-04T07:11:01Z INFO correlations proposed     done (37 s)
+2026-11-04T07:11:07Z INFO correlations random       done (44 s)
+2026-11-04T07:11:07Z INFO mild   zero          rho +0.065 [+0.015, +0.112] | tau +0.043 | T +0.214 A -0.037 V -0.033 | 5 seeds +0.075 +/- 0.021
+2026-11-04T07:11:07Z INFO mild   mean          rho +0.157 [+0.095, +0.217] | tau +0.110 | T +0.227 A +0.130 V +0.043 | 5 seeds +0.143 +/- 0.012
+2026-11-04T07:11:07Z INFO mild   noise_medium  rho +0.087 [+0.026, +0.150] | tau +0.058 | T +0.189 A -0.011 V -0.030 | 5 seeds +0.063 +/- 0.031
+2026-11-04T07:11:07Z INFO mild   proposed      rho +0.112 [+0.050, +0.175] | tau +0.078 | T +0.178 A +0.120 V -0.029 | 5 seeds +0.119 +/- 0.014
+2026-11-04T07:11:07Z INFO mild   random        rho +0.111 [+0.051, +0.166] | tau +0.075 | T +0.187 A +0.044 V -0.009 | 5 seeds +0.109 +/- 0.026
+2026-11-04T07:11:07Z INFO mild   proposed - zero          +0.0473 [-0.0152, +0.1102] not significant
+2026-11-04T07:11:07Z INFO mild   proposed - mean          -0.0447 [-0.0928, +0.0032] not significant
+2026-11-04T07:11:07Z INFO mild   proposed - noise_medium  +0.0254 [-0.0601, +0.1110] not significant
+2026-11-04T07:11:07Z INFO mild   proposed - random        +0.0014 [-0.0622, +0.0641] not significant
+2026-11-04T07:11:07Z INFO mild   proposed - noise_mild    +0.0888 [-0.0026, +0.1803] not significant
+2026-11-04T07:11:07Z INFO mild   proposed - noise_severe  +0.0357 [-0.0502, +0.1183] not significant
+2026-11-04T07:11:07Z INFO medium zero          rho +0.136 [+0.085, +0.188] | tau +0.092 | T +0.333 A -0.033 V +0.048 | 5 seeds +0.138 +/- 0.017
+2026-11-04T07:11:07Z INFO medium mean          rho +0.227 [+0.166, +0.284] | tau +0.159 | T +0.353 A +0.192 V +0.029 | 5 seeds +0.214 +/- 0.024
+2026-11-04T07:11:07Z INFO medium noise_medium  rho +0.092 [+0.037, +0.150] | tau +0.063 | T +0.155 A -0.001 V +0.054 | 5 seeds +0.046 +/- 0.044
+2026-11-04T07:11:07Z INFO medium proposed      rho +0.201 [+0.144, +0.261] | tau +0.141 | T +0.330 A +0.144 V -0.036 | 5 seeds +0.197 +/- 0.012
+2026-11-04T07:11:07Z INFO medium random        rho +0.182 [+0.128, +0.239] | tau +0.128 | T +0.269 A +0.135 V +0.052 | 5 seeds +0.174 +/- 0.024
+2026-11-04T07:11:07Z INFO medium proposed - zero          +0.0649 [+0.0052, +0.1241] higher
+2026-11-04T07:11:07Z INFO medium proposed - mean          -0.0262 [-0.0731, +0.0186] not significant
+2026-11-04T07:11:07Z INFO medium proposed - noise_medium  +0.1086 [+0.0291, +0.1843] higher
+2026-11-04T07:11:07Z INFO medium proposed - random        +0.0184 [-0.0455, +0.0843] not significant
+2026-11-04T07:11:07Z INFO medium proposed - noise_mild    +0.1602 [+0.0879, +0.2365] higher
+2026-11-04T07:11:07Z INFO medium proposed - noise_severe  +0.1131 [+0.0280, +0.1945] higher
+2026-11-04T07:11:07Z INFO severe zero          rho +0.151 [+0.099, +0.198] | tau +0.102 | T +0.429 A +0.028 V +0.030 | 5 seeds +0.145 +/- 0.030
+2026-11-04T07:11:07Z INFO severe mean          rho +0.299 [+0.243, +0.360] | tau +0.212 | T +0.450 A +0.194 V +0.103 | 5 seeds +0.261 +/- 0.036
+2026-11-04T07:11:07Z INFO severe noise_medium  rho +0.098 [+0.039, +0.159] | tau +0.069 | T +0.133 A -0.055 V +0.096 | 5 seeds +0.051 +/- 0.031
+2026-11-04T07:11:07Z INFO severe proposed      rho +0.235 [+0.178, +0.294] | tau +0.163 | T +0.380 A +0.081 V +0.022 | 5 seeds +0.218 +/- 0.023
+2026-11-04T07:11:07Z INFO severe random        rho +0.245 [+0.196, +0.302] | tau +0.173 | T +0.321 A +0.142 V +0.156 | 5 seeds +0.231 +/- 0.018
+2026-11-04T07:11:07Z INFO severe proposed - zero          +0.0840 [+0.0208, +0.1480] higher
+2026-11-04T07:11:07Z INFO severe proposed - mean          -0.0641 [-0.1158, -0.0153] lower
+2026-11-04T07:11:07Z INFO severe proposed - noise_medium  +0.1377 [+0.0531, +0.2205] higher
+2026-11-04T07:11:07Z INFO severe proposed - random        -0.0093 [-0.0749, +0.0527] not significant
+2026-11-04T07:11:07Z INFO severe proposed - noise_mild    +0.2202 [+0.1389, +0.2979] higher
+2026-11-04T07:11:07Z INFO severe proposed - noise_severe  +0.1224 [+0.0349, +0.2043] higher
+2026-11-04T07:11:07Z INFO G5: FAIL; conditions {'a': {'mild': True, 'medium': True, 'severe': True}, 'b': {'mild': {'zero': 'not significant', 'mean': 'not significant', 'noise_medium': 'not significant'}, 'medium': {'zero': 'higher', 'mean': 'not significant', 'noise_medium': 'higher'}, 'severe': {'zero': 'higher', 'mean': 'lower', 'noise_medium': 'higher'}}, 'c': {'text': {'zero': 'not significant', 'mean': 'not significant', 'noise_medium': 'higher'}, 'audio': {'zero': 'higher', 'mean': 'not significant', 'noise_medium': 'not significant'}, 'visual': {'zero': 'not significant', 'mean': 'not significant', 'noise_medium': 'not significant'}}}; Kendall same rule FAIL; within-modality (a)+(b) {'spearman': {'text': 'FAIL', 'audio': 'FAIL', 'visual': 'FAIL'}, 'kendall': {'text': 'FAIL', 'audio': 'FAIL', 'visual': 'FAIL'}}; undefined resamples 0
+2026-11-04T07:11:08Z ERROR run failed
+Traceback (most recent call last):
+  File "C:\Users\Saanvi S\Major_Project\distribution_preserving_counterfactual_msa\experiments\p25_cmc_vs_corruption.py", line 174, in main
+    figs = [figure_f8(q, n, fig_dir), figure_ranks(A, B, n, fig_dir)]
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Saanvi S\Major_Project\distribution_preserving_counterfactual_msa\experiments\p25_cmc_vs_corruption.py", line 293, in figure_ranks
+    _axes(ax, "both")
+  File "C:\Users\Saanvi S\Major_Project\distribution_preserving_counterfactual_msa\experiments\p25_cmc_vs_corruption.py", line 221, in _axes
+    getattr(ax, f"{grid_axis}axis").grid(True, color=GRID, linewidth=0.8)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Axes' object has no attribute 'bothaxis'
+2026-11-04T07:11:08Z INFO run behavioral_20261104T071022Z_seed0 failed after 46.0 s
