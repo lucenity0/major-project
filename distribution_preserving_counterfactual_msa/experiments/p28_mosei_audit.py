@@ -8,21 +8,18 @@ format, identity and provenance, and it computes nothing that depends on a model
 - values: non-finite and extreme (|value| > 1e6) entries per modality, split and dimension, in the valid steps only
 - training rows only: whether the pinned bert-base-uncased reproduces the stored text features (20 random rows),
   and the audio/visual frame rates per second of clip
-- raw clips: Raw.zip is extracted as-is, and ffprobe reads every clip's duration (the CANDIDATE_SPEC H3 nuisance)
+- raw clips: Raw.zip is extracted as-is and every id must have its clip (durations: experiments/p28_clip_durations.py)
 
     .venv/Scripts/python -m experiments.p28_mosei_audit
 
-Writes results/p28_external_mosei/{audit.json, clip_manifest.csv} (ids, durations and counts only: no labels, no
-transcripts, no features).
+Writes results/p28_external_mosei/audit.json (counts and checks only: no labels, no transcripts, no features).
 """
 from __future__ import annotations
 
 import argparse
 import json
-import subprocess
 import sys
 import zipfile
-from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 import numpy as np
@@ -143,26 +140,13 @@ def identity(data: dict[str, Any], labels: pd.DataFrame) -> dict[str, Any]:
     return out
 
 
-def ffprobe(path) -> dict[str, Any]:
-    cmd = ["ffprobe", "-v", "error", "-of", "json", "-show_entries",
-           "format=duration:stream=codec_type,avg_frame_rate,sample_rate", str(path)]
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
-    if proc.returncode != 0:
-        return {"probe_error": proc.stderr.strip()[:200]}
-    info = json.loads(proc.stdout)
-    streams = info.get("streams", [])
-    video = next((s for s in streams if s.get("codec_type") == "video"), {})
-    num, den = (video.get("avg_frame_rate", "0/1").split("/") + ["1"])[:2]
-    return {"duration_s": float(info.get("format", {}).get("duration", "nan")), "has_video": bool(video),
-            "has_audio": any(s.get("codec_type") == "audio" for s in streams),
-            "fps": float(num) / float(den) if float(den) else float("nan")}
-
-
 def clips(config: dict[str, Any], ids: list[str], splits: list[str], log) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Raw.zip is extracted as-is (once); every id must have its clip Raw/<video_id>/<clip_id>.mp4. Durations are
+    read by experiments/p28_clip_durations.py (ffprobe, about 5 hours on this laptop)."""
     ds = config["datasets"]["cmu_mosei"]
     raw_dir = resolve(ds["raw_dir"])
     zpath = resolve(ds["raw_zip"])
-    info: dict[str, Any] = {"raw_zip_present": zpath.exists()}
+    info: dict[str, Any] = {"raw_zip_present": zpath.exists(), "raw_zip_sha256": sha256_file(zpath) if zpath.exists() else None}
     if zpath.exists():
         with zipfile.ZipFile(zpath) as z:
             names = [n for n in z.namelist() if not n.endswith("/")]
@@ -171,20 +155,13 @@ def clips(config: dict[str, Any], ids: list[str], splits: list[str], log) -> tup
             if not raw_dir.exists():
                 log.info("extracting %s (%d members) to %s", zpath.name, len(names), raw_dir.parent)
                 z.extractall(raw_dir.parent)
-    files = {p.relative_to(raw_dir).with_suffix("").as_posix(): p for p in raw_dir.rglob("*.mp4")} if raw_dir.exists() else {}
+    files = {p.relative_to(raw_dir).with_suffix("").as_posix() for p in raw_dir.rglob("*.mp4")} if raw_dir.exists() else set()
     info["mp4_files"] = len(files)
     keys = [sid.replace(ID_SEPARATOR, "/") for sid in ids]
-    paths = [files.get(k) for k in keys]
-    log.info("probing %d clips (%d present)", len(paths), sum(p is not None for p in paths))
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        probed = list(ex.map(lambda p: ffprobe(p) if p is not None else {"probe_error": "missing"}, paths))
-    df = pd.DataFrame({"id": ids, "split": splits, "present": [p is not None for p in paths]})
-    df = pd.concat([df, pd.DataFrame(probed)], axis=1)
+    df = pd.DataFrame({"id": ids, "split": splits, "present": [k in files for k in keys]})
     info["missing_clips"] = int((~df["present"]).sum())
-    info["probe_errors"] = int(df["probe_error"].notna().sum()) if "probe_error" in df else 0
-    info["unmatched_mp4_files"] = len(set(files) - set(keys))
-    ok = df["duration_s"].notna() if "duration_s" in df else pd.Series(False, index=df.index)
-    info["duration_s"] = {s: stats(df.loc[ok & (df["split"] == s), "duration_s"]) for s in mosei.SPLITS if (ok & (df["split"] == s)).any()}
+    info["unmatched_mp4_files"] = len(files - set(keys))
+    log.info("raw clips: %s", info)
     return df, info
 
 
@@ -250,12 +227,28 @@ def main(argv: list[str] | None = None) -> int:
                 q[m] = {"lengths": stats(ln), "rows_length_zero": int((ln == 0).sum()),
                         "rows_length_over_max": int((ln > p[key].shape[1]).sum()), **sequence_audit(p, key, np.minimum(ln, p[key].shape[1]))}
                 if m == "visual":
-                    deg = 0
+                    deg, first_zero, beyond, kept_share, len1_more = 0, 0, 0, [], 0
                     for a in range(0, len(ln), CHUNK):
                         x = np.asarray(p[key][a:a + CHUNK])
-                        for j, L in enumerate(ln[a:a + CHUNK]):
+                        zero = (x == 0).all(axis=2)                                  # all-zero (failed-tracking) frames
+                        fz = np.where(zero.any(axis=1), zero.argmax(axis=1), x.shape[1])
+                        nzc = (~zero).sum(axis=1)
+                        last = np.where((~zero).any(axis=1), x.shape[1] - np.argmax(~zero[:, ::-1], axis=1), 0)
+                        lb = ln[a:a + CHUNK]
+                        first_zero += int((lb == fz).sum())
+                        b = last > lb
+                        beyond += int(b.sum())
+                        kept_share += (np.minimum(lb, nzc)[b] / nzc[b]).tolist()
+                        len1_more += int(((lb == 1) & (nzc > 1)).sum())
+                        for j, L in enumerate(lb):
                             deg += int(L > 2 and len(np.unique(x[j, :L], axis=0)) <= 2)
                     q[m]["visual_degenerate"] = deg
+                    # the released vision_lengths stops at the first all-zero frame (EXTERNAL_MOSEI_SPEC section 2)
+                    q[m]["vision_lengths_vs_frames"] = {
+                        "share_length_equals_first_all_zero_frame": first_zero / len(ln),
+                        "rows_with_nonzero_frames_after_length": beyond, "share_rows_with_nonzero_frames_after_length": beyond / len(ln),
+                        "median_share_of_nonzero_frames_within_length_in_those_rows": float(np.median(kept_share)) if kept_share else None,
+                        "rows_length_1_with_more_nonzero_frames": len1_more}
             res["sequences"][s] = q
             log.info("%s: text tokens %s | audio len %s | visual len %s | non-finite rows T/A/V %d/%d/%d | extreme rows %d/%d/%d",
                      s, q["text"]["tokens"], q["audio"]["lengths"], q["visual"]["lengths"],
@@ -266,26 +259,7 @@ def main(argv: list[str] | None = None) -> int:
 
         ids = [str(i) for s in mosei.SPLITS for i in data[s]["id"]]
         splits = [s for s in mosei.SPLITS for _ in data[s]["id"]]
-        clip_df, res["raw_clips"] = clips(config, ids, splits, log)
-        clip_df.sort_values("id").to_csv(out_dir / "clip_manifest.csv", index=False, lineterminator="\n")
-        # frame rates per second of clip, training rows only (are the released sequences capped?)
-        tr = clip_df[(clip_df["split"] == "train") & clip_df["duration_s"].notna()].set_index("id") if "duration_s" in clip_df else None
-        if tr is not None and len(tr):
-            p = data["train"]
-            pos = {str(sid): i for i, sid in enumerate(p["id"])}
-            idx = np.array([pos[i] for i in tr.index])
-            dur = tr["duration_s"].to_numpy()
-            rates = {}
-            for m, lk, key in (("audio", "audio_lengths", "audio"), ("visual", "vision_lengths", "vision")):
-                ln = np.asarray(p[lk], dtype=np.float64)[idx]
-                cap = p[key].shape[1]
-                under = ln < cap
-                rates[m] = {"steps_per_second_median_uncapped": float(np.median(ln[under] / dur[under])) if under.any() else None,
-                            "rows_at_cap": int((~under).sum()), "cap": int(cap)}
-            res["frame_rates_train"] = rates
-            log.info("training frame rates: %s", rates)
-        res["artifacts"] = {"clip_manifest.csv": {"path": f"results/{PROMPT.lower()}_{SLUG}/clip_manifest.csv",
-                                                  "sha256": sha256_file(out_dir / "clip_manifest.csv")}}
+        _, res["raw_clips"] = clips(config, ids, splits, log)
         write_json(out_dir / "audit.json", res)
     return 0
 
