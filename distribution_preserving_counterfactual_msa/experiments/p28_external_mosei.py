@@ -107,6 +107,17 @@ def main(argv: list[str] | None = None) -> int:
                 cmc_q[c][m] = {"cmc": raw_e, "normalized": nor_e, "sign_shares": CM.sign_shares(cc[primary][1][c][m]),
                                "cmc_seeds": mean_std([float(np.mean(cc[s][1][c][m])) for s in seeds]),
                                "normalized_seeds": mean_std([float(np.nanmean(cc[s][2][c][m])) for s in seeds])}
+        # prediction shift |yhat' - yhat| (CONVENTIONAL_SPEC outcome; P24 for the corruption), primary model
+        pc0 = pred_iv[(pred_iv["family"] == "concat") & (pred_iv["model_seed"] == primary)]
+        orig0 = pc0[pc0["condition"] == "original"].set_index("id")["pred"].loc[test_ids].to_numpy()
+        for c in CM.CONDITIONS:
+            for m in MODALITIES:
+                cf = pc0[(pc0["condition"] == c) & (pc0["modality"] == m)].set_index("id")["pred"].loc[test_ids].to_numpy()
+                cmc_q[c][m]["prediction_shift"] = CM.estimate(np.abs(cf - orig0), boot)
+        cs0 = pred_cs[(pred_cs["model_seed"] == primary) & (pred_cs["split"] == "test")]
+        cs_orig = cs0[cs0["severity"] == "none"].set_index("id")["pred"].loc[test_ids].to_numpy()
+        cs_shift = {m: {sev: CM.estimate(np.abs(cs0[(cs0["modality"] == m) & (cs0["severity"] == sev)].set_index("id")["pred"]
+                                                .loc[test_ids].to_numpy() - cs_orig), boot) for sev in SEVERITIES} for m in MODALITIES}
         cmc_diff = {m: {v: CM.paired(cc[primary][1]["proposed"][m], cc[primary][1][v][m], boot) for v in ("zero", "mean", "noise_medium", "random")}
                     for m in MODALITIES}
 
@@ -167,6 +178,7 @@ def main(argv: list[str] | None = None) -> int:
             for sev in SEVERITIES:
                 cs_q["test"][m][sev]["seeds"] = mean_std([float(np.mean(cs_test[s][1][sev][m])) for s in seeds])
                 cs_q["test"][m][sev]["share_positive"] = float((cs_test[primary][1][sev][m] > 0).mean())
+                cs_q["test"][m][sev]["prediction_shift"] = cs_shift[m][sev]
 
         # 6. CMC against corruption sensitivity: the G5 rule, reported (not part of G6)
         A = {c: B.matrix(cc[primary][1][c]) for c in CM.CONDITIONS}
@@ -237,7 +249,134 @@ def main(argv: list[str] | None = None) -> int:
                 e = wcg_q[f][c]["wcg"]
                 rows.append({"block": f"wcg_{f}", "condition": c, "modality": "all", "estimate": e["estimate"], "ci_low": e["ci"][0], "ci_high": e["ci"][1]})
         pd.DataFrame(rows).to_csv(out_dir / "external_mosei_table.csv", index=False, lineterminator="\n", float_format="%.6f")
+        write_report(out_dir / "report.md", res)
     return 0
+
+
+def _ci(e: dict[str, Any], d: int = 3, sign: bool = False) -> str:
+    f = f"{{:{'+' if sign else ''}.{d}f}}"
+    return f"{f.format(e['estimate'])} [{f.format(e['ci'][0])}, {f.format(e['ci'][1])}]"
+
+
+def _diff(e: dict[str, Any], d: int = 3) -> str:
+    res = {"lower": "lower", "higher": "higher"}.get(e.get("result", ""), "n.s.")
+    return f"{e['difference']:+.{d}f} [{e['ci'][0]:+.{d}f}, {e['ci'][1]:+.{d}f}] {res}"
+
+
+def write_report(path, res: dict[str, Any]) -> None:
+    g = res["gates"]
+    L = [f"# {PROMPT} — {TITLE}: report", "",
+         f"The CH-SIMS core evaluation repeated on CMU-MOSEI with the frozen method (`{res['spec']}`). "
+         f"{res['test_rows']:,} test rows, {res['valid_rows']:,} validation rows, primary model seed {res['primary_seed']}, "
+         f"{res['bootstrap_resamples']} paired bootstrap resamples ({res['bootstrap_seed']}). Run `{res['run_dir']}`, commit "
+         f"`{(res['git_commit'] or '')[:12]}`.", "",
+         "MOSEI-specific handling, all fixed before any MOSEI result (EXTERNAL_MOSEI_SPEC §0): labels divided by 3; the multimodal "
+         "label M in place of the missing unimodal labels in the candidate rule; models trained on MOSEI with the frozen grid "
+         "protocol; visual pooled over the released `vision_lengths` (which stop at the first failed-tracking frame in ~19% of rows).", "",
+         "## Gate G6", "",
+         f"- **R1, the G1 rule on MOSEI:** {g['R1_g1_rule']['outcome']} ({g['R1_g1_rule']['primary_lower_count']} of 9 primary MMD² "
+         f"differences significantly lower, {g['R1_g1_rule']['primary_higher_count']} significantly higher; secondary k-NN condition "
+         f"{'met' if g['R1_g1_rule']['secondary_not_significantly_higher'] else 'not met'}).",
+         f"- **R2, the G4 rule on MOSEI:** {g['R2_g4_rule']} (Spearman version {g['R2_descriptive']['spearman']}, Kendall version "
+         f"{g['R2_descriptive']['kendall']}, descriptive).",
+         f"- **G6: {g['G6']}.**", f"- Reported, not part of G6: the G5 rule on MOSEI gives **{g['g5_rule_reported']}**.", "",
+         "## Table 10 — External validation", "",
+         "| Method | CH-SIMS WCG (gating · attention) | CH-SIMS CMC–Corruption ρ | MOSEI WCG (gating · attention) | MOSEI CMC–Corruption ρ |",
+         "|---|---|---|---|---|"]
+    for c in TABLE + REF:
+        t = res["table10"][c]
+        L.append(f"| {LABEL[c]} | {_ci(t['ch_sims']['wcg']['gating'])} · {_ci(t['ch_sims']['wcg']['attention'])} | "
+                 f"{_ci(t['ch_sims']['rho'], sign=True)} | {_ci(t['mosei']['wcg']['gating'])} · {_ci(t['mosei']['wcg']['attention'])} | "
+                 f"{_ci(t['mosei']['rho'], sign=True)} |")
+    L += ["", "WCG: mean over test rows of (1/3) Σ_m |w_m − C_m|, primary model, each model against its own normalized CMC. "
+          "ρ: pooled Spearman between CMC and corruption sensitivity over the (row, modality) pairs at the medium severity.", "",
+          "## Baseline performance on MOSEI (5 seeds; test evaluated once, after selection on validation)", "",
+          "| Model | Selected (validation) | Test MAE (labels / 3) | Test MAE (native scale) | Pearson r | Acc-2 | F1 |", "|---|---|---|---|---|---|---|"]
+    for f, b in res["baseline"].items():
+        t, s = b["metrics"]["test"], b["selected"]
+        L.append(f"| {f} | H {s['hidden']}, p {s['dropout']}, lr {s['lr']} | {t['mae']['mean']:.4f} ± {t['mae']['std']:.4f} | "
+                 f"{b['mae_native_scale']['test']['mean']:.4f} ± {b['mae_native_scale']['test']['std']:.4f} | "
+                 f"{t['pearson']['mean']:.4f} ± {t['pearson']['std']:.4f} | {t['acc2']['mean']:.4f} ± {t['acc2']['std']:.4f} | "
+                 f"{t['f1']['mean']:.4f} ± {t['f1']['std']:.4f} |")
+    L += ["", "Acc-2 uses the study's CH-SIMS convention ([−1, 0] vs (0, 1]), not the MOSEI-literature convention.", "",
+          "## Proposed candidates (frozen P14 rule with M as every modality's attribute)", "",
+          "| Modality | Split | Stage mix | Weak match | Median distance (random) | Distinct candidates (max reuse) | Probe α, validation r |",
+          "|---|---|---|---|---|---|---|"]
+    for m, by in res["candidates"].items():
+        for sp, s in by.items():
+            mix = ", ".join(f"{k.split('_')[0]} {v:.2f}" for k, v in sorted(s["stage_share"].items()))
+            L.append(f"| {m} | {sp} | {mix} | {s['weak_match_share']:.2f} | {s['distance_median']:.2f} ({s['random_distance_median']:.2f}) | "
+                     f"{s['distinct_candidates']} ({s['max_reuse']}) | {res['probes'][m]['alpha']}, {res['probes'][m]['valid_pearson']:.3f} |")
+    L += ["", "## Distribution shift (Table 4 structure; R1)", "",
+          "| Modality | Condition | MMD² [95% CI] | k-NN shift [95% CI] |", "|---|---|---|---|"]
+    for m in MODALITIES:
+        for c in CM.CONDITIONS:
+            q = res["shift"]["conditions"][m][c]
+            L.append(f"| {m} | {LABEL[c]} | {q['mmd2']:.4f} [{q['mmd2_ci'][0]:.4f}, {q['mmd2_ci'][1]:.4f}] | "
+                     f"{q['knn_shift']:+.3f} [{q['knn_ci'][0]:+.3f}, {q['knn_ci'][1]:+.3f}] |")
+        r = res["shift"]["reference"][m]
+        L.append(f"| {m} | *validation vs test (natural)* | {r['mmd2']:.4f} [{r['mmd2_ci'][0]:.4f}, {r['mmd2_ci'][1]:.4f}] | "
+                 f"{r['knn_shift']:+.3f} [{r['knn_ci'][0]:+.3f}, {r['knn_ci'][1]:+.3f}] |")
+    L += ["", "| Modality | Proposed − | ΔMMD² [95% CI] | Δk-NN [95% CI] (in G1 secondary?) |", "|---|---|---|---|"]
+    for m in MODALITIES:
+        for r in res["shift"]["comparisons"][m]:
+            L.append(f"| {m} | {LABEL[r['versus']]} | {r['delta_mmd2']:+.4f} [{r['delta_mmd2_ci'][0]:+.4f}, {r['delta_mmd2_ci'][1]:+.4f}] "
+                     f"{r['mmd2_result']} | {r['delta_knn']:+.3f} [{r['delta_knn_ci'][0]:+.3f}, {r['delta_knn_ci'][1]:+.3f}] {r['knn_result']} "
+                     f"({'yes' if r['secondary_in_gate'] else 'no'}) |")
+    L += ["", "## Counterfactual contribution estimates (Table 7 structure)", "",
+          "| Condition | CMC text | CMC audio | CMC visual | C text | C audio | C visual |", "|---|---|---|---|---|---|---|"]
+    for c in CM.CONDITIONS:
+        q = res["cmc"][c]
+        L.append(f"| {LABEL[c]} | " + " | ".join(_ci(q[m]["cmc"], sign=True) for m in MODALITIES) + " | "
+                 + " | ".join(_ci(q[m]["normalized"]) for m in MODALITIES) + " |")
+    L += ["", "Primary model, mean over test rows [95% CI]. 5-seed mean ± std in `external_mosei.json` (`cmc.*.cmc_seeds`).", "",
+          "| Condition | Prediction shift text | audio | visual |", "|---|---|---|---|"]
+    for c in CM.CONDITIONS:
+        L.append(f"| {LABEL[c]} | " + " | ".join(_ci(res["cmc"][c][m]["prediction_shift"], 4) for m in MODALITIES) + " |")
+    L += ["",
+          "## Attribution stability (Table 8 structure; R2)", "",
+          "| Condition | Pairwise agreement | Spearman | Kendall | Set ranking (mean C) |", "|---|---|---|---|---|"]
+    for c in CM.CONDITIONS:
+        q = res["stability"][c]
+        L.append(f"| {LABEL[c]} | {_ci(q['agreement'])} | {_ci(q['spearman'], sign=True)} | {_ci(q['kendall'], sign=True)} | {q['set_ranking']} |")
+    L += ["", "| Proposed − | Pairwise agreement | Spearman | Kendall |", "|---|---|---|---|"]
+    for v in ("zero", "mean", "noise_medium", "random"):
+        L.append(f"| {LABEL[v]} | " + " | ".join(_diff(res["stability_proposed_minus"][s_][v]) for s_ in ("agreement", "spearman", "kendall")) + " |")
+    L += ["", "## Weight–Contribution Gap (Supplementary S3 structure)", "",
+          "| Model | Condition | WCG ↓ | Equal-weight WCG | Spearman | Kendall | Pairwise agreement |", "|---|---|---|---|---|---|---|"]
+    for f in ("gating", "attention"):
+        for c in TABLE + REF:
+            q = res["wcg"][f][c]
+            L.append(f"| {f} | {LABEL[c]} | {_ci(q['wcg'])} | {_ci(q['uniform_wcg'])} | {_ci(q['spearman'], sign=True)} | "
+                     f"{_ci(q['kendall'], sign=True)} | {_ci(q['agreement'])} |")
+    L += ["", "## Controlled corruption (temporal occlusion; primary model)", "",
+          "| Split | Modality | CS mild | CS medium | CS severe |", "|---|---|---|---|---|"]
+    for sp in ("test", "valid"):
+        for m in MODALITIES:
+            q = res["corruption_sensitivity"][sp][m]
+            L.append(f"| {sp} | {m} | " + " | ".join(_ci(q[s], 4, sign=True) for s in SEVERITIES) + " |")
+    L += ["", "| Modality (test) | Prediction shift mild | medium | severe |", "|---|---|---|---|"]
+    for m in MODALITIES:
+        L.append(f"| {m} | " + " | ".join(_ci(res["corruption_sensitivity"]["test"][m][s]["prediction_shift"], 4) for s in SEVERITIES) + " |")
+    ck = res["corruption_checks"]
+    L += ["", f"Checks: C1 re-encoded text max |difference| {ck['C1_max_abs_diff']:.2e} (tolerance {ck['C1_tol']}); C2 re-pooled "
+          f"audio/visual exact: {ck['C2_exact']}; C4 nested blocks: {ck['C4_nested']}.", "",
+          "## CMC against corruption sensitivity (Table 9 structure; the G5 rule, reported)", "",
+          "| Condition | ρ mild | ρ medium | ρ severe |", "|---|---|---|---|"]
+    for c in TABLE + REF + ("noise_mild", "noise_severe"):
+        L.append(f"| {LABEL[c]} | " + " | ".join(_ci(res["behavioral"]["correlations"][c][s]["spearman"]["pooled"], sign=True) for s in SEVERITIES) + " |")
+    L += ["", "| Severity | Proposed − Zero | Proposed − Mean | Proposed − Noise (medium) | Proposed − Random |", "|---|---|---|---|---|"]
+    for s in SEVERITIES:
+        L.append(f"| {s} | " + " | ".join(_diff(res["behavioral"]["proposed_minus"]["spearman"][s][v]["pooled"]) for v in GATE_VERSUS + REF) + " |")
+    L += ["", "## Files", "",
+          "- `external_mosei.json` (every estimate and CI), `external_mosei_table.csv` (long format), `shift.json`, `candidates.csv` / "
+          "`candidates.json`, `selection_probes.json`, `predictions_interventions.csv.gz`, `predictions_corruption.csv.gz`, "
+          "`corruption_blocks.csv`, `models/<family>/` (records, checkpoints, ids-and-predictions files), `audit.json`, "
+          "`clip_manifest.csv`, `clip_durations.json`, `features.json`",
+          "- Figure: `figures/p28_external_mosei/chsims_vs_mosei.png`", "",
+          "Wording (SR4): counterfactual contribution estimates and agreement diagnostics, not causal effects."]
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(L) + "\n")
 
 
 COLORS = {"zero": "#2a78d6", "mean": "#eb6834", "noise_medium": "#1baf7a", "proposed": "#eda100", "random": "#e87ba4"}  # P16 slots
