@@ -80,9 +80,18 @@ def main(argv: list[str] | None = None) -> int:
         log.info("%s on MOSEI: %d dims %s; train %d, valid %d; %d configs x %d seeds", family, x.shape[1], dims,
                  tr.sum(), va.sum(), len(grid), len(seeds))
         rows, states = [], {}
+        ckpt_dir = PROJECT_ROOT / "data/processed/p28_mosei/train_ckpt" / family   # resumable (git-ignored)
+        ckpt_dir.mkdir(parents=True, exist_ok=True)
         for gi, hp in enumerate(grid):
             for seed in seeds:
-                r = train_one(x_tr, y_tr, x_va, y_va, hp, seed, cfg, device, build=lambda hp=hp: build(hp))
+                ck = ckpt_dir / f"config{gi}_seed{seed}.pt"
+                if ck.exists():  # train_one seeds itself, so a resumed run gives the same result
+                    r = torch.load(ck, map_location="cpu", weights_only=True)
+                    assert r["hp"] == hp and r["seed"] == seed
+                else:
+                    r = train_one(x_tr, y_tr, x_va, y_va, hp, seed, cfg, device, build=lambda hp=hp: build(hp))
+                    torch.save({"state": r["state"], "val_mae": r["val_mae"], "best_epoch": r["best_epoch"],
+                                "epochs_run": r["epochs_run"], "hp": hp, "seed": seed}, ck)
                 states[(gi, seed)] = r["state"]
                 rows.append({"config": gi, **hp, "seed": seed, "val_mae": r["val_mae"], "best_epoch": r["best_epoch"],
                              "epochs_run": r["epochs_run"]})
