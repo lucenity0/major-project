@@ -40,7 +40,8 @@ above/below 0). The zero, mean and noise columns are Gate G5 condition (b). Rand
 
 **G5: FAIL** (proposed − mean significantly < 0 at severe). Condition (a), the proposed ρ CI above 0, holds at every
 severity. Guard (c), no within-modality difference significantly < 0 at medium, holds. The Kendall recomputation also
-gives FAIL.
+gives FAIL. Recorded as a negative result: H4 is not supported, and the RQ4 claim is narrowed with no redesign (decision
+on #26, 2026-11-04).
 
 ## Notes
 

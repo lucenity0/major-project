@@ -3,7 +3,8 @@
 Prompts: P24 (controlled modality corruption), P25 (CMC against corruption sensitivity, Gate G5). Main paper and
 all-RQ version.
 
-**Status: Gate G5 FAILED. The study is BLOCKED at P25 until the supervisor decides how to continue (#26).**
+**Status: Gate G5 FAIL, recorded as a negative result. H4 is not supported. The RQ4 claim is narrowed, with no
+redesign** (decision by @lucenity0 on #26, 2026-11-04; decision 7 in `CLAUDE.md`).
 
 ## Question and hypothesis
 
@@ -14,7 +15,8 @@ all-RQ version.
 
 ## The answer in plain words
 
-No, not better than every usual method.
+**Not supported as stated.** Our method's contribution numbers do not match the damage test better than every usual
+method.
 - **The damage test (P24).** For each recording, one part (words, voice or face) was partly hidden: a quarter, half
   or three quarters of it. We measured how much the frozen model's error grew. Hiding words clearly hurts, and more
   so the more is hidden. Hiding the voice or face moves the predictions but barely changes the error.
@@ -32,6 +34,15 @@ No, not better than every usual method.
 
 So H4 is **not supported**. Our method's contribution numbers have some behavioral validity, more than zeros or noise,
 but not more than mean replacement. The selection constraints add nothing over a random real replacement.
+
+**The narrowed claim** (decision 7). Replacing a modality with a real training sample, instead of zeros, the mean or
+noise, keeps the representation close to the natural distribution (G1) and gives more seed-stable modality rankings
+(G4). However, the targeted counterfactual selection is not distinguishable from a random training replacement (P19,
+P20, P25), and its contribution estimates do not track controlled-corruption sensitivity better than mean replacement
+(G5).
+
+**The caveat, always stated.** Audio and visual occlusion barely change the error (P24), so the CMC–sensitivity
+relationship rests mostly on text.
 
 ## Key evidence
 
@@ -86,9 +97,11 @@ Sources: `paper/experiment_log/P24.md`, `P25.md`; `paper/tables/table_09_behavio
     at severe is significantly < 0, which the criterion defines as FAIL.
   - (c) No within-modality difference is significantly < 0 at medium. **Holds.**
   - The same rule with Kendall τ_b also gives FAIL (descriptive).
-- **G5 blocks.** Supervisor decision 3 exempts only G2 and G3. The gate's "if not satisfied" action is *"Reconsider
-  contribution validity."* The supervisor's decision is requested on #26. Under SR3 the intervention cannot be changed
-  in response to these test results.
+- **G5 blocked, then resolved.** Supervisor decision 3 exempts only G2 and G3, so P25 took the BLOCKED path. The
+  gate's "if not satisfied" action is *"Reconsider contribution validity."*
+- **Decision (@lucenity0 on #26, 2026-11-04).** G5 stays FAIL and H4 is not supported. The RQ4 claim is narrowed (above)
+  with no redesign and no v2 intervention, because a redesign could not be confirmed on test results already seen
+  (SR3). P26–P30 run on the unchanged P14 intervention. G6 (P28) and every stopping rule still block.
 - P24 has no gate.
 
 ## Caveats
