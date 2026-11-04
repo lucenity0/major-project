@@ -1,0 +1,15 @@
+2026-11-04T08:25:48Z INFO run stats_20261104T082548Z_seed0 started: seed 0, device cuda, config sha256 34e11d783a0c, commit 7845147413aa (uncommitted changes)
+2026-11-04T08:26:37Z INFO G1: 15 tests rebuilt; 117 values reproduce P16 (max |difference| 0.0e+00)
+2026-11-04T08:26:39Z INFO G2: 15 tests rebuilt; 45 values reproduce P17 (max |difference| 0.0e+00)
+2026-11-04T08:26:41Z ERROR run failed
+Traceback (most recent call last):
+  File "C:\Users\Saanvi S\Major_Project\distribution_preserving_counterfactual_msa\experiments\p27_statistical_analysis.py", line 774, in main
+    ft = build(records[g], resamples, check)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Saanvi S\Major_Project\distribution_preserving_counterfactual_msa\experiments\p27_statistical_analysis.py", line 272, in family_g3
+    check("G3", [per.mean(), *interval(draws)[0]], [ref["difference"], *ref["ci"]])
+  File "C:\Users\Saanvi S\Major_Project\distribution_preserving_counterfactual_msa\experiments\p27_statistical_analysis.py", line 121, in __call__
+    assert diff <= TOL, f"{family}: recomputed value {g} differs from the owning prompt's {e} by {diff}"
+           ^^^^^^^^^^^
+AssertionError: G3: recomputed value [-0.0063581  -0.03855506  0.02486591] differs from the owning prompt's [-0.0063581  -0.03855506  0.02486591] by 1.1228856421074962e-09
+2026-11-04T08:26:41Z INFO run stats_20261104T082548Z_seed0 failed after 52.9 s

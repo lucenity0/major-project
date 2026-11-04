@@ -1,0 +1,57 @@
+{
+  "run_id": "stats_20261104T082730Z_seed0",
+  "prompt": "P27",
+  "slug": "statistical_analysis",
+  "name": "stats",
+  "status": "failed",
+  "started": "2026-11-04T08:27:30Z",
+  "finished": "2026-11-04T08:28:19Z",
+  "duration_s": 48.851,
+  "seed": {
+    "seed": 0,
+    "deterministic": true,
+    "cublas_workspace_config": ":4096:8",
+    "pythonhashseed": null
+  },
+  "device": "cuda",
+  "config_sha256": "34e11d783a0c9244871fddde1f9bc6df9f39456ea9e4ffaf51ab2655a1e04a39",
+  "environment": {
+    "python": "3.12.10",
+    "python_executable": "C:\\Users\\Saanvi S\\Major_Project\\distribution_preserving_counterfactual_msa\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine_fingerprint": "a4709e9c5b97ab43",
+    "recorded_fingerprint": "a4709e9c5b97ab43",
+    "git": {
+      "commit": "7845147413aa04d0fcde70db8d4769f7c574ae15",
+      "branch": "p27-statistical-analysis",
+      "dirty": true,
+      "changed_files": [
+        "?? distribution_preserving_counterfactual_msa/analysis/inference.py",
+        "?? distribution_preserving_counterfactual_msa/experiments/p27_statistical_analysis.py",
+        "?? distribution_preserving_counterfactual_msa/tests/test_inference.py"
+      ]
+    },
+    "torch": {
+      "version": "2.14.1+cu130",
+      "cuda_available": true,
+      "cuda_runtime": "13.0",
+      "cudnn": 92400,
+      "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "gpu_capability": "8.6"
+    },
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.14.1+cu130",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.11.2",
+      "tqdm": "4.70.1"
+    },
+    "argv": [
+      "C:\\Users\\Saanvi S\\Major_Project\\distribution_preserving_counterfactual_msa\\experiments\\p27_statistical_analysis.py"
+    ]
+  },
+  "error": "AssertionError: G3: recomputed value [-0.00635809 -0.03855505  0.02486591] differs from the owning prompt's [-0.0063581  -0.03855506  0.02486591] by 4.55416344219417e-09"
+}
