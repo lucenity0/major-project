@@ -1,0 +1,79 @@
+2026-11-04T08:34:49Z INFO run stats_20261104T083449Z_seed0 started: seed 0, device cuda, config sha256 34e11d783a0c, commit 25b1969ce504
+2026-11-04T08:35:41Z INFO G1: 15 tests rebuilt; 117 values reproduce P16 (max |difference| 0.0e+00)
+2026-11-04T08:35:41Z INFO G2: 15 tests rebuilt; 45 values reproduce P17 (max |difference| 0.0e+00)
+2026-11-04T08:35:43Z INFO G3: 6 tests rebuilt; 18 values reproduce P18 (max |difference| 0.0e+00)
+2026-11-04T08:35:44Z INFO G4: 4 tests rebuilt; 23 values reproduce P20 (max |difference| 0.0e+00)
+2026-11-04T08:35:52Z INFO G5: 21 tests rebuilt; 198 values reproduce P25 (max |difference| 0.0e+00)
+2026-11-04T08:35:52Z INFO G1: recorded PASS, CI rule PASS, Holm rule PASS; {'required_direction': 15, 'opposite_direction': 0, 'neither': 0, 'tests': 15}; discordant []
+2026-11-04T08:35:52Z INFO   G1/mmd2/text/zero            -0.4747 [-0.4791, -0.4688] p 0.0020 holm 0.0300 lower | relative reduction +0.982
+2026-11-04T08:35:52Z INFO   G1/mmd2/text/mean            -0.0441 [-0.0464, -0.0406] p 0.0020 holm 0.0300 lower | relative reduction +0.832
+2026-11-04T08:35:52Z INFO   G1/mmd2/text/noise_medium    -0.0205 [-0.0220, -0.0178] p 0.0020 holm 0.0300 lower | relative reduction +0.697
+2026-11-04T08:35:52Z INFO   G1/knn/text/zero             -7.3721 [-7.6197, -7.0992] p 0.0020 holm 0.0300 lower | d_z -2.693
+2026-11-04T08:35:52Z INFO   G1/knn/text/noise_medium     -12.4917 [-12.7660, -12.2071] p 0.0020 holm 0.0300 lower | d_z -4.230
+2026-11-04T08:35:52Z INFO   G1/mmd2/audio/zero           -1.4416 [-1.4592, -1.4235] p 0.0020 holm 0.0300 lower | relative reduction +0.992
+2026-11-04T08:35:52Z INFO   G1/mmd2/audio/mean           -0.0500 [-0.0545, -0.0451] p 0.0020 holm 0.0300 lower | relative reduction +0.813
+2026-11-04T08:35:52Z INFO   G1/mmd2/audio/noise_medium   -0.0224 [-0.0260, -0.0180] p 0.0020 holm 0.0300 lower | relative reduction +0.661
+2026-11-04T08:35:52Z INFO   G1/knn/audio/zero            -9.5135 [-9.5577, -9.4679] p 0.0020 holm 0.0300 lower | d_z -18.667
+2026-11-04T08:35:52Z INFO   G1/knn/audio/noise_medium    -2.6274 [-2.7094, -2.5457] p 0.0020 holm 0.0300 lower | d_z -2.875
+2026-11-04T08:35:52Z INFO   G1/mmd2/visual/zero          -1.5682 [-1.5890, -1.5449] p 0.0020 holm 0.0300 lower | relative reduction +0.999
+2026-11-04T08:35:52Z INFO   G1/mmd2/visual/mean          -0.0914 [-0.1007, -0.0826] p 0.0020 holm 0.0300 lower | relative reduction +0.978
+2026-11-04T08:35:52Z INFO   G1/mmd2/visual/noise_medium  -0.0831 [-0.0879, -0.0784] p 0.0020 holm 0.0300 lower | relative reduction +0.975
+2026-11-04T08:35:52Z INFO   G1/knn/visual/zero           -115.2564 [-115.4940, -115.0141] p 0.0020 holm 0.0300 lower | d_z -45.415
+2026-11-04T08:35:52Z INFO   G1/knn/visual/noise_medium   -17.9101 [-18.1835, -17.6542] p 0.0020 holm 0.0300 lower | d_z -6.448
+2026-11-04T08:35:52Z INFO G2: recorded PASS, CI rule PASS, Holm rule PASS; {'required_direction': 15, 'opposite_direction': 0, 'neither': 0, 'tests': 15}; discordant []
+2026-11-04T08:35:52Z INFO   G2/text/a                    +0.4018 [+0.3383, +0.4648] p 0.0020 holm 0.0300 higher | d_z +0.612
+2026-11-04T08:35:52Z INFO   G2/text/b/audio              -0.1514 [-0.2009, -0.1002] p 0.0020 holm 0.0300 lower | d_z -0.266
+2026-11-04T08:35:52Z INFO   G2/text/b/visual             -0.2932 [-0.3554, -0.2284] p 0.0020 holm 0.0300 lower | d_z -0.421
+2026-11-04T08:35:52Z INFO   G2/text/c/audio              +0.5418 [+0.4892, +0.5886] p 0.0020 holm 0.0300 higher | d_z +1.031
+2026-11-04T08:35:52Z INFO   G2/text/c/visual             +0.6101 [+0.5518, +0.6678] p 0.0020 holm 0.0300 higher | d_z +1.014
+2026-11-04T08:35:52Z INFO   G2/audio/a                   +0.0731 [+0.0022, +0.1427] p 0.0500 holm 0.0500 higher | d_z +0.095
+2026-11-04T08:35:52Z INFO   G2/audio/b/text              -0.3361 [-0.3895, -0.2822] p 0.0020 holm 0.0300 lower | d_z -0.561
+2026-11-04T08:35:52Z INFO   G2/audio/b/visual            -0.2586 [-0.3256, -0.1939] p 0.0020 holm 0.0300 lower | d_z -0.362
+2026-11-04T08:35:52Z INFO   G2/audio/c/text              +0.4179 [+0.3663, +0.4687] p 0.0020 holm 0.0300 higher | d_z +0.739
+2026-11-04T08:35:52Z INFO   G2/audio/c/visual            +0.2674 [+0.2158, +0.3195] p 0.0020 holm 0.0300 higher | d_z +0.478
+2026-11-04T08:35:52Z INFO   G2/visual/a                  +0.3177 [+0.2433, +0.3899] p 0.0020 holm 0.0300 higher | d_z +0.397
+2026-11-04T08:35:52Z INFO   G2/visual/b/text             -0.3247 [-0.3738, -0.2704] p 0.0020 holm 0.0300 lower | d_z -0.572
+2026-11-04T08:35:52Z INFO   G2/visual/b/audio            -0.1611 [-0.2127, -0.1068] p 0.0020 holm 0.0300 lower | d_z -0.291
+2026-11-04T08:35:52Z INFO   G2/visual/c/text             +0.7716 [+0.7142, +0.8311] p 0.0020 holm 0.0300 higher | d_z +1.180
+2026-11-04T08:35:52Z INFO   G2/visual/c/audio            +0.5781 [+0.5251, +0.6315] p 0.0020 holm 0.0300 higher | d_z +0.973
+2026-11-04T08:35:52Z INFO G3: recorded FAIL, CI rule FAIL, Holm rule FAIL; {'required_direction': 3, 'opposite_direction': 2, 'neither': 1, 'tests': 6}; discordant []
+2026-11-04T08:35:52Z INFO   G3/text/audio                -0.0064 [-0.0386, +0.0249] p 0.6933 holm 0.6933 not significant | d_z -0.017
+2026-11-04T08:35:52Z INFO   G3/text/visual               -0.0289 [-0.0509, -0.0072] p 0.0140 holm 0.0280 lower | d_z -0.115
+2026-11-04T08:35:52Z INFO   G3/audio/text                -0.0072 [-0.0089, -0.0054] p 0.0020 holm 0.0120 lower | d_z -0.392
+2026-11-04T08:35:52Z INFO   G3/audio/visual              -0.0483 [-0.0630, -0.0342] p 0.0020 holm 0.0120 lower | d_z -0.315
+2026-11-04T08:35:52Z INFO   G3/visual/text               +0.0195 [+0.0063, +0.0339] p 0.0060 holm 0.0180 higher | d_z +0.125
+2026-11-04T08:35:52Z INFO   G3/visual/audio              +0.0395 [+0.0148, +0.0639] p 0.0020 holm 0.0120 higher | d_z +0.153
+2026-11-04T08:35:52Z INFO G4: recorded PASS, CI rule PASS, Holm rule PASS; {'required_direction': 4, 'opposite_direction': 0, 'neither': 0, 'tests': 4}; discordant []
+2026-11-04T08:35:52Z INFO   G4/zero                      +0.1836 [+0.1645, +0.2032] p 0.0020 holm 0.0080 higher | d_z +0.834
+2026-11-04T08:35:52Z INFO   G4/mean                      +0.0373 [+0.0196, +0.0546] p 0.0020 holm 0.0080 higher | d_z +0.187
+2026-11-04T08:35:52Z INFO   G4/noise_medium              +0.1093 [+0.0875, +0.1314] p 0.0020 holm 0.0080 higher | d_z +0.454
+2026-11-04T08:35:52Z INFO   G4/floor                     +0.8132 [+0.7978, +0.8276] p 0.0020 holm 0.0080 higher
+2026-11-04T08:35:52Z INFO G5: recorded FAIL, CI rule FAIL, Holm rule NEEDS-JUDGEMENT; {'required_direction': 9, 'opposite_direction': 1, 'neither': 11, 'tests': 21}; discordant []
+2026-11-04T08:35:52Z INFO   G5/a/mild                    +0.1123 [+0.0502, +0.1755] p 0.0020 holm 0.0420 higher
+2026-11-04T08:35:52Z INFO   G5/a/medium                  +0.2008 [+0.1443, +0.2612] p 0.0020 holm 0.0420 higher
+2026-11-04T08:35:52Z INFO   G5/a/severe                  +0.2353 [+0.1785, +0.2943] p 0.0020 holm 0.0420 higher
+2026-11-04T08:35:52Z INFO   G5/b/mild/zero               +0.0473 [-0.0152, +0.1102] p 0.1199 holm 0.9890 not significant
+2026-11-04T08:35:52Z INFO   G5/b/mild/mean               -0.0447 [-0.0928, +0.0032] p 0.0679 holm 0.6793 not significant
+2026-11-04T08:35:52Z INFO   G5/b/mild/noise_medium       +0.0254 [-0.0601, +0.1110] p 0.5794 holm 1.0000 not significant
+2026-11-04T08:35:52Z INFO   G5/b/medium/zero             +0.0649 [+0.0052, +0.1241] p 0.0300 holm 0.3596 higher
+2026-11-04T08:35:52Z INFO   G5/b/medium/mean             -0.0262 [-0.0731, +0.0186] p 0.2657 holm 1.0000 not significant
+2026-11-04T08:35:52Z INFO   G5/b/medium/noise_medium     +0.1086 [+0.0291, +0.1843] p 0.0100 holm 0.1598 higher
+2026-11-04T08:35:52Z INFO   G5/b/severe/zero             +0.0840 [+0.0208, +0.1480] p 0.0040 holm 0.0719 higher
+2026-11-04T08:35:52Z INFO   G5/b/severe/mean             -0.0641 [-0.1158, -0.0153] p 0.0120 holm 0.1678 lower
+2026-11-04T08:35:52Z INFO   G5/b/severe/noise_medium     +0.1377 [+0.0531, +0.2205] p 0.0040 holm 0.0719 higher
+2026-11-04T08:35:52Z INFO   G5/c/text/zero               -0.0030 [-0.0751, +0.0644] p 0.9191 holm 1.0000 not significant
+2026-11-04T08:35:52Z INFO   G5/c/text/mean               -0.0233 [-0.0869, +0.0386] p 0.4755 holm 1.0000 not significant
+2026-11-04T08:35:52Z INFO   G5/c/text/noise_medium       +0.1748 [+0.0496, +0.2838] p 0.0100 holm 0.1598 higher
+2026-11-04T08:35:52Z INFO   G5/c/audio/zero              +0.1772 [+0.0306, +0.3297] p 0.0160 holm 0.2078 higher
+2026-11-04T08:35:52Z INFO   G5/c/audio/mean              -0.0481 [-0.1322, +0.0430] p 0.2837 holm 1.0000 not significant
+2026-11-04T08:35:52Z INFO   G5/c/audio/noise_medium      +0.1450 [-0.0001, +0.2765] p 0.0539 holm 0.5934 not significant
+2026-11-04T08:35:52Z INFO   G5/c/visual/zero             -0.0843 [-0.1990, +0.0267] p 0.1578 holm 1.0000 not significant
+2026-11-04T08:35:52Z INFO   G5/c/visual/mean             -0.0646 [-0.1399, +0.0140] p 0.1099 holm 0.9890 not significant
+2026-11-04T08:35:52Z INFO   G5/c/visual/noise_medium     -0.0903 [-0.2165, +0.0304] p 0.1638 holm 1.0000 not significant
+2026-11-04T08:35:52Z INFO H1: supported (gates {'G1': 'PASS'}; Holm {'G1': 'PASS'})
+2026-11-04T08:35:52Z INFO H2: not supported (gates {'G2': 'PASS', 'G3': 'FAIL'}; Holm {'G2': 'PASS', 'G3': 'FAIL'})
+2026-11-04T08:35:52Z INFO H3: supported (gates {'G4': 'PASS'}; Holm {'G4': 'PASS'})
+2026-11-04T08:35:52Z INFO H4: not supported (gates {'G5': 'FAIL'}; Holm {'G5': 'NEEDS-JUDGEMENT'})
+2026-11-04T08:35:54Z INFO main version written to C:\Users\Saanvi S\Major_Project\distribution_preserving_counterfactual_msa\results\p27_statistical_analysis
+2026-11-04T08:35:56Z INFO all_rq version written to C:\Users\Saanvi S\Major_Project\distribution_preserving_counterfactual_msa\results\p27_statistical_analysis\all_rq
+2026-11-04T08:35:56Z INFO run stats_20261104T083449Z_seed0 completed after 66.9 s

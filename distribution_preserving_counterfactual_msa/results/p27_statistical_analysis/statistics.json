@@ -1,0 +1,2840 @@
+{
+  "prompt": "P27",
+  "title": "Statistical analysis",
+  "version": "main",
+  "version_title": "Main version (H1, H3, H4)",
+  "run_id": "stats_20261104T083449Z_seed0",
+  "run_dir": "logs/p27_statistical_analysis/stats_20261104T083449Z_seed0",
+  "git_commit": "25b1969ce504c8221187614d7f3a04e68d91222e",
+  "plan": "analysis/STATISTICAL_ANALYSIS_PLAN.md",
+  "plan_commit": "7845147",
+  "test_rows": 457,
+  "bootstrap_resamples": 1000,
+  "p_value": "two-sided percentile-bootstrap (CI inversion, add-one): min(1, 2*min(1+#{d<=null}, 1+#{d>=null})/(B+1))",
+  "multiplicity": "Holm-Bonferroni within each gate family; gate rules re-applied with Holm-adjusted p < 0.05 (descriptive)",
+  "inputs_sha256": {
+    "results/p16_compare_distribution_shift/shift.json": "3fdfe66bb3349150d7d7228055567f2d17bfa9977c468700070c79e11cf996ad",
+    "results/p17_semantic_minimality/semantic.json": "45e8013820b0752d46385c65d0a0956f535465d77be34c4be54e9aee51bbf4ad",
+    "results/p18_cross_modal_leakage/leakage.json": "6152fa29a42982648000be7b39cf6607c58e64493627c92ea65af750801eddd8",
+    "results/p20_attribution_stability/stability.json": "4d3c4ad69caa1ce0c5a78734b6d58cc4dc1f9dddfd7a1ad19b77e52c6b3344ef",
+    "results/p25_cmc_vs_corruption/behavioral.json": "1cb5cc0e402c1217b6da986354e1e419f04edc47ad1f23c116cf007ccbffd014"
+  },
+  "verification": {
+    "tolerance": 1e-12,
+    "max_abs_difference": {
+      "G1": 0.0,
+      "G4": 0.0,
+      "G5": 0.0
+    },
+    "values_checked": {
+      "G1": 117,
+      "G4": 23,
+      "G5": 198
+    }
+  },
+  "gates": {
+    "G1": {
+      "recorded": "PASS",
+      "recomputed_ci": "PASS",
+      "recomputed_holm": "PASS",
+      "counts_ci": {
+        "required_direction": 15,
+        "opposite_direction": 0,
+        "neither": 0,
+        "tests": 15
+      },
+      "counts_holm": {
+        "required_direction": 15,
+        "opposite_direction": 0,
+        "neither": 0,
+        "tests": 15
+      },
+      "discordant": [],
+      "source": "P16"
+    },
+    "G4": {
+      "recorded": "PASS",
+      "recomputed_ci": "PASS",
+      "recomputed_holm": "PASS",
+      "counts_ci": {
+        "required_direction": 4,
+        "opposite_direction": 0,
+        "neither": 0,
+        "tests": 4
+      },
+      "counts_holm": {
+        "required_direction": 4,
+        "opposite_direction": 0,
+        "neither": 0,
+        "tests": 4
+      },
+      "discordant": [],
+      "source": "P20"
+    },
+    "G5": {
+      "recorded": "FAIL",
+      "recomputed_ci": "FAIL",
+      "recomputed_holm": "NEEDS-JUDGEMENT",
+      "counts_ci": {
+        "required_direction": 9,
+        "opposite_direction": 1,
+        "neither": 11,
+        "tests": 21
+      },
+      "counts_holm": {
+        "required_direction": 3,
+        "opposite_direction": 0,
+        "neither": 18,
+        "tests": 21
+      },
+      "discordant": [],
+      "source": "P25"
+    }
+  },
+  "verdicts": [
+    {
+      "hypothesis": "H1",
+      "text": "Conventional zero/mean/noise interventions introduce greater distributional deviation than the proposed intervention.",
+      "gates": {
+        "G1": "PASS"
+      },
+      "gates_holm": {
+        "G1": "PASS"
+      },
+      "verdict": "supported",
+      "verdict_under_holm": "supported",
+      "robust_to_holm": true,
+      "scope": "tested on all three modalities against zero, mean and noise (medium)",
+      "counts": {
+        "required_direction": 15,
+        "opposite_direction": 0,
+        "neither": 0,
+        "tests": 15
+      },
+      "smallest_effect": {
+        "test": "G1/mmd2/audio/noise_medium",
+        "label": "Audio: proposed − noise (medium)",
+        "name": "relative reduction",
+        "estimate": 0.6610303188052309,
+        "ci": [
+          0.5320455567191578,
+          0.7233719001505263
+        ]
+      },
+      "caveat": "Lower, not zero: the proposed shift is above a random training replacement's (≈ 0); reuse accounts for part of it (RQ1).",
+      "versions": [
+        "main",
+        "all_rq"
+      ]
+    },
+    {
+      "hypothesis": "H3",
+      "text": "Proposed counterfactual contribution is more stable across intervention variants and random seeds.",
+      "gates": {
+        "G4": "PASS"
+      },
+      "gates_holm": {
+        "G4": "PASS"
+      },
+      "verdict": "supported",
+      "verdict_under_holm": "supported",
+      "robust_to_holm": true,
+      "scope": "tested across the 5 frozen random-seed models only; 'across intervention variants' was not tested (plan §7)",
+      "counts": {
+        "required_direction": 4,
+        "opposite_direction": 0,
+        "neither": 0,
+        "tests": 4
+      },
+      "smallest_effect": {
+        "test": "G4/mean",
+        "label": "PA: proposed − mean",
+        "name": "ΔPA",
+        "estimate": 0.03727206418672491,
+        "ci": [
+          0.01962071480671035,
+          0.054631655725747574
+        ]
+      },
+      "caveat": "Seed stability only; the lead over mean replacement is small (+0.037 PA) and mostly population-level, and the proposed CMC is not distinguishable from a random training replacement (RQ3).",
+      "versions": [
+        "main",
+        "all_rq"
+      ]
+    },
+    {
+      "hypothesis": "H4",
+      "text": "Proposed counterfactual contribution has a stronger relationship with controlled modality corruption sensitivity.",
+      "gates": {
+        "G5": "FAIL"
+      },
+      "gates_holm": {
+        "G5": "NEEDS-JUDGEMENT"
+      },
+      "verdict": "not supported",
+      "verdict_under_holm": "inconclusive",
+      "robust_to_holm": false,
+      "scope": "tested against temporal-occlusion sensitivity at three severities",
+      "counts": {
+        "required_direction": 9,
+        "opposite_direction": 1,
+        "neither": 11,
+        "tests": 21
+      },
+      "smallest_effect": {
+        "test": "G5/b/medium/zero",
+        "label": "(b) pooled Δρ, medium (50%): proposed − zero",
+        "name": "Δρ",
+        "estimate": 0.06491964140754908,
+        "ci": [
+          0.005239468075037749,
+          0.1240798050519735
+        ]
+      },
+      "caveat": "Mean replacement relates more strongly at severe occlusion; audio and visual occlusion barely change the error, so the relationship rests mostly on text (decision 7).",
+      "versions": [
+        "main",
+        "all_rq"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "family": "G1",
+      "id": "G1/mmd2/text/zero",
+      "label": "Text: proposed − zero",
+      "kind": "primary",
+      "statistic": "ΔMMD²",
+      "versus": "zero",
+      "estimate": -0.4747227262152012,
+      "null": 0.0,
+      "required": "lower",
+      "guard": false,
+      "effect": {
+        "name": "relative reduction",
+        "estimate": 0.981604078801109,
+        "rows": null,
+        "ci": [
+          0.9743972621878939,
+          0.9823280924010083
+        ],
+        "undefined_draws": 0
+      },
+      "ci": [
+        -0.4791204234823166,
+        -0.46877908874251467
+      ],
+      "undefined_draws": 0,
+      "p": 0.001998001998001998,
+      "B": 1000,
+      "ci_result": "lower",
+      "p_result": "lower",
+      "concordant": true,
+      "p_holm": 0.02997002997002997,
+      "holm_result": "lower"
+    },
+    {
+      "family": "G1",
+      "id": "G1/mmd2/text/mean",
+      "label": "Text: proposed − mean",
+      "kind": "primary",
+      "statistic": "ΔMMD²",
+      "versus": "mean",
+      "estimate": -0.04411448741756607,
+      "null": 0.0,
+      "required": "lower",
+      "guard": false,
+      "effect": {
+        "name": "relative reduction",
+        "estimate": 0.8321743630419645,
+        "rows": null,
+        "ci": [
+          0.768032910962216,
+          0.8428170627836561
+        ],
+        "undefined_draws": 0
+      },
+      "ci": [
+        -0.046388776399594524,
+        -0.04061090392321489
+      ],
+      "undefined_draws": 0,
+      "p": 0.001998001998001998,
+      "B": 1000,
+      "ci_result": "lower",
+      "p_result": "lower",
+      "concordant": true,
+      "p_holm": 0.02997002997002997,
+      "holm_result": "lower"
+    },
+    {
+      "family": "G1",
+      "id": "G1/mmd2/text/noise_medium",
+      "label": "Text: proposed − noise (medium)",
+      "kind": "primary",
+      "statistic": "ΔMMD²",
+      "versus": "noise_medium",
+      "estimate": -0.020507464967286282,
+      "null": 0.0,
+      "required": "lower",
+      "guard": false,
+      "effect": {
+        "name": "relative reduction",
+        "estimate": 0.697435835404947,
+        "rows": null,
+        "ci": [
+          0.5885059508143167,
+          0.7190739246900362
+        ],
+        "undefined_draws": 0
+      },
+      "ci": [
+        -0.021950794461904406,
+        -0.017778346175401017
+      ],
+      "undefined_draws": 0,
+      "p": 0.001998001998001998,
+      "B": 1000,
+      "ci_result": "lower",
+      "p_result": "lower",
+      "concordant": true,
+      "p_holm": 0.02997002997002997,
+      "holm_result": "lower"
+    },
+    {
+      "family": "G1",
+      "id": "G1/knn/text/zero",
+      "label": "Text: proposed − zero (k-NN)",
+      "kind": "secondary",
+      "statistic": "Δk-NN shift",
+      "versus": "zero",
+      "estimate": -7.37214382270854,
+      "null": 0.0,
+      "required": "lower",
+      "guard": true,
+      "effect": {
+        "name": "d_z",
+        "estimate": -2.692671621757876,
+        "rows": 457,
+        "ci": [
+          -3.0155226799042043,
+          -2.4176352554195883
+        ],
+        "undefined_draws": 0
+      },
+      "ci": [
+        -7.619702826912297,
+        -7.099194866568502
+      ],
+      "undefined_draws": 0,
+      "p": 0.001998001998001998,
+      "B": 1000,
+      "ci_result": "lower",
+      "p_result": "lower",
+      "concordant": true,
+      "p_holm": 0.02997002997002997,
+      "holm_result": "lower"
+    },
+    {
+      "family": "G1",
+      "id": "G1/knn/text/noise_medium",
+      "label": "Text: proposed − noise (medium) (k-NN)",
+      "kind": "secondary",
+      "statistic": "Δk-NN shift",
+      "versus": "noise_medium",
+      "estimate": -12.49171544138428,
+      "null": 0.0,
+      "required": "lower",
+      "guard": true,
+      "effect": {
+        "name": "d_z",
+        "estimate": -4.230077908975708,
+        "rows": 457,
+        "ci": [
+          -4.561146668727666,
+          -3.9784198615290314
+        ],
+        "undefined_draws": 0
+      },
+      "ci": [
+        -12.766011717206565,
+        -12.207123007172433
+      ],
+      "undefined_draws": 0,
+      "p": 0.001998001998001998,
+      "B": 1000,
+      "ci_result": "lower",
+      "p_result": "lower",
+      "concordant": true,
+      "p_holm": 0.02997002997002997,
+      "holm_result": "lower"
+    },
+    {
+      "family": "G1",
+      "id": "G1/mmd2/audio/zero",
+      "label": "Audio: proposed − zero",
+      "kind": "primary",
+      "statistic": "ΔMMD²",
+      "versus": "zero",
+      "estimate": -1.4416382127513436,
+      "null": 0.0,
+      "required": "lower",
+      "guard": false,
+      "effect": {
+        "name": "relative reduction",
+        "estimate": 0.9920967586941061,
+        "rows": null,
+        "ci": [
+          0.9891254146399433,
+          0.9932221443367066
+        ],
+        "undefined_draws": 0
+      },
+      "ci": [
+        -1.4591802326340684,
+        -1.4235061824515998
+      ],
+      "undefined_draws": 0,
+      "p": 0.001998001998001998,
+      "B": 1000,
+      "ci_result": "lower",
+      "p_result": "lower",
+      "concordant": true,
+      "p_holm": 0.02997002997002997,
+      "holm_result": "lower"
+    },
+    {
+      "family": "G1",
+      "id": "G1/mmd2/audio/mean",
+      "label": "Audio: proposed − mean",
+      "kind": "primary",
+      "statistic": "ΔMMD²",
+      "versus": "mean",
+      "estimate": -0.050020085433371664,
+      "null": 0.0,
+      "required": "lower",
+      "guard": false,
+      "effect": {
+        "name": "relative reduction",
+        "estimate": 0.8132756916518623,
+        "rows": null,
+        "ci": [
+          0.7509186427543775,
+          0.8394013415861423
+        ],
+        "undefined_draws": 0
+      },
+      "ci": [
+        -0.054454061966252396,
+        -0.04509756154352736
+      ],
+      "undefined_draws": 0,
+      "p": 0.001998001998001998,
+      "B": 1000,
+      "ci_result": "lower",
+      "p_result": "lower",
+      "concordant": true,
+      "p_holm": 0.02997002997002997,
+      "holm_result": "lower"
+    },
+    {
+      "family": "G1",
+      "id": "G1/mmd2/audio/noise_medium",
+      "label": "Audio: proposed − noise (medium)",
+      "kind": "primary",
+      "statistic": "ΔMMD²",
+      "versus": "noise_medium",
+      "estimate": -0.02239587430018075,
+      "null": 0.0,
+      "required": "lower",
+      "guard": false,
+      "effect": {
+        "name": "relative reduction",
+        "estimate": 0.6610303188052309,
+        "rows": null,
+        "ci": [
+          0.5320455567191578,
+          0.7233719001505263
+        ],
+        "undefined_draws": 0
+      },
+      "ci": [
+        -0.026010544066483683,
+        -0.01796896927872015
+      ],
+      "undefined_draws": 0,
+      "p": 0.001998001998001998,
+      "B": 1000,
+      "ci_result": "lower",
+      "p_result": "lower",
+      "concordant": true,
+      "p_holm": 0.02997002997002997,
+      "holm_result": "lower"
+    },
+    {
+      "family": "G1",
+      "id": "G1/knn/audio/zero",
+      "label": "Audio: proposed − zero (k-NN)",
+      "kind": "secondary",
+      "statistic": "Δk-NN shift",
+      "versus": "zero",
+      "estimate": -9.51345057431863,
+      "null": 0.0,
+      "required": "lower",
+      "guard": true,
+      "effect": {
+        "name": "d_z",
+        "estimate": -18.66742253990547,
+        "rows": 457,
+        "ci": [
+          -20.917261851337717,
+          -16.682191424440994
+        ],
+        "undefined_draws": 0
+      },
+      "ci": [
+        -9.557652682722814,
+        -9.467859307170222
+      ],
+      "undefined_draws": 0,
+      "p": 0.001998001998001998,
+      "B": 1000,
+      "ci_result": "lower",
+      "p_result": "lower",
+      "concordant": true,
+      "p_holm": 0.02997002997002997,
+      "holm_result": "lower"
+    },
+    {
+      "family": "G1",
+      "id": "G1/knn/audio/noise_medium",
+      "label": "Audio: proposed − noise (medium) (k-NN)",
+      "kind": "secondary",
+      "statistic": "Δk-NN shift",
+      "versus": "noise_medium",
+      "estimate": -2.627392842312343,
+      "null": 0.0,
+      "required": "lower",
+      "guard": true,
+      "effect": {
+        "name": "d_z",
+        "estimate": -2.8748175884949947,
+        "rows": 457,
+        "ci": [
+          -3.1388413103342447,
+          -2.6430755738530607
+        ],
+        "undefined_draws": 0
+      },
+      "ci": [
+        -2.7093720563722044,
+        -2.5456941000571693
+      ],
+      "undefined_draws": 0,
+      "p": 0.001998001998001998,
+      "B": 1000,
+      "ci_result": "lower",
+      "p_result": "lower",
+      "concordant": true,
+      "p_holm": 0.02997002997002997,
+      "holm_result": "lower"
+    },
+    {
+      "family": "G1",
+      "id": "G1/mmd2/visual/zero",
+      "label": "Visual: proposed − zero",
+      "kind": "primary",
+      "statistic": "ΔMMD²",
+      "versus": "zero",
+      "estimate": -1.5681929890297215,
+      "null": 0.0,
+      "required": "lower",
+      "guard": false,
+      "effect": {
+        "name": "relative reduction",
+        "estimate": 0.9986641166988488,
+        "rows": null,
+        "ci": [
+          0.9958847410449129,
+          0.9991329059112775
+        ],
+        "undefined_draws": 0
+      },
+      "ci": [
+        -1.5890030756824278,
+        -1.5448670624906695
+      ],
+      "undefined_draws": 0,
+      "p": 0.001998001998001998,
+      "B": 1000,
+      "ci_result": "lower",
+      "p_result": "lower",
+      "concordant": true,
+      "p_holm": 0.02997002997002997,
+      "holm_result": "lower"
+    },
+    {
+      "family": "G1",
+      "id": "G1/mmd2/visual/mean",
+      "label": "Visual: proposed − mean",
+      "kind": "primary",
+      "statistic": "ΔMMD²",
+      "versus": "mean",
+      "estimate": -0.09141602691567963,
+      "null": 0.0,
+      "required": "lower",
+      "guard": false,
+      "effect": {
+        "name": "relative reduction",
+        "estimate": 0.977567736329311,
+        "rows": null,
+        "ci": [
+          0.9353234865652577,
+          0.984811328239652
+        ],
+        "undefined_draws": 0
+      },
+      "ci": [
+        -0.10071776536120747,
+        -0.08257805234551471
+      ],
+      "undefined_draws": 0,
+      "p": 0.001998001998001998,
+      "B": 1000,
+      "ci_result": "lower",
+      "p_result": "lower",
+      "concordant": true,
+      "p_holm": 0.02997002997002997,
+      "holm_result": "lower"
+    },
+    {
+      "family": "G1",
+      "id": "G1/mmd2/visual/noise_medium",
+      "label": "Visual: proposed − noise (medium)",
+      "kind": "primary",
+      "statistic": "ΔMMD²",
+      "versus": "noise_medium",
+      "estimate": -0.0831138913540046,
+      "null": 0.0,
+      "required": "lower",
+      "guard": false,
+      "effect": {
+        "name": "relative reduction",
+        "estimate": 0.9753821693654945,
+        "rows": null,
+        "ci": [
+          0.9254447922234058,
+          0.9843945482423835
+        ],
+        "undefined_draws": 0
+      },
+      "ci": [
+        -0.08787543545734887,
+        -0.07843438521243179
+      ],
+      "undefined_draws": 0,
+      "p": 0.001998001998001998,
+      "B": 1000,
+      "ci_result": "lower",
+      "p_result": "lower",
+      "concordant": true,
+      "p_holm": 0.02997002997002997,
+      "holm_result": "lower"
+    },
+    {
+      "family": "G1",
+      "id": "G1/knn/visual/zero",
+      "label": "Visual: proposed − zero (k-NN)",
+      "kind": "secondary",
+      "statistic": "Δk-NN shift",
+      "versus": "zero",
+      "estimate": -115.2564236646934,
+      "null": 0.0,
+      "required": "lower",
+      "guard": true,
+      "effect": {
+        "name": "d_z",
+        "estimate": -45.41485582159865,
+        "rows": 457,
+        "ci": [
+          -53.23671984260693,
+          -39.73659716865434
+        ],
+        "undefined_draws": 0
+      },
+      "ci": [
+        -115.49404622257447,
+        -115.01414363803148
+      ],
+      "undefined_draws": 0,
+      "p": 0.001998001998001998,
+      "B": 1000,
+      "ci_result": "lower",
+      "p_result": "lower",
+      "concordant": true,
+      "p_holm": 0.02997002997002997,
+      "holm_result": "lower"
+    },
+    {
+      "family": "G1",
+      "id": "G1/knn/visual/noise_medium",
+      "label": "Visual: proposed − noise (medium) (k-NN)",
+      "kind": "secondary",
+      "statistic": "Δk-NN shift",
+      "versus": "noise_medium",
+      "estimate": -17.91005775093547,
+      "null": 0.0,
+      "required": "lower",
+      "guard": true,
+      "effect": {
+        "name": "d_z",
+        "estimate": -6.448393469302387,
+        "rows": 457,
+        "ci": [
+          -7.456722224389601,
+          -5.669800901955322
+        ],
+        "undefined_draws": 0
+      },
+      "ci": [
+        -18.183524973717997,
+        -17.654204181734073
+      ],
+      "undefined_draws": 0,
+      "p": 0.001998001998001998,
+      "B": 1000,
+      "ci_result": "lower",
+      "p_result": "lower",
+      "concordant": true,
+      "p_holm": 0.02997002997002997,
+      "holm_result": "lower"
+    },
+    {
+      "family": "G4",
+      "id": "G4/zero",
+      "label": "PA: proposed − zero",
+      "kind": "difference",
+      "statistic": "ΔPA",
+      "versus": "zero",
+      "estimate": 0.1835643082907854,
+      "null": 0.0,
+      "required": "higher",
+      "guard": false,
+      "effect": {
+        "name": "d_z",
+        "estimate": 0.8341084192151182,
+        "rows": 457,
+        "ci": [
+          0.7243249407022994,
+          0.9604566736396195
+        ],
+        "undefined_draws": 0
+      },
+      "ci": [
+        0.16452589350838814,
+        0.20323425723316305
+      ],
+      "undefined_draws": 0,
+      "p": 0.001998001998001998,
+      "B": 1000,
+      "ci_result": "higher",
+      "p_result": "higher",
+      "concordant": true,
+      "p_holm": 0.007992007992007992,
+      "holm_result": "higher"
+    },
+    {
+      "family": "G4",
+      "id": "G4/mean",
+      "label": "PA: proposed − mean",
+      "kind": "difference",
+      "statistic": "ΔPA",
+      "versus": "mean",
+      "estimate": 0.03727206418672491,
+      "null": 0.0,
+      "required": "higher",
+      "guard": false,
+      "effect": {
+        "name": "d_z",
+        "estimate": 0.18671541757102583,
+        "rows": 457,
+        "ci": [
+          0.09963053853374228,
+          0.2757835954512636
+        ],
+        "undefined_draws": 0
+      },
+      "ci": [
+        0.01962071480671035,
+        0.054631655725747574
+      ],
+      "undefined_draws": 0,
+      "p": 0.001998001998001998,
+      "B": 1000,
+      "ci_result": "higher",
+      "p_result": "higher",
+      "concordant": true,
+      "p_holm": 0.007992007992007992,
+      "holm_result": "higher"
+    },
+    {
+      "family": "G4",
+      "id": "G4/noise_medium",
+      "label": "PA: proposed − noise (medium)",
+      "kind": "difference",
+      "statistic": "ΔPA",
+      "versus": "noise_medium",
+      "estimate": 0.10928194242973088,
+      "null": 0.0,
+      "required": "higher",
+      "guard": false,
+      "effect": {
+        "name": "d_z",
+        "estimate": 0.45394582107007503,
+        "rows": 445,
+        "ci": [
+          0.3539984872141651,
+          0.5583764972436065
+        ],
+        "undefined_draws": 0
+      },
+      "ci": [
+        0.08754668214991798,
+        0.13144035880440186
+      ],
+      "undefined_draws": 0,
+      "p": 0.001998001998001998,
+      "B": 1000,
+      "ci_result": "higher",
+      "p_result": "higher",
+      "concordant": true,
+      "p_holm": 0.007992007992007992,
+      "holm_result": "higher"
+    },
+    {
+      "family": "G4",
+      "id": "G4/floor",
+      "label": "PA(proposed) against chance 0.5",
+      "kind": "floor",
+      "statistic": "PA",
+      "versus": "chance",
+      "estimate": 0.8132020423048869,
+      "null": 0.5,
+      "required": "higher",
+      "guard": false,
+      "effect": null,
+      "ci": [
+        0.7978118161925603,
+        0.8275784099197666
+      ],
+      "undefined_draws": 0,
+      "p": 0.001998001998001998,
+      "B": 1000,
+      "ci_result": "higher",
+      "p_result": "higher",
+      "concordant": true,
+      "p_holm": 0.007992007992007992,
+      "holm_result": "higher"
+    },
+    {
+      "family": "G5",
+      "id": "G5/a/mild",
+      "label": "(a) pooled ρ(proposed), mild (25%)",
+      "kind": "a",
+      "statistic": "ρ",
+      "versus": "zero correlation",
+      "estimate": 0.11234184699763342,
+      "null": 0.0,
+      "required": "higher",
+      "guard": false,
+      "effect": null,
+      "ci": [
+        0.05019716616755877,
+        0.1754835356117655
+      ],
+      "undefined_draws": 0,
+      "p": 0.001998001998001998,
+      "B": 1000,
+      "ci_result": "higher",
+      "p_result": "higher",
+      "concordant": true,
+      "p_holm": 0.04195804195804196,
+      "holm_result": "higher"
+    },
+    {
+      "family": "G5",
+      "id": "G5/a/medium",
+      "label": "(a) pooled ρ(proposed), medium (50%)",
+      "kind": "a",
+      "statistic": "ρ",
+      "versus": "zero correlation",
+      "estimate": 0.20083915340464015,
+      "null": 0.0,
+      "required": "higher",
+      "guard": false,
+      "effect": null,
+      "ci": [
+        0.1443183614285129,
+        0.2612222594844355
+      ],
+      "undefined_draws": 0,
+      "p": 0.001998001998001998,
+      "B": 1000,
+      "ci_result": "higher",
+      "p_result": "higher",
+      "concordant": true,
+      "p_holm": 0.04195804195804196,
+      "holm_result": "higher"
+    },
+    {
+      "family": "G5",
+      "id": "G5/a/severe",
+      "label": "(a) pooled ρ(proposed), severe (75%)",
+      "kind": "a",
+      "statistic": "ρ",
+      "versus": "zero correlation",
+      "estimate": 0.23529403290921627,
+      "null": 0.0,
+      "required": "higher",
+      "guard": false,
+      "effect": null,
+      "ci": [
+        0.17849685351589284,
+        0.2942948466628287
+      ],
+      "undefined_draws": 0,
+      "p": 0.001998001998001998,
+      "B": 1000,
+      "ci_result": "higher",
+      "p_result": "higher",
+      "concordant": true,
+      "p_holm": 0.04195804195804196,
+      "holm_result": "higher"
+    },
+    {
+      "family": "G5",
+      "id": "G5/b/mild/zero",
+      "label": "(b) pooled Δρ, mild (25%): proposed − zero",
+      "kind": "b",
+      "statistic": "Δρ",
+      "versus": "zero",
+      "estimate": 0.04726779120327057,
+      "null": 0.0,
+      "required": "higher",
+      "guard": false,
+      "effect": null,
+      "ci": [
+        -0.015247683419009546,
+        0.11018278505613632
+      ],
+      "undefined_draws": 0,
+      "p": 0.11988011988011989,
+      "B": 1000,
+      "ci_result": "not significant",
+      "p_result": "not significant",
+      "concordant": true,
+      "p_holm": 0.989010989010989,
+      "holm_result": "not significant"
+    },
+    {
+      "family": "G5",
+      "id": "G5/b/mild/mean",
+      "label": "(b) pooled Δρ, mild (25%): proposed − mean",
+      "kind": "b",
+      "statistic": "Δρ",
+      "versus": "mean",
+      "estimate": -0.04467961924816419,
+      "null": 0.0,
+      "required": "higher",
+      "guard": false,
+      "effect": null,
+      "ci": [
+        -0.09282460763875983,
+        0.003209222828756036
+      ],
+      "undefined_draws": 0,
+      "p": 0.06793206793206794,
+      "B": 1000,
+      "ci_result": "not significant",
+      "p_result": "not significant",
+      "concordant": true,
+      "p_holm": 0.6793206793206794,
+      "holm_result": "not significant"
+    },
+    {
+      "family": "G5",
+      "id": "G5/b/mild/noise_medium",
+      "label": "(b) pooled Δρ, mild (25%): proposed − noise (medium)",
+      "kind": "b",
+      "statistic": "Δρ",
+      "versus": "noise_medium",
+      "estimate": 0.025412645008752247,
+      "null": 0.0,
+      "required": "higher",
+      "guard": false,
+      "effect": null,
+      "ci": [
+        -0.06006233504927735,
+        0.11098910162990802
+      ],
+      "undefined_draws": 0,
+      "p": 0.5794205794205795,
+      "B": 1000,
+      "ci_result": "not significant",
+      "p_result": "not significant",
+      "concordant": true,
+      "p_holm": 1.0,
+      "holm_result": "not significant"
+    },
+    {
+      "family": "G5",
+      "id": "G5/b/medium/zero",
+      "label": "(b) pooled Δρ, medium (50%): proposed − zero",
+      "kind": "b",
+      "statistic": "Δρ",
+      "versus": "zero",
+      "estimate": 0.06491964140754908,
+      "null": 0.0,
+      "required": "higher",
+      "guard": false,
+      "effect": null,
+      "ci": [
+        0.005239468075037749,
+        0.1240798050519735
+      ],
+      "undefined_draws": 0,
+      "p": 0.029970029970029972,
+      "B": 1000,
+      "ci_result": "higher",
+      "p_result": "higher",
+      "concordant": true,
+      "p_holm": 0.3596403596403597,
+      "holm_result": "not significant"
+    },
+    {
+      "family": "G5",
+      "id": "G5/b/medium/mean",
+      "label": "(b) pooled Δρ, medium (50%): proposed − mean",
+      "kind": "b",
+      "statistic": "Δρ",
+      "versus": "mean",
+      "estimate": -0.026206548939042784,
+      "null": 0.0,
+      "required": "higher",
+      "guard": false,
+      "effect": null,
+      "ci": [
+        -0.07309733264626336,
+        0.018578050839614894
+      ],
+      "undefined_draws": 0,
+      "p": 0.26573426573426573,
+      "B": 1000,
+      "ci_result": "not significant",
+      "p_result": "not significant",
+      "concordant": true,
+      "p_holm": 1.0,
+      "holm_result": "not significant"
+    },
+    {
+      "family": "G5",
+      "id": "G5/b/medium/noise_medium",
+      "label": "(b) pooled Δρ, medium (50%): proposed − noise (medium)",
+      "kind": "b",
+      "statistic": "Δρ",
+      "versus": "noise_medium",
+      "estimate": 0.10860477565123174,
+      "null": 0.0,
+      "required": "higher",
+      "guard": false,
+      "effect": null,
+      "ci": [
+        0.029118630351610764,
+        0.18431211094296762
+      ],
+      "undefined_draws": 0,
+      "p": 0.00999000999000999,
+      "B": 1000,
+      "ci_result": "higher",
+      "p_result": "higher",
+      "concordant": true,
+      "p_holm": 0.15984015984015984,
+      "holm_result": "not significant"
+    },
+    {
+      "family": "G5",
+      "id": "G5/b/severe/zero",
+      "label": "(b) pooled Δρ, severe (75%): proposed − zero",
+      "kind": "b",
+      "statistic": "Δρ",
+      "versus": "zero",
+      "estimate": 0.0839769079391286,
+      "null": 0.0,
+      "required": "higher",
+      "guard": false,
+      "effect": null,
+      "ci": [
+        0.02081776411788497,
+        0.1479711837802178
+      ],
+      "undefined_draws": 0,
+      "p": 0.003996003996003996,
+      "B": 1000,
+      "ci_result": "higher",
+      "p_result": "higher",
+      "concordant": true,
+      "p_holm": 0.07192807192807193,
+      "holm_result": "not significant"
+    },
+    {
+      "family": "G5",
+      "id": "G5/b/severe/mean",
+      "label": "(b) pooled Δρ, severe (75%): proposed − mean",
+      "kind": "b",
+      "statistic": "Δρ",
+      "versus": "mean",
+      "estimate": -0.0641041610333308,
+      "null": 0.0,
+      "required": "higher",
+      "guard": false,
+      "effect": null,
+      "ci": [
+        -0.11583190289108294,
+        -0.015339656406392895
+      ],
+      "undefined_draws": 0,
+      "p": 0.011988011988011988,
+      "B": 1000,
+      "ci_result": "lower",
+      "p_result": "lower",
+      "concordant": true,
+      "p_holm": 0.16783216783216784,
+      "holm_result": "not significant"
+    },
+    {
+      "family": "G5",
+      "id": "G5/b/severe/noise_medium",
+      "label": "(b) pooled Δρ, severe (75%): proposed − noise (medium)",
+      "kind": "b",
+      "statistic": "Δρ",
+      "versus": "noise_medium",
+      "estimate": 0.13768129044937158,
+      "null": 0.0,
+      "required": "higher",
+      "guard": false,
+      "effect": null,
+      "ci": [
+        0.053137638607525975,
+        0.22053779569599935
+      ],
+      "undefined_draws": 0,
+      "p": 0.003996003996003996,
+      "B": 1000,
+      "ci_result": "higher",
+      "p_result": "higher",
+      "concordant": true,
+      "p_holm": 0.07192807192807193,
+      "holm_result": "not significant"
+    },
+    {
+      "family": "G5",
+      "id": "G5/c/text/zero",
+      "label": "(c) Text Δρ_m, medium: proposed − zero",
+      "kind": "c",
+      "statistic": "Δρ_m",
+      "versus": "zero",
+      "estimate": -0.003018322675604479,
+      "null": 0.0,
+      "required": "higher",
+      "guard": true,
+      "effect": null,
+      "ci": [
+        -0.07505134364186311,
+        0.0643995219811503
+      ],
+      "undefined_draws": 0,
+      "p": 0.919080919080919,
+      "B": 1000,
+      "ci_result": "not significant",
+      "p_result": "not significant",
+      "concordant": true,
+      "p_holm": 1.0,
+      "holm_result": "not significant"
+    },
+    {
+      "family": "G5",
+      "id": "G5/c/text/mean",
+      "label": "(c) Text Δρ_m, medium: proposed − mean",
+      "kind": "c",
+      "statistic": "Δρ_m",
+      "versus": "mean",
+      "estimate": -0.023318636107041102,
+      "null": 0.0,
+      "required": "higher",
+      "guard": true,
+      "effect": null,
+      "ci": [
+        -0.08685045460130578,
+        0.03860573280918361
+      ],
+      "undefined_draws": 0,
+      "p": 0.4755244755244755,
+      "B": 1000,
+      "ci_result": "not significant",
+      "p_result": "not significant",
+      "concordant": true,
+      "p_holm": 1.0,
+      "holm_result": "not significant"
+    },
+    {
+      "family": "G5",
+      "id": "G5/c/text/noise_medium",
+      "label": "(c) Text Δρ_m, medium: proposed − noise (medium)",
+      "kind": "c",
+      "statistic": "Δρ_m",
+      "versus": "noise_medium",
+      "estimate": 0.1747749421152607,
+      "null": 0.0,
+      "required": "higher",
+      "guard": true,
+      "effect": null,
+      "ci": [
+        0.04964488020205415,
+        0.2837728338789277
+      ],
+      "undefined_draws": 0,
+      "p": 0.00999000999000999,
+      "B": 1000,
+      "ci_result": "higher",
+      "p_result": "higher",
+      "concordant": true,
+      "p_holm": 0.15984015984015984,
+      "holm_result": "not significant"
+    },
+    {
+      "family": "G5",
+      "id": "G5/c/audio/zero",
+      "label": "(c) Audio Δρ_m, medium: proposed − zero",
+      "kind": "c",
+      "statistic": "Δρ_m",
+      "versus": "zero",
+      "estimate": 0.17722587617879912,
+      "null": 0.0,
+      "required": "higher",
+      "guard": true,
+      "effect": null,
+      "ci": [
+        0.030628771389029027,
+        0.3297439233598296
+      ],
+      "undefined_draws": 0,
+      "p": 0.015984015984015984,
+      "B": 1000,
+      "ci_result": "higher",
+      "p_result": "higher",
+      "concordant": true,
+      "p_holm": 0.2077922077922078,
+      "holm_result": "not significant"
+    },
+    {
+      "family": "G5",
+      "id": "G5/c/audio/mean",
+      "label": "(c) Audio Δρ_m, medium: proposed − mean",
+      "kind": "c",
+      "statistic": "Δρ_m",
+      "versus": "mean",
+      "estimate": -0.048137082883241006,
+      "null": 0.0,
+      "required": "higher",
+      "guard": true,
+      "effect": null,
+      "ci": [
+        -0.13219469999229516,
+        0.04304734311079065
+      ],
+      "undefined_draws": 0,
+      "p": 0.2837162837162837,
+      "B": 1000,
+      "ci_result": "not significant",
+      "p_result": "not significant",
+      "concordant": true,
+      "p_holm": 1.0,
+      "holm_result": "not significant"
+    },
+    {
+      "family": "G5",
+      "id": "G5/c/audio/noise_medium",
+      "label": "(c) Audio Δρ_m, medium: proposed − noise (medium)",
+      "kind": "c",
+      "statistic": "Δρ_m",
+      "versus": "noise_medium",
+      "estimate": 0.14496548677979107,
+      "null": 0.0,
+      "required": "higher",
+      "guard": true,
+      "effect": null,
+      "ci": [
+        -7.005521927920228e-05,
+        0.27651014224755843
+      ],
+      "undefined_draws": 0,
+      "p": 0.053946053946053944,
+      "B": 1000,
+      "ci_result": "not significant",
+      "p_result": "not significant",
+      "concordant": true,
+      "p_holm": 0.5934065934065934,
+      "holm_result": "not significant"
+    },
+    {
+      "family": "G5",
+      "id": "G5/c/visual/zero",
+      "label": "(c) Visual Δρ_m, medium: proposed − zero",
+      "kind": "c",
+      "statistic": "Δρ_m",
+      "versus": "zero",
+      "estimate": -0.08431851458766568,
+      "null": 0.0,
+      "required": "higher",
+      "guard": true,
+      "effect": null,
+      "ci": [
+        -0.19897090257651537,
+        0.026692594613586102
+      ],
+      "undefined_draws": 0,
+      "p": 0.15784215784215785,
+      "B": 1000,
+      "ci_result": "not significant",
+      "p_result": "not significant",
+      "concordant": true,
+      "p_holm": 1.0,
+      "holm_result": "not significant"
+    },
+    {
+      "family": "G5",
+      "id": "G5/c/visual/mean",
+      "label": "(c) Visual Δρ_m, medium: proposed − mean",
+      "kind": "c",
+      "statistic": "Δρ_m",
+      "versus": "mean",
+      "estimate": -0.06459293424424262,
+      "null": 0.0,
+      "required": "higher",
+      "guard": true,
+      "effect": null,
+      "ci": [
+        -0.1398515515875377,
+        0.013983177974734784
+      ],
+      "undefined_draws": 0,
+      "p": 0.10989010989010989,
+      "B": 1000,
+      "ci_result": "not significant",
+      "p_result": "not significant",
+      "concordant": true,
+      "p_holm": 0.989010989010989,
+      "holm_result": "not significant"
+    },
+    {
+      "family": "G5",
+      "id": "G5/c/visual/noise_medium",
+      "label": "(c) Visual Δρ_m, medium: proposed − noise (medium)",
+      "kind": "c",
+      "statistic": "Δρ_m",
+      "versus": "noise_medium",
+      "estimate": -0.09028637310825388,
+      "null": 0.0,
+      "required": "higher",
+      "guard": true,
+      "effect": null,
+      "ci": [
+        -0.21646828297343385,
+        0.030443732852603402
+      ],
+      "undefined_draws": 0,
+      "p": 0.16383616383616384,
+      "B": 1000,
+      "ci_result": "not significant",
+      "p_result": "not significant",
+      "concordant": true,
+      "p_holm": 1.0,
+      "holm_result": "not significant"
+    }
+  ],
+  "rankings": {
+    "seed_stability_P20": {
+      "zero": {
+        "spearman": {
+          "estimate": 0.35244826887938674,
+          "ci": [
+            0.32030716104493806,
+            0.38226488619945714
+          ],
+          "seed_pairs_std": 0.16047914085833065
+        },
+        "kendall": {
+          "estimate": 0.3340455212463412,
+          "ci": [
+            0.30447791461539647,
+            0.3605725929792862
+          ],
+          "seed_pairs_std": 0.1561732783559553
+        },
+        "agreement": {
+          "estimate": 0.6296377340141015,
+          "ci": [
+            0.616165815706297,
+            0.641825309992706
+          ],
+          "seed_pairs_std": 0.09594022456930998
+        }
+      },
+      "mean": {
+        "spearman": {
+          "estimate": 0.6062723672220863,
+          "ci": [
+            0.572466586817362,
+            0.6392810089146914
+          ],
+          "seed_pairs_std": 0.024721429779080772
+        },
+        "kendall": {
+          "estimate": 0.5645583809247118,
+          "ci": [
+            0.5315571128296958,
+            0.5958356214736933
+          ],
+          "seed_pairs_std": 0.027327967430820384
+        },
+        "agreement": {
+          "estimate": 0.775929978118162,
+          "ci": [
+            0.7600237053245806,
+            0.791477024070022
+          ],
+          "seed_pairs_std": 0.013662175101735034
+        }
+      },
+      "noise_medium": {
+        "spearman": {
+          "estimate": 0.47316786221999524,
+          "ci": [
+            0.44036759172578177,
+            0.5086142033112508
+          ],
+          "seed_pairs_std": 0.024395778679398628
+        },
+        "kendall": {
+          "estimate": 0.4311275952440098,
+          "ci": [
+            0.40011233061782947,
+            0.46555783383417376
+          ],
+          "seed_pairs_std": 0.027987226685898196
+        },
+        "agreement": {
+          "estimate": 0.703920099875156,
+          "ci": [
+            0.6874160084558631,
+            0.7211271866036439
+          ],
+          "seed_pairs_std": 0.014454564709659161
+        }
+      },
+      "proposed": {
+        "spearman": {
+          "estimate": 0.6832292482085842,
+          "ci": [
+            0.6530616814024574,
+            0.7128011020763398
+          ],
+          "seed_pairs_std": 0.018075360131732967
+        },
+        "kendall": {
+          "estimate": 0.6408489999743555,
+          "ci": [
+            0.6119667041579412,
+            0.6703048242145682
+          ],
+          "seed_pairs_std": 0.017016173519537818
+        },
+        "agreement": {
+          "estimate": 0.8132020423048869,
+          "ci": [
+            0.7978118161925603,
+            0.8275784099197666
+          ],
+          "seed_pairs_std": 0.009369087229229925
+        }
+      },
+      "random": {
+        "spearman": {
+          "estimate": 0.6077574781358458,
+          "ci": [
+            0.5792052396435862,
+            0.6387152382367165
+          ],
+          "seed_pairs_std": 0.024684499757969137
+        },
+        "kendall": {
+          "estimate": 0.5629000376457063,
+          "ci": [
+            0.5351768079802746,
+            0.5935249893858939
+          ],
+          "seed_pairs_std": 0.02393838877735833
+        },
+        "agreement": {
+          "estimate": 0.7713347921225383,
+          "ci": [
+            0.7574446875759786,
+            0.7870933625091175
+          ],
+          "seed_pairs_std": 0.012698098702150664
+        }
+      }
+    },
+    "seed_stability_proposed_minus_P20": {
+      "spearman": {
+        "zero": {
+          "difference": 0.3307809793291975,
+          "ci": [
+            0.28822248157215985,
+            0.3707138626350662
+          ],
+          "result": "higher"
+        },
+        "mean": {
+          "difference": 0.07695688098649789,
+          "ci": [
+            0.041628944377141236,
+            0.11070727442268578
+          ],
+          "result": "higher"
+        },
+        "noise_medium": {
+          "difference": 0.21006138598858898,
+          "ci": [
+            0.16623302122835978,
+            0.25464283198940124
+          ],
+          "result": "higher"
+        },
+        "random": {
+          "difference": 0.07547177007273842,
+          "ci": [
+            0.034863903188769106,
+            0.11116457677441959
+          ],
+          "result": "higher"
+        }
+      },
+      "kendall": {
+        "zero": {
+          "difference": 0.30680347872801433,
+          "ci": [
+            0.2676883381952961,
+            0.3466062682192848
+          ],
+          "result": "higher"
+        },
+        "mean": {
+          "difference": 0.07629061904964374,
+          "ci": [
+            0.04131448621505629,
+            0.10870819477267082
+          ],
+          "result": "higher"
+        },
+        "noise_medium": {
+          "difference": 0.20972140473034573,
+          "ci": [
+            0.16809136494113572,
+            0.2517980595189776
+          ],
+          "result": "higher"
+        },
+        "random": {
+          "difference": 0.07794896232864923,
+          "ci": [
+            0.03747955396531684,
+            0.1134030408569697
+          ],
+          "result": "higher"
+        }
+      },
+      "agreement": {
+        "zero": {
+          "difference": 0.1835643082907854,
+          "ci": [
+            0.16452589350838814,
+            0.20323425723316305
+          ],
+          "result": "higher"
+        },
+        "mean": {
+          "difference": 0.03727206418672491,
+          "ci": [
+            0.01962071480671035,
+            0.054631655725747574
+          ],
+          "result": "higher"
+        },
+        "noise_medium": {
+          "difference": 0.10928194242973088,
+          "ci": [
+            0.08754668214991798,
+            0.13144035880440186
+          ],
+          "result": "higher"
+        },
+        "random": {
+          "difference": 0.0418672501823486,
+          "ci": [
+            0.022096401653294562,
+            0.05945781667882347
+          ],
+          "result": "higher"
+        }
+      }
+    },
+    "g4_rule_with": {
+      "agreement": "PASS",
+      "spearman": "PASS",
+      "kendall": "PASS"
+    },
+    "behavioral_pooled_P25": {
+      "zero": {
+        "mild": {
+          "spearman": {
+            "estimate": 0.06507405579436285,
+            "ci": [
+              0.014688496565684652,
+              0.11206393122531097
+            ],
+            "seeds_mean": 0.07543384372244843,
+            "seeds_std": 0.02076886959307589
+          },
+          "kendall": {
+            "estimate": 0.04339296802127568,
+            "ci": [
+              0.009831286313074021,
+              0.07496008772400864
+            ],
+            "seeds_mean": 0.05036117364579242,
+            "seeds_std": 0.013938696534764032
+          }
+        },
+        "medium": {
+          "spearman": {
+            "estimate": 0.13591951199709107,
+            "ci": [
+              0.08481618774059331,
+              0.18764777232180438
+            ],
+            "seeds_mean": 0.13802869306802903,
+            "seeds_std": 0.01680333502827462
+          },
+          "kendall": {
+            "estimate": 0.09159203448710998,
+            "ci": [
+              0.05667801321260092,
+              0.1266914918996985
+            ],
+            "seeds_mean": 0.09277356419389778,
+            "seeds_std": 0.011082020986640703
+          }
+        },
+        "severe": {
+          "spearman": {
+            "estimate": 0.15131712497008767,
+            "ci": [
+              0.09928210408524724,
+              0.19840187302789117
+            ],
+            "seeds_mean": 0.14515057260068634,
+            "seeds_std": 0.030173572357325956
+          },
+          "kendall": {
+            "estimate": 0.10176789354991188,
+            "ci": [
+              0.06666901641892034,
+              0.13452115695943784
+            ],
+            "seeds_mean": 0.09822324808747604,
+            "seeds_std": 0.020749165728877257
+          }
+        }
+      },
+      "mean": {
+        "mild": {
+          "spearman": {
+            "estimate": 0.1570214662457976,
+            "ci": [
+              0.09530768538169095,
+              0.21689268872153375
+            ],
+            "seeds_mean": 0.14299442935427803,
+            "seeds_std": 0.012472195061959625
+          },
+          "kendall": {
+            "estimate": 0.11036083394867768,
+            "ci": [
+              0.06634160155261497,
+              0.1529601378322463
+            ],
+            "seeds_mean": 0.09927005949362273,
+            "seeds_std": 0.008308412166418904
+          }
+        },
+        "medium": {
+          "spearman": {
+            "estimate": 0.22704570234368293,
+            "ci": [
+              0.1664977070836011,
+              0.28388367159074096
+            ],
+            "seeds_mean": 0.2137382396332495,
+            "seeds_std": 0.02440670995130725
+          },
+          "kendall": {
+            "estimate": 0.15859666765872688,
+            "ci": [
+              0.1147601669715004,
+              0.19948076042704224
+            ],
+            "seeds_mean": 0.1494488971919024,
+            "seeds_std": 0.018141664684204615
+          }
+        },
+        "severe": {
+          "spearman": {
+            "estimate": 0.2993981939425471,
+            "ci": [
+              0.24294555351476554,
+              0.3595724676813396
+            ],
+            "seeds_mean": 0.2610975181319392,
+            "seeds_std": 0.03622924514774627
+          },
+          "kendall": {
+            "estimate": 0.21235546798566104,
+            "ci": [
+              0.1710722258958699,
+              0.2567606738772441
+            ],
+            "seeds_mean": 0.1848937466651749,
+            "seeds_std": 0.027856997082131813
+          }
+        }
+      },
+      "noise_medium": {
+        "mild": {
+          "spearman": {
+            "estimate": 0.08692920198888117,
+            "ci": [
+              0.02646549362050859,
+              0.15048562984591102
+            ],
+            "seeds_mean": 0.06330577793414333,
+            "seeds_std": 0.031419027814060425
+          },
+          "kendall": {
+            "estimate": 0.05823468047845944,
+            "ci": [
+              0.015418481718552274,
+              0.10464348121318737
+            ],
+            "seeds_mean": 0.04336956824379682,
+            "seeds_std": 0.02148563904527142
+          }
+        },
+        "medium": {
+          "spearman": {
+            "estimate": 0.09223437775340841,
+            "ci": [
+              0.0365041764506993,
+              0.15029248085370878
+            ],
+            "seeds_mean": 0.04587844929301458,
+            "seeds_std": 0.044113829038390846
+          },
+          "kendall": {
+            "estimate": 0.06346930575026341,
+            "ci": [
+              0.025467944742135675,
+              0.10430636396595189
+            ],
+            "seeds_mean": 0.03177810057420627,
+            "seeds_std": 0.031017695012131596
+          }
+        },
+        "severe": {
+          "spearman": {
+            "estimate": 0.09761274245984469,
+            "ci": [
+              0.03930574012798533,
+              0.15851253055987646
+            ],
+            "seeds_mean": 0.05124782602831923,
+            "seeds_std": 0.030685352841253573
+          },
+          "kendall": {
+            "estimate": 0.06929041437029461,
+            "ci": [
+              0.027824886201083473,
+              0.11263787086081764
+            ],
+            "seeds_mean": 0.03477568760647094,
+            "seeds_std": 0.022767947924731403
+          }
+        }
+      },
+      "proposed": {
+        "mild": {
+          "spearman": {
+            "estimate": 0.11234184699763342,
+            "ci": [
+              0.05019716616755877,
+              0.1754835356117655
+            ],
+            "seeds_mean": 0.11882605485109729,
+            "seeds_std": 0.013717176527090957
+          },
+          "kendall": {
+            "estimate": 0.07835236327275893,
+            "ci": [
+              0.03222797400994992,
+              0.12371038090921291
+            ],
+            "seeds_mean": 0.08304798036416025,
+            "seeds_std": 0.00980760986265424
+          }
+        },
+        "medium": {
+          "spearman": {
+            "estimate": 0.20083915340464015,
+            "ci": [
+              0.1443183614285129,
+              0.2612222594844355
+            ],
+            "seeds_mean": 0.19719909208582123,
+            "seeds_std": 0.011683836615120945
+          },
+          "kendall": {
+            "estimate": 0.1414271280492938,
+            "ci": [
+              0.10092716185721598,
+              0.18475032076396153
+            ],
+            "seeds_mean": 0.13728930546585427,
+            "seeds_std": 0.00760265200151168
+          }
+        },
+        "severe": {
+          "spearman": {
+            "estimate": 0.23529403290921627,
+            "ci": [
+              0.17849685351589284,
+              0.2942948466628287
+            ],
+            "seeds_mean": 0.21809034246018144,
+            "seeds_std": 0.02266557342873211
+          },
+          "kendall": {
+            "estimate": 0.1629227802916876,
+            "ci": [
+              0.12063663652435579,
+              0.20703617378147438
+            ],
+            "seeds_mean": 0.15217326682418178,
+            "seeds_std": 0.016381475960257456
+          }
+        }
+      },
+      "random": {
+        "mild": {
+          "spearman": {
+            "estimate": 0.1109303131504632,
+            "ci": [
+              0.05125958595608882,
+              0.16599388907186496
+            ],
+            "seeds_mean": 0.10915822912811213,
+            "seeds_std": 0.02555678441637246
+          },
+          "kendall": {
+            "estimate": 0.07530191068405954,
+            "ci": [
+              0.034492803489799724,
+              0.11485395603989215
+            ],
+            "seeds_mean": 0.07392756736817808,
+            "seeds_std": 0.01770230478589307
+          }
+        },
+        "medium": {
+          "spearman": {
+            "estimate": 0.18246907056230197,
+            "ci": [
+              0.12767472362124468,
+              0.23901823903855177
+            ],
+            "seeds_mean": 0.1736813003852659,
+            "seeds_std": 0.024082412738205234
+          },
+          "kendall": {
+            "estimate": 0.12773167952908657,
+            "ci": [
+              0.08766772362396526,
+              0.16948036254934257
+            ],
+            "seeds_mean": 0.12126097245364713,
+            "seeds_std": 0.018116054037697393
+          }
+        },
+        "severe": {
+          "spearman": {
+            "estimate": 0.24457763952207792,
+            "ci": [
+              0.19586371098578378,
+              0.30193656432924326
+            ],
+            "seeds_mean": 0.23108749963533345,
+            "seeds_std": 0.01840614980706495
+          },
+          "kendall": {
+            "estimate": 0.1730320681462936,
+            "ci": [
+              0.13740362620799493,
+              0.21446609910600398
+            ],
+            "seeds_mean": 0.16351713962036474,
+            "seeds_std": 0.014189938462232628
+          }
+        }
+      }
+    },
+    "g5_rule_with": {
+      "spearman": "FAIL",
+      "kendall": "FAIL"
+    },
+    "weight_vs_contribution_P23": {
+      "gating": {
+        "zero": {
+          "text": {
+            "spearman": {
+              "estimate": 0.324237173722758,
+              "ci": [
+                0.24350720401657058,
+                0.4109566576129028
+              ],
+              "seeds_mean": 0.30516128395951025,
+              "seeds_std": 0.1074684156123815
+            },
+            "kendall": {
+              "estimate": 0.2186516178214203,
+              "ci": [
+                0.16374573421852603,
+                0.27773151337653657
+              ],
+              "seeds_mean": 0.20750364830214396,
+              "seeds_std": 0.07289229241404033
+            }
+          },
+          "audio": {
+            "spearman": {
+              "estimate": 0.3443641261025299,
+              "ci": [
+                0.2543752711448469,
+                0.4292530366146012
+              ],
+              "seeds_mean": 0.3646644451885529,
+              "seeds_std": 0.11660510199232181
+            },
+            "kendall": {
+              "estimate": 0.23571621108400642,
+              "ci": [
+                0.17331009996644076,
+                0.29539190436868085
+              ],
+              "seeds_mean": 0.251754064423414,
+              "seeds_std": 0.08346927590952553
+            }
+          },
+          "visual": {
+            "spearman": {
+              "estimate": 0.1690907713038239,
+              "ci": [
+                0.08083380576956965,
+                0.2615184747812222
+              ],
+              "seeds_mean": 0.19587694959691457,
+              "seeds_std": 0.05663641973252136
+            },
+            "kendall": {
+              "estimate": 0.11496283040658821,
+              "ci": [
+                0.05539496186511376,
+                0.17518750380962905
+              ],
+              "seeds_mean": 0.13262487017302396,
+              "seeds_std": 0.03809031453573643
+            }
+          }
+        },
+        "mean": {
+          "text": {
+            "spearman": {
+              "estimate": 0.3471430150959119,
+              "ci": [
+                0.2645781443944765,
+                0.42907161901618895
+              ],
+              "seeds_mean": 0.3521596990394892,
+              "seeds_std": 0.08129554121144142
+            },
+            "kendall": {
+              "estimate": 0.23902432484715952,
+              "ci": [
+                0.18145827688593014,
+                0.2952297679761256
+              ],
+              "seeds_mean": 0.24087263447587964,
+              "seeds_std": 0.05488574368232787
+            }
+          },
+          "audio": {
+            "spearman": {
+              "estimate": 0.4278908668512277,
+              "ci": [
+                0.35194346522766623,
+                0.4934492573655534
+              ],
+              "seeds_mean": 0.4259624197392166,
+              "seeds_std": 0.036571638376832374
+            },
+            "kendall": {
+              "estimate": 0.2922780834737381,
+              "ci": [
+                0.23961042178414108,
+                0.34027693228385225
+              ],
+              "seeds_mean": 0.2925763054689482,
+              "seeds_std": 0.02534208427567452
+            }
+          },
+          "visual": {
+            "spearman": {
+              "estimate": 0.38102519873785906,
+              "ci": [
+                0.29813853158759024,
+                0.4597414827482484
+              ],
+              "seeds_mean": 0.3475651074679781,
+              "seeds_std": 0.08576122384272764
+            },
+            "kendall": {
+              "estimate": 0.26049379745243767,
+              "ci": [
+                0.20414082136905104,
+                0.31697334513199144
+              ],
+              "seeds_mean": 0.23423254033444624,
+              "seeds_std": 0.057423389003361136
+            }
+          }
+        },
+        "noise_medium": {
+          "text": {
+            "spearman": {
+              "estimate": 0.4195290325396798,
+              "ci": [
+                0.33550409787637325,
+                0.49600593225045747
+              ],
+              "seeds_mean": 0.30895925077411346,
+              "seeds_std": 0.07574584050636878
+            },
+            "kendall": {
+              "estimate": 0.2859892384227059,
+              "ci": [
+                0.2281435223415769,
+                0.3420342144837821
+              ],
+              "seeds_mean": 0.21127493656223706,
+              "seeds_std": 0.05154766982546954
+            }
+          },
+          "audio": {
+            "spearman": {
+              "estimate": 0.3827925558498873,
+              "ci": [
+                0.2952681119366884,
+                0.462623605585744
+              ],
+              "seeds_mean": 0.36413812313603167,
+              "seeds_std": 0.02698477744412154
+            },
+            "kendall": {
+              "estimate": 0.25846912928869414,
+              "ci": [
+                0.19820167061967134,
+                0.3140951883130463
+              ],
+              "seeds_mean": 0.24772623896742654,
+              "seeds_std": 0.019944097244229502
+            }
+          },
+          "visual": {
+            "spearman": {
+              "estimate": 0.34025421497408614,
+              "ci": [
+                0.26120279797176527,
+                0.4216520480292718
+              ],
+              "seeds_mean": 0.29134802497393825,
+              "seeds_std": 0.04715469942870039
+            },
+            "kendall": {
+              "estimate": 0.22658446579505692,
+              "ci": [
+                0.17334021051692194,
+                0.2840742827692555
+              ],
+              "seeds_mean": 0.19752797202607408,
+              "seeds_std": 0.03162571193081371
+            }
+          }
+        },
+        "proposed": {
+          "text": {
+            "spearman": {
+              "estimate": 0.29442030280458936,
+              "ci": [
+                0.21068456966477708,
+                0.3784637648662127
+              ],
+              "seeds_mean": 0.29790153281461484,
+              "seeds_std": 0.04150237956974256
+            },
+            "kendall": {
+              "estimate": 0.19975037954056088,
+              "ci": [
+                0.14142967631088837,
+                0.2592577643012232
+              ],
+              "seeds_mean": 0.20223323362927997,
+              "seeds_std": 0.030988632527377477
+            }
+          },
+          "audio": {
+            "spearman": {
+              "estimate": 0.412418262271746,
+              "ci": [
+                0.3346078873764707,
+                0.48407464694755054
+              ],
+              "seeds_mean": 0.41388092973766505,
+              "seeds_std": 0.03676913521357475
+            },
+            "kendall": {
+              "estimate": 0.278608092569057,
+              "ci": [
+                0.2239597275495573,
+                0.33129237750387913
+              ],
+              "seeds_mean": 0.2820791882075836,
+              "seeds_std": 0.025823391937634207
+            }
+          },
+          "visual": {
+            "spearman": {
+              "estimate": 0.33241045605407893,
+              "ci": [
+                0.250405220858272,
+                0.4134041721317104
+              ],
+              "seeds_mean": 0.33517190070573716,
+              "seeds_std": 0.049938817910738495
+            },
+            "kendall": {
+              "estimate": 0.22439714546900916,
+              "ci": [
+                0.16795681291652498,
+                0.28204195300307944
+              ],
+              "seeds_mean": 0.22610507906233504,
+              "seeds_std": 0.033426420200298144
+            }
+          }
+        }
+      },
+      "attention": {
+        "zero": {
+          "text": {
+            "spearman": {
+              "estimate": 0.31951266074111795,
+              "ci": [
+                0.2339490339258023,
+                0.39774688788005813
+              ],
+              "seeds_mean": 0.36552638878679333,
+              "seeds_std": 0.06618728587863767
+            },
+            "kendall": {
+              "estimate": 0.2167344578669144,
+              "ci": [
+                0.1586824606804718,
+                0.2704739502064923
+              ],
+              "seeds_mean": 0.25025550595836343,
+              "seeds_std": 0.048302904237775064
+            }
+          },
+          "audio": {
+            "spearman": {
+              "estimate": 0.23789803132577272,
+              "ci": [
+                0.1450495733081805,
+                0.32833607284121974
+              ],
+              "seeds_mean": 0.37883073439346077,
+              "seeds_std": 0.13441733979399573
+            },
+            "kendall": {
+              "estimate": 0.1603480330685854,
+              "ci": [
+                0.09748957850067638,
+                0.22175373397776119
+              ],
+              "seeds_mean": 0.2615332845471229,
+              "seeds_std": 0.09650857534087383
+            }
+          },
+          "visual": {
+            "spearman": {
+              "estimate": 0.22334439937235046,
+              "ci": [
+                0.13425251638491295,
+                0.3087630323275537
+              ],
+              "seeds_mean": 0.2793047860786018,
+              "seeds_std": 0.08841541685794212
+            },
+            "kendall": {
+              "estimate": 0.151128030072628,
+              "ci": [
+                0.09124592084118878,
+                0.2107981289919362
+              ],
+              "seeds_mean": 0.18927134345836488,
+              "seeds_std": 0.06087036961124407
+            }
+          }
+        },
+        "mean": {
+          "text": {
+            "spearman": {
+              "estimate": 0.3214126307869555,
+              "ci": [
+                0.23548020011574192,
+                0.4063106211927344
+              ],
+              "seeds_mean": 0.3853709351906619,
+              "seeds_std": 0.053314768208155866
+            },
+            "kendall": {
+              "estimate": 0.22219022913516578,
+              "ci": [
+                0.16147007442558028,
+                0.28224747150443674
+              ],
+              "seeds_mean": 0.2649813523578282,
+              "seeds_std": 0.0359555825088439
+            }
+          },
+          "audio": {
+            "spearman": {
+              "estimate": 0.2562398821697188,
+              "ci": [
+                0.1693050367209612,
+                0.34122412645445976
+              ],
+              "seeds_mean": 0.35768557752401015,
+              "seeds_std": 0.07624465969023005
+            },
+            "kendall": {
+              "estimate": 0.17642489166817718,
+              "ci": [
+                0.11653142296288059,
+                0.23435074216693977
+              ],
+              "seeds_mean": 0.24416920309241666,
+              "seeds_std": 0.05260140187764073
+            }
+          },
+          "visual": {
+            "spearman": {
+              "estimate": 0.2764616185803594,
+              "ci": [
+                0.19167774401451032,
+                0.3561127520563413
+              ],
+              "seeds_mean": 0.3325547514158931,
+              "seeds_std": 0.05404201667656642
+            },
+            "kendall": {
+              "estimate": 0.1889034472162598,
+              "ci": [
+                0.13066498289359713,
+                0.24657497585427593
+              ],
+              "seeds_mean": 0.22661017505926545,
+              "seeds_std": 0.037696251794056605
+            }
+          }
+        },
+        "noise_medium": {
+          "text": {
+            "spearman": {
+              "estimate": 0.365564901674832,
+              "ci": [
+                0.2776143755139597,
+                0.4491584509241797
+              ],
+              "seeds_mean": 0.3497347217671005,
+              "seeds_std": 0.0625581751150384
+            },
+            "kendall": {
+              "estimate": 0.24885551237330863,
+              "ci": [
+                0.18695286409833373,
+                0.30980791900621285
+              ],
+              "seeds_mean": 0.23989660436327917,
+              "seeds_std": 0.04334218196464098
+            }
+          },
+          "audio": {
+            "spearman": {
+              "estimate": 0.26716091552615606,
+              "ci": [
+                0.17415528789595297,
+                0.35149713658520415
+              ],
+              "seeds_mean": 0.31899279583091317,
+              "seeds_std": 0.054800691766793086
+            },
+            "kendall": {
+              "estimate": 0.18160222285259045,
+              "ci": [
+                0.1177255721859525,
+                0.24008273723623952
+              ],
+              "seeds_mean": 0.21677803561977932,
+              "seeds_std": 0.037978508077657375
+            }
+          },
+          "visual": {
+            "spearman": {
+              "estimate": 0.19395623179176155,
+              "ci": [
+                0.09856929435538124,
+                0.2833376080731893
+              ],
+              "seeds_mean": 0.28570338851404825,
+              "seeds_std": 0.06076183860987208
+            },
+            "kendall": {
+              "estimate": 0.12853017335802674,
+              "ci": [
+                0.06478073933833282,
+                0.19018147084085268
+              ],
+              "seeds_mean": 0.19515370213857422,
+              "seeds_std": 0.04465443605547379
+            }
+          }
+        },
+        "proposed": {
+          "text": {
+            "spearman": {
+              "estimate": 0.22637926752667845,
+              "ci": [
+                0.13787753184242166,
+                0.31794164369154915
+              ],
+              "seeds_mean": 0.2770899933215113,
+              "seeds_std": 0.05640386603423505
+            },
+            "kendall": {
+              "estimate": 0.15021811467244842,
+              "ci": [
+                0.09141127565647922,
+                0.21348997625187724
+              ],
+              "seeds_mean": 0.18740986139688154,
+              "seeds_std": 0.03985915390077759
+            }
+          },
+          "audio": {
+            "spearman": {
+              "estimate": 0.19887946857345926,
+              "ci": [
+                0.10072865521707626,
+                0.2888346535029024
+              ],
+              "seeds_mean": 0.23954271921468367,
+              "seeds_std": 0.0461419908310542
+            },
+            "kendall": {
+              "estimate": 0.13513100499108477,
+              "ci": [
+                0.06908648008849652,
+                0.1974092800838938
+              ],
+              "seeds_mean": 0.16269040873541252,
+              "seeds_std": 0.032563814256930945
+            }
+          },
+          "visual": {
+            "spearman": {
+              "estimate": 0.21686273306901727,
+              "ci": [
+                0.12274113193566957,
+                0.30398936727492426
+              ],
+              "seeds_mean": 0.2982680511935859,
+              "seeds_std": 0.061340101794543335
+            },
+            "kendall": {
+              "estimate": 0.1442915032384739,
+              "ci": [
+                0.0827607019272825,
+                0.203056078047685
+              ],
+              "seeds_mean": 0.20108259157762287,
+              "seeds_std": 0.04285240068740734
+            }
+          }
+        }
+      }
+    }
+  },
+  "performance": [
+    {
+      "prompt": "P05",
+      "model": "Text only",
+      "seeds": 5,
+      "seed_list": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "run_dir": "logs/p05_text_baseline/train_20261005T161004Z_seed0",
+      "mae": {
+        "mean": 0.4495698698729081,
+        "std": 0.005226394798711716
+      },
+      "pearson": {
+        "mean": 0.5732465470460406,
+        "std": 0.011309673208974413
+      },
+      "acc2": {
+        "mean": 0.7536105032822757,
+        "std": 0.006491202176889008
+      },
+      "f1": {
+        "mean": 0.756218370385735,
+        "std": 0.007105146401481505
+      }
+    },
+    {
+      "prompt": "P06",
+      "model": "Audio only",
+      "seeds": 5,
+      "seed_list": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "run_dir": "logs/p06_audio_baseline/train_20261005T161620Z_seed0",
+      "mae": {
+        "mean": 0.556857533147253,
+        "std": 0.0029686108231757233
+      },
+      "pearson": {
+        "mean": 0.18362809646900122,
+        "std": 0.016820645678936062
+      },
+      "acc2": {
+        "mean": 0.6446389496717725,
+        "std": 0.009613077740257697
+      },
+      "f1": {
+        "mean": 0.6077856194356456,
+        "std": 0.012285467394759074
+      }
+    },
+    {
+      "prompt": "P07",
+      "model": "Visual only",
+      "seeds": 5,
+      "seed_list": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "run_dir": "logs/p07_visual_baseline/train_20261005T162456Z_seed0",
+      "mae": {
+        "mean": 0.5094091666479242,
+        "std": 0.003840176895423498
+      },
+      "pearson": {
+        "mean": 0.4678055357785416,
+        "std": 0.005798808847655439
+      },
+      "acc2": {
+        "mean": 0.7592997811816191,
+        "std": 0.010607614567650593
+      },
+      "f1": {
+        "mean": 0.7519927047158175,
+        "std": 0.012704585061589915
+      }
+    },
+    {
+      "prompt": "P08",
+      "model": "T+A+V concatenation (frozen baseline, P09)",
+      "seeds": 5,
+      "seed_list": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "run_dir": "logs/p08_multimodal_concat_baseline/train_20261005T163220Z_seed0",
+      "mae": {
+        "mean": 0.398607430388617,
+        "std": 0.004180541659994
+      },
+      "pearson": {
+        "mean": 0.6681713680603558,
+        "std": 0.00778108476803987
+      },
+      "acc2": {
+        "mean": 0.8039387308533916,
+        "std": 0.011945158918123557
+      },
+      "f1": {
+        "mean": 0.8049704875876686,
+        "std": 0.011750910875473353
+      }
+    },
+    {
+      "prompt": "P21",
+      "model": "Gating model",
+      "seeds": 5,
+      "seed_list": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "run_dir": "logs/p21_gating_model/gating_20261103T185543Z_seed0",
+      "mae": {
+        "mean": 0.41344133739805977,
+        "std": 0.00850335541417321
+      },
+      "pearson": {
+        "mean": 0.6409296430174309,
+        "std": 0.014478246132453427
+      },
+      "acc2": {
+        "mean": 0.7947483588621445,
+        "std": 0.00946247190828868
+      },
+      "f1": {
+        "mean": 0.79893158954618,
+        "std": 0.00905091114686177
+      }
+    },
+    {
+      "prompt": "P22",
+      "model": "Attention model",
+      "seeds": 5,
+      "seed_list": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "run_dir": "logs/p22_attention_model/attention_20261103T191327Z_seed0",
+      "mae": {
+        "mean": 0.40815975711043084,
+        "std": 0.005068832821704113
+      },
+      "pearson": {
+        "mean": 0.6500985874620753,
+        "std": 0.009442229361021919
+      },
+      "acc2": {
+        "mean": 0.7899343544857768,
+        "std": 0.009283677652339797
+      },
+      "f1": {
+        "mean": 0.794468419162148,
+        "std": 0.008666622825085598
+      }
+    }
+  ],
+  "performance_check_max_abs": 0.0,
+  "audit": [
+    {
+      "prompt": "P05",
+      "record": "results/p05_text_baseline/results.json",
+      "run_dir": "logs/p05_text_baseline/train_20261005T161004Z_seed0",
+      "resamples": 1000,
+      "ci_level": 0.95,
+      "ci_type": "percentile",
+      "bootstrap_rng": "derive_seed(0, 'bootstrap', 'P05') (baseline_training.py)",
+      "paired": "n/a: no between-condition comparison",
+      "seeds": 5,
+      "meets_1000": true,
+      "meets_5_seeds": true
+    },
+    {
+      "prompt": "P06",
+      "record": "results/p06_audio_baseline/results.json",
+      "run_dir": "logs/p06_audio_baseline/train_20261005T161620Z_seed0",
+      "resamples": 1000,
+      "ci_level": 0.95,
+      "ci_type": "percentile",
+      "bootstrap_rng": "derive_seed(0, 'bootstrap', 'P06') (baseline_training.py)",
+      "paired": "n/a: no between-condition comparison",
+      "seeds": 5,
+      "meets_1000": true,
+      "meets_5_seeds": true
+    },
+    {
+      "prompt": "P07",
+      "record": "results/p07_visual_baseline/results.json",
+      "run_dir": "logs/p07_visual_baseline/train_20261005T162456Z_seed0",
+      "resamples": 1000,
+      "ci_level": 0.95,
+      "ci_type": "percentile",
+      "bootstrap_rng": "derive_seed(0, 'bootstrap', 'P07') (baseline_training.py)",
+      "paired": "n/a: no between-condition comparison",
+      "seeds": 5,
+      "meets_1000": true,
+      "meets_5_seeds": true
+    },
+    {
+      "prompt": "P08",
+      "record": "results/p08_multimodal_concat_baseline/results.json",
+      "run_dir": "logs/p08_multimodal_concat_baseline/train_20261005T163220Z_seed0",
+      "resamples": 1000,
+      "ci_level": 0.95,
+      "ci_type": "percentile",
+      "bootstrap_rng": "derive_seed(0, 'bootstrap', 'P08') (baseline_training.py)",
+      "paired": "n/a: no between-condition comparison",
+      "seeds": 5,
+      "meets_1000": true,
+      "meets_5_seeds": true
+    },
+    {
+      "prompt": "P10",
+      "record": "results/p10_zero_masking/results.json",
+      "run_dir": "logs/p10_zero_masking/zero_20261005T164727Z_seed0",
+      "resamples": 1000,
+      "ci_level": 0.95,
+      "ci_type": "percentile",
+      "bootstrap_rng": "derive_seed(0, 'bootstrap', 'P10') (conventional_runner.py)",
+      "paired": "within-row change (intervened − original)",
+      "seeds": 5,
+      "meets_1000": true,
+      "meets_5_seeds": true
+    },
+    {
+      "prompt": "P11",
+      "record": "results/p11_mean_replacement/results.json",
+      "run_dir": "logs/p11_mean_replacement/mean_20261005T165010Z_seed0",
+      "resamples": 1000,
+      "ci_level": 0.95,
+      "ci_type": "percentile",
+      "bootstrap_rng": "derive_seed(0, 'bootstrap', 'P11') (conventional_runner.py)",
+      "paired": "within-row change (intervened − original)",
+      "seeds": 5,
+      "meets_1000": true,
+      "meets_5_seeds": true
+    },
+    {
+      "prompt": "P12",
+      "record": "results/p12_noise_intervention/results.json",
+      "run_dir": "logs/p12_noise_intervention/noise_20261005T165233Z_seed0",
+      "resamples": 1000,
+      "ci_level": 0.95,
+      "ci_type": "percentile",
+      "bootstrap_rng": "derive_seed(0, 'bootstrap', 'P12') (conventional_runner.py)",
+      "paired": "within-row change (intervened − original)",
+      "seeds": 5,
+      "meets_1000": true,
+      "meets_5_seeds": true
+    },
+    {
+      "prompt": "P13",
+      "record": "results/p13_distribution_shift/shift.json",
+      "run_dir": "logs/p13_distribution_shift/shift_20261005T165909Z_seed0",
+      "resamples": 1000,
+      "ci_level": 0.95,
+      "ci_type": "percentile",
+      "bootstrap_rng": "derive_seed(0, 'bootstrap', 'P13') (p13_distribution_shift.py)",
+      "paired": "yes: one resample matrix for every condition",
+      "seeds": null,
+      "meets_1000": true,
+      "meets_5_seeds": null
+    },
+    {
+      "prompt": "P16",
+      "record": "results/p16_compare_distribution_shift/shift.json",
+      "run_dir": "logs/p16_compare_distribution_shift/shift_20261102T073702Z_seed0",
+      "resamples": 1000,
+      "ci_level": 0.95,
+      "ci_type": "percentile",
+      "bootstrap_rng": "derive_seed(0, 'bootstrap', 'P16')",
+      "paired": "yes: one resample matrix for every condition",
+      "seeds": null,
+      "meets_1000": true,
+      "meets_5_seeds": null
+    },
+    {
+      "prompt": "P17",
+      "record": "results/p17_semantic_minimality/semantic.json",
+      "run_dir": "logs/p17_semantic_minimality/semantic_20261103T164056Z_seed0",
+      "resamples": 1000,
+      "ci_level": 0.95,
+      "ci_type": "percentile",
+      "bootstrap_rng": "derive_seed(0, 'bootstrap', 'P17')",
+      "paired": "yes: one resample matrix for every quantity and target",
+      "seeds": null,
+      "meets_1000": true,
+      "meets_5_seeds": null
+    },
+    {
+      "prompt": "P18",
+      "record": "results/p18_cross_modal_leakage/leakage.json",
+      "run_dir": "logs/p18_cross_modal_leakage/leakage_20261103T174205Z_seed0",
+      "resamples": 1000,
+      "ci_level": 0.95,
+      "ci_type": "percentile",
+      "bootstrap_rng": "derive_seed(0, 'bootstrap', 'P18')",
+      "paired": "yes: one resample matrix for every quantity and condition",
+      "seeds": null,
+      "meets_1000": true,
+      "meets_5_seeds": null
+    },
+    {
+      "prompt": "P19",
+      "record": "results/p19_compute_cmc/cmc.json",
+      "run_dir": "logs/p19_compute_cmc/cmc_20261103T181215Z_seed0",
+      "resamples": 1000,
+      "ci_level": 0.95,
+      "ci_type": "percentile",
+      "bootstrap_rng": "derive_seed(0, 'bootstrap', 'P19')",
+      "paired": "yes: one resample matrix for every condition",
+      "seeds": 5,
+      "meets_1000": true,
+      "meets_5_seeds": true
+    },
+    {
+      "prompt": "P20",
+      "record": "results/p20_attribution_stability/stability.json",
+      "run_dir": "logs/p20_attribution_stability/stability_20261103T183740Z_seed0",
+      "resamples": 1000,
+      "ci_level": 0.95,
+      "ci_type": "percentile",
+      "bootstrap_rng": "derive_seed(0, 'bootstrap', 'P20')",
+      "paired": "yes: one resample matrix for every condition",
+      "seeds": 5,
+      "meets_1000": true,
+      "meets_5_seeds": true
+    },
+    {
+      "prompt": "P21",
+      "record": "results/p21_gating_model/results.json",
+      "run_dir": "logs/p21_gating_model/gating_20261103T185543Z_seed0",
+      "resamples": 1000,
+      "ci_level": 0.95,
+      "ci_type": "percentile",
+      "bootstrap_rng": "derive_seed(0, 'bootstrap', 'P21') (p21_gating_model.py)",
+      "paired": "n/a: no between-condition comparison",
+      "seeds": 5,
+      "meets_1000": true,
+      "meets_5_seeds": true
+    },
+    {
+      "prompt": "P22",
+      "record": "results/p22_attention_model/results.json",
+      "run_dir": "logs/p22_attention_model/attention_20261103T191327Z_seed0",
+      "resamples": 1000,
+      "ci_level": 0.95,
+      "ci_type": "percentile",
+      "bootstrap_rng": "derive_seed(0, 'bootstrap', 'P22') (p22_attention_model.py)",
+      "paired": "n/a: no between-condition comparison",
+      "seeds": 5,
+      "meets_1000": true,
+      "meets_5_seeds": true
+    },
+    {
+      "prompt": "P23",
+      "record": "results/p23_weight_contribution_gap/wcg.json",
+      "run_dir": "logs/p23_weight_contribution_gap/wcg_20261104T062125Z_seed0",
+      "resamples": 1000,
+      "ci_level": 0.95,
+      "ci_type": "percentile",
+      "bootstrap_rng": "derive_seed(0, 'bootstrap', 'P23')",
+      "paired": "yes: one resample matrix for every intervention and model",
+      "seeds": 5,
+      "meets_1000": true,
+      "meets_5_seeds": true
+    },
+    {
+      "prompt": "P24",
+      "record": "results/p24_controlled_corruption/degradation.json",
+      "run_dir": "logs/p24_controlled_corruption/corruption_20261104T064844Z_seed0",
+      "resamples": 1000,
+      "ci_level": 0.95,
+      "ci_type": "percentile",
+      "bootstrap_rng": "derive_seed(0, 'bootstrap', 'P24', split)",
+      "paired": "within-row change (corrupted − original)",
+      "seeds": 5,
+      "meets_1000": true,
+      "meets_5_seeds": true
+    },
+    {
+      "prompt": "P25",
+      "record": "results/p25_cmc_vs_corruption/behavioral.json",
+      "run_dir": "logs/p25_cmc_vs_corruption/behavioral_20261104T071355Z_seed0",
+      "resamples": 1000,
+      "ci_level": 0.95,
+      "ci_type": "percentile",
+      "bootstrap_rng": "derive_seed(0, 'bootstrap', 'P25')",
+      "paired": "yes: one cluster-bootstrap matrix for every intervention and severity",
+      "seeds": 5,
+      "meets_1000": true,
+      "meets_5_seeds": true
+    }
+  ],
+  "figure": "figures/p27_statistical_analysis/statistical_tests_main.png"
+}
