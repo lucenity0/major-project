@@ -1,0 +1,22 @@
+2026-11-04T06:19:45Z INFO run wcg_20261104T061945Z_seed0 started: seed 0, device cuda, config sha256 34e11d783a0c, commit ef92b32aef93
+2026-11-04T06:19:46Z INFO P23: 457 test rows; gating/attention x 5 seed models (primary 0); 7 conditions x 3 modalities
+2026-11-04T06:20:04Z INFO gating: per-row comparisons done
+2026-11-04T06:20:18Z INFO attention: per-row comparisons done
+2026-11-04T06:20:31Z INFO gating: sample-level correlations done
+2026-11-04T06:20:52Z INFO attention: sample-level correlations done
+2026-11-04T06:20:52Z INFO gating    zero          WCG 0.1926 [0.1834, 0.2012] (uniform 0.1953, unpaired 0.2173) | rho 0.189 | tau 0.181 | PA 0.584 (unpaired 0.502) | excluded {'wcg': 0, 'ranking': 0}
+2026-11-04T06:20:52Z INFO gating    mean          WCG 0.2098 [0.2008, 0.2188] (uniform 0.2264, unpaired 0.2444) | rho 0.252 | tau 0.224 | PA 0.602 (unpaired 0.499) | excluded {'wcg': 0, 'ranking': 0}
+2026-11-04T06:20:52Z INFO gating    noise_mild    WCG 0.1895 [0.1796, 0.1986] (uniform 0.2039, unpaired 0.2257) | rho 0.244 | tau 0.230 | PA 0.608 (unpaired 0.500) | excluded {'wcg': 28, 'ranking': 28}
+2026-11-04T06:20:52Z INFO gating    noise_medium  WCG 0.1969 [0.1875, 0.2070] (uniform 0.2117, unpaired 0.2333) | rho 0.282 | tau 0.252 | PA 0.613 (unpaired 0.496) | excluded {'wcg': 12, 'ranking': 13}
+2026-11-04T06:20:52Z INFO gating    noise_severe  WCG 0.1974 [0.1877, 0.2083] (uniform 0.2071, unpaired 0.2297) | rho 0.169 | tau 0.148 | PA 0.562 (unpaired 0.495) | excluded {'wcg': 8, 'ranking': 8}
+2026-11-04T06:20:52Z INFO gating    proposed      WCG 0.2313 [0.2223, 0.2404] (uniform 0.2454, unpaired 0.2584) | rho 0.179 | tau 0.156 | PA 0.570 (unpaired 0.503) | excluded {'wcg': 0, 'ranking': 0}
+2026-11-04T06:20:52Z INFO gating    random        WCG 0.2200 [0.2106, 0.2298] (uniform 0.2319, unpaired 0.2480) | rho 0.212 | tau 0.194 | PA 0.589 (unpaired 0.500) | excluded {'wcg': 1, 'ranking': 1}
+2026-11-04T06:20:53Z INFO attention zero          WCG 0.1978 [0.1896, 0.2059] (uniform 0.2153, unpaired 0.2092) | rho 0.281 | tau 0.258 | PA 0.621 (unpaired 0.565) | excluded {'wcg': 0, 'ranking': 0}
+2026-11-04T06:20:53Z INFO attention mean          WCG 0.2082 [0.1996, 0.2161] (uniform 0.2331, unpaired 0.2214) | rho 0.351 | tau 0.309 | PA 0.651 (unpaired 0.599) | excluded {'wcg': 0, 'ranking': 0}
+2026-11-04T06:20:53Z INFO attention noise_mild    WCG 0.1872 [0.1792, 0.1952] (uniform 0.2084, unpaired 0.2053) | rho 0.294 | tau 0.265 | PA 0.630 (unpaired 0.563) | excluded {'wcg': 16, 'ranking': 16}
+2026-11-04T06:20:53Z INFO attention noise_medium  WCG 0.1857 [0.1772, 0.1945] (uniform 0.2044, unpaired 0.2016) | rho 0.315 | tau 0.279 | PA 0.633 (unpaired 0.556) | excluded {'wcg': 6, 'ranking': 7}
+2026-11-04T06:20:53Z INFO attention noise_severe  WCG 0.1824 [0.1742, 0.1917] (uniform 0.2028, unpaired 0.1998) | rho 0.312 | tau 0.292 | PA 0.640 (unpaired 0.558) | excluded {'wcg': 1, 'ranking': 2}
+2026-11-04T06:20:53Z INFO attention proposed      WCG 0.2253 [0.2172, 0.2339] (uniform 0.2468, unpaired 0.2328) | rho 0.335 | tau 0.309 | PA 0.651 (unpaired 0.613) | excluded {'wcg': 0, 'ranking': 0}
+2026-11-04T06:20:53Z INFO attention random        WCG 0.2190 [0.2112, 0.2275] (uniform 0.2392, unpaired 0.2283) | rho 0.291 | tau 0.271 | PA 0.632 (unpaired 0.595) | excluded {'wcg': 3, 'ranking': 3}
+2026-11-04T06:20:53Z INFO checks: P19 inputs 5.00e-08, weights {'gating': {'prediction_max_abs': 4.99328612901806e-08, 'weights_max_abs': 4.999008179629172e-08, 'weight_sum_max_abs_dev': 1.1920928955078125e-07}, 'attention': {'prediction_max_abs': 4.9995613093933855e-08, 'weights_max_abs': 4.9995803830249486e-08, 'weight_sum_max_abs_dev': 1.1920928955078125e-07}}, rounding 5.00e-08
+2026-11-04T06:20:56Z INFO run wcg_20261104T061945Z_seed0 completed after 70.9 s
