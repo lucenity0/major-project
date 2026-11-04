@@ -1,0 +1,10 @@
+2026-11-04T08:04:13Z INFO run integrated_20261104T080413Z_seed0 started: seed 0, device cuda, config sha256 34e11d783a0c, commit b34e4b325a20 (uncommitted changes)
+2026-11-04T08:04:13Z INFO P16 shift.json, shift_table.csv, paired_differences.csv: run shift_20261102T073702Z_seed0, commit f93418ae, G1 PASS
+2026-11-04T08:04:13Z INFO P17 semantic.json, semantic_table.csv, g2_conditions.csv: run semantic_20261103T164056Z_seed0, commit b685b750, G2 PASS
+2026-11-04T08:04:13Z INFO P18 leakage.json, leakage_table.csv, paired_differences.csv: run leakage_20261103T174205Z_seed0, commit b3037718, G3 FAIL
+2026-11-04T08:04:13Z INFO P20 stability.json, stability_table.csv, sample_reproducibility.csv: run stability_20261103T183740Z_seed0, commit 32d75120, G4 PASS
+2026-11-04T08:04:13Z INFO P25 behavioral.json, behavioral_table.csv, differences.csv: run behavioral_20261104T071355Z_seed0, commit 7f90ad76, G5 FAIL
+2026-11-04T08:04:13Z INFO 60 rows built; checks {'csv_vs_json_max_abs': 9.71445146547012e-17, 'compared_values': 94, 'tolerance': 1e-12, 'undefined_table_cells': ['drift/mean', 'drift/noise_medium', 'drift/zero', 'target_change/mean', 'target_change/noise_medium', 'target_change/zero']}
+2026-11-04T08:04:14Z INFO main: 19 table rows, 20 secondary rows -> results/p26_integrated_quality_table, figure figures/p26_integrated_quality_table/integrated_quality_main.png
+2026-11-04T08:04:15Z INFO all_rq: 37 table rows, 23 secondary rows -> results/p26_integrated_quality_table/all_rq, figure figures/p26_integrated_quality_table/integrated_quality_all_rq.png
+2026-11-04T08:04:15Z INFO run integrated_20261104T080413Z_seed0 completed after 2.4 s
