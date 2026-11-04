@@ -1,0 +1,33 @@
+2026-11-04T06:48:45Z INFO run corruption_20261104T064844Z_seed0 started: seed 0, device cuda, config sha256 34e11d783a0c, commit 883b319e62f4
+2026-11-04T06:48:48Z INFO P24: 455 validation + 457 test rows, 5 frozen models (primary seed 0), 3 modalities x 3 severities
+2026-11-04T06:49:39Z INFO corrupted 200 / 912 rows (43 s)
+2026-11-04T06:50:22Z INFO corrupted 400 / 912 rows (87 s)
+2026-11-04T06:51:04Z INFO corrupted 600 / 912 rows (129 s)
+2026-11-04T06:51:49Z INFO corrupted 800 / 912 rows (173 s)
+2026-11-04T06:52:12Z INFO C1 text re-encoding max |difference| 1.24e-05 (tolerance 1e-04); C2 audio/visual pooling exact; C4 nested
+2026-11-04T06:52:14Z INFO valid text/mild      CS +0.0394 [+0.0199, +0.0579] | shift 0.1856 | disp 0.677 | +0.56/-0.39/0 0.05 | removed 0.261 | k0 0 unchanged 0 | 5 seeds +0.0372 +/- 0.0046
+2026-11-04T06:52:14Z INFO valid text/medium    CS +0.0710 [+0.0455, +0.0961] | shift 0.2846 | disp 1.069 | +0.60/-0.37/0 0.02 | removed 0.520 | k0 0 unchanged 0 | 5 seeds +0.0672 +/- 0.0056
+2026-11-04T06:52:14Z INFO valid text/severe    CS +0.1112 [+0.0744, +0.1485] | shift 0.3906 | disp 1.561 | +0.59/-0.39/0 0.02 | removed 0.760 | k0 0 unchanged 0 | 5 seeds +0.1183 +/- 0.0057
+2026-11-04T06:52:14Z INFO valid audio/mild     CS +0.0011 [-0.0002, +0.0025] | shift 0.0120 | disp 0.239 | +0.47/-0.45/0 0.08 | removed 0.251 | k0 0 unchanged 0 | 5 seeds +0.0005 +/- 0.0008
+2026-11-04T06:52:14Z INFO valid audio/medium   CS +0.0013 [-0.0012, +0.0037] | shift 0.0212 | disp 0.423 | +0.50/-0.42/0 0.08 | removed 0.502 | k0 0 unchanged 0 | 5 seeds +0.0001 +/- 0.0012
+2026-11-04T06:52:14Z INFO valid audio/severe   CS +0.0040 [-0.0002, +0.0080] | shift 0.0344 | disp 0.690 | +0.49/-0.43/0 0.08 | removed 0.751 | k0 0 unchanged 0 | 5 seeds +0.0018 +/- 0.0019
+2026-11-04T06:52:14Z INFO valid visual/mild    CS -0.0028 [-0.0071, +0.0015] | shift 0.0323 | disp 0.151 | +0.44/-0.46/0 0.09 | removed 0.258 | k0 0 unchanged 11 | 5 seeds -0.0016 +/- 0.0009
+2026-11-04T06:52:14Z INFO valid visual/medium  CS -0.0043 [-0.0123, +0.0033] | shift 0.0599 | disp 0.295 | +0.44/-0.47/0 0.10 | removed 0.514 | k0 0 unchanged 11 | 5 seeds -0.0020 +/- 0.0035
+2026-11-04T06:52:14Z INFO valid visual/severe  CS -0.0044 [-0.0171, +0.0084] | shift 0.1028 | disp 0.500 | +0.47/-0.44/0 0.09 | removed 0.755 | k0 0 unchanged 11 | 5 seeds +0.0001 +/- 0.0079
+2026-11-04T06:52:14Z INFO valid text   medium-mild +0.0316 [+0.0081, +0.0539] higher | severe-medium +0.0402 [+0.0068, +0.0749] higher
+2026-11-04T06:52:14Z INFO valid audio  medium-mild +0.0002 [-0.0016, +0.0019] not significant | severe-medium +0.0027 [-0.0004, +0.0059] not significant
+2026-11-04T06:52:14Z INFO valid visual medium-mild -0.0015 [-0.0066, +0.0035] not significant | severe-medium -0.0001 [-0.0081, +0.0082] not significant
+2026-11-04T06:52:15Z INFO test  text/mild      CS +0.0354 [+0.0158, +0.0551] | shift 0.1859 | disp 0.673 | +0.52/-0.42/0 0.06 | removed 0.260 | k0 2 unchanged 2 | 5 seeds +0.0353 +/- 0.0080
+2026-11-04T06:52:15Z INFO test  text/medium    CS +0.0653 [+0.0335, +0.0935] | shift 0.2910 | disp 1.047 | +0.57/-0.40/0 0.04 | removed 0.517 | k0 2 unchanged 2 | 5 seeds +0.0706 +/- 0.0134
+2026-11-04T06:52:15Z INFO test  text/severe    CS +0.1382 [+0.1019, +0.1756] | shift 0.3825 | disp 1.539 | +0.61/-0.37/0 0.02 | removed 0.757 | k0 2 unchanged 2 | 5 seeds +0.1312 +/- 0.0137
+2026-11-04T06:52:15Z INFO test  audio/mild     CS -0.0004 [-0.0017, +0.0011] | shift 0.0121 | disp 0.226 | +0.46/-0.46/0 0.08 | removed 0.251 | k0 0 unchanged 0 | 5 seeds -0.0006 +/- 0.0003
+2026-11-04T06:52:15Z INFO test  audio/medium   CS +0.0006 [-0.0018, +0.0030] | shift 0.0209 | disp 0.416 | +0.51/-0.42/0 0.07 | removed 0.502 | k0 0 unchanged 0 | 5 seeds +0.0000 +/- 0.0004
+2026-11-04T06:52:15Z INFO test  audio/severe   CS +0.0052 [+0.0015, +0.0091] | shift 0.0350 | disp 0.680 | +0.52/-0.41/0 0.07 | removed 0.751 | k0 0 unchanged 0 | 5 seeds +0.0041 +/- 0.0018
+2026-11-04T06:52:15Z INFO test  visual/mild    CS +0.0032 [-0.0005, +0.0069] | shift 0.0299 | disp 0.141 | +0.47/-0.44/0 0.09 | removed 0.257 | k0 0 unchanged 3 | 5 seeds +0.0020 +/- 0.0008
+2026-11-04T06:52:15Z INFO test  visual/medium  CS +0.0061 [-0.0008, +0.0127] | shift 0.0593 | disp 0.282 | +0.49/-0.42/0 0.08 | removed 0.515 | k0 0 unchanged 3 | 5 seeds +0.0026 +/- 0.0033
+2026-11-04T06:52:15Z INFO test  visual/severe  CS +0.0063 [-0.0046, +0.0164] | shift 0.0918 | disp 0.466 | +0.46/-0.47/0 0.07 | removed 0.756 | k0 0 unchanged 3 | 5 seeds +0.0066 +/- 0.0067
+2026-11-04T06:52:15Z INFO test  text   medium-mild +0.0298 [+0.0052, +0.0538] higher | severe-medium +0.0729 [+0.0427, +0.1033] higher
+2026-11-04T06:52:15Z INFO test  audio  medium-mild +0.0010 [-0.0008, +0.0028] not significant | severe-medium +0.0046 [+0.0020, +0.0074] higher
+2026-11-04T06:52:15Z INFO test  visual medium-mild +0.0029 [-0.0019, +0.0079] not significant | severe-medium +0.0002 [-0.0066, +0.0074] not significant
+2026-11-04T06:52:15Z INFO checks: C1 text 1.24e-05, C3 P09 reference 5.00e-08, stored rounding 5.00e-08
+2026-11-04T06:52:17Z INFO run corruption_20261104T064844Z_seed0 completed after 212.1 s
