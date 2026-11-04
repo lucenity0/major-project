@@ -145,6 +145,18 @@ Recorded on #16 by @lucenity0. Where they differ from earlier instructions, thes
      `paper/rq_summaries/RQn.md`. It contains: the question and hypothesis, the answer in plain words, the
      key evidence table with CIs, the gate outcome(s), and the caveats.
 6. **The order is unchanged:** P16 → P30, one prompt per session, on Saanvi's laptop.
+7. **G5 FAIL (P25) is recorded, and the RQ4 claim is narrowed.** This is a team decision by @lucenity0 on #26,
+   2026-11-04: the supervisor asked for the complete end result. There is no redesign and no v2 intervention (SR3).
+   - G5 stays FAIL, and H4 is reported as **not supported**.
+   - P26–P30 run on the unchanged P14 intervention.
+   - Main-paper claim, in these terms: replacing a modality with a real training sample, instead of zeros, the mean or
+     noise, keeps the representation close to the natural distribution (G1) and gives more seed-stable modality
+     rankings (G4). However, the targeted counterfactual selection is not distinguishable from a random training
+     replacement, and its contribution estimates do not track controlled-corruption sensitivity better than mean
+     replacement (G5).
+   - Always state the G5 caveat: audio and visual occlusion barely change the error (P24), so the CMC–sensitivity
+     relationship rests mostly on text.
+   - G6 (P28) and every stopping rule still take the BLOCKED path.
 
 ## Experiment log format (`paper/experiment_log/PNN.md`)
 
