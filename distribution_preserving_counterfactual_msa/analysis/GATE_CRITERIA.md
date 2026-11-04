@@ -405,3 +405,74 @@ G4 blocks. Supervisor decision 3 (#16) exempts only G2 and G3, so FAIL or NEEDS-
 - proposed − random
 - the per-seed-pair spread, the per-modality-pair agreement and the population-ranking reference
 - cross-intervention agreement, set-level rankings and sample-level reproducibility (STABILITY_SPEC §5–§7)
+
+---
+
+## G5 (P25): does CMC relate to corruption sensitivity? Pre-registered in P24
+
+Written on 2026-11-04 at the start of P24, together with `corruption/CORRUPTION_SPEC.md`. At that time no corrupted
+representation, corrupted prediction or corruption sensitivity had been computed, and no relationship between CMC and
+corruption sensitivity existed. What was already known is listed in CORRUPTION_SPEC §0: P19's mean CMCs, P20's seed
+stability and P23's weight–contribution gaps.
+
+- **Question** (problem statement §10, Gate 5): "Does CMC relate to corruption sensitivity?" If not satisfied:
+  "Reconsider contribution validity." It is tested as **H4**: the proposed counterfactual contribution has a stronger
+  relationship with controlled modality corruption sensitivity (RQ4). The comparators are the same three
+  conventional interventions as in G1 and G4.
+- **Inputs, per test row x and target modality m:**
+  - CMC_m(x; I) for I ∈ {zero, mean, noise-medium, proposed}, from P19's predictions through `analysis.cmc.load`
+  - CS_m(x; s) = L(y, ŷ_corr,m) − L(y, ŷ) for s ∈ {mild, medium, severe}, from P24's predictions through
+    `analysis/sensitivity.py` (CORRUPTION_SPEC §4)
+  - both on the same 457 test rows, with the same frozen model (primary, seed 0) and the same loss L. Signed values,
+    as defined: no absolute value and no normalization.
+- **Primary statistic:** ρ(I, s), the Spearman rank correlation between CMC and CS over the **1,371 (test row,
+  modality) pairs** (457 rows × 3 modalities pooled), which is the prompt's "across samples/modalities". Ties get
+  average ranks (Pearson correlation of the average ranks, as `scipy.stats.spearmanr`).
+- **Secondary statistic:** ρ_m(I, s), the same correlation over the 457 rows of one modality m.
+- **Bootstrap:** 1,000 resamples of the 457 test rows from `derive_seed(0, "bootstrap", "P25")`.
+  - A resampled row brings all three of its (row, modality) pairs (cluster bootstrap by row), because the three pairs
+    of a row come from the same sample.
+  - The same resamples are used for every intervention, severity and statistic, so every difference is paired.
+  - 95% percentile intervals. A resample in which a correlation is undefined (one input constant) is left out of that
+    statistic's interval, and the number left out is reported.
+- **Comparisons:** Δ(I, s) = ρ(proposed, s) − ρ(I, s) for I ∈ {zero, mean, noise-medium}, and Δ_m(I, s) likewise for
+  ρ_m. "Significantly > 0 / < 0" means the 95% CI lies entirely above / below 0.
+
+### Outcome
+
+- **PASS:** at every severity s ∈ {mild, medium, severe},
+  - **(a)** the 95% CI of ρ(proposed, s) lies entirely above 0, and
+  - **(b)** all three Δ(I, s) are significantly > 0,
+
+  **and (c)**, the secondary guard: at the medium severity, no within-modality Δ_m(I, medium) is significantly < 0
+  (3 modalities × 3 interventions = 9 differences).
+- **FAIL:** at any severity, the 95% CI of ρ(proposed, s) does not lie entirely above 0 (the proposed CMC is not shown
+  to relate to corruption sensitivity), **or** any Δ(I, s) is significantly < 0.
+- **NEEDS-JUDGEMENT:** anything else. Examples:
+  - (a) holds at every severity and no Δ(I, s) is significantly < 0, but at least one Δ(I, s) is not significant
+  - (a) and (b) hold, but (c) does not
+  - a primary statistic is undefined
+
+G5 blocks. Supervisor decision 3 (#16) exempts only G2 and G3, so FAIL or NEEDS-JUDGEMENT takes the BLOCKED path.
+
+### Why this form
+
+- **Pooled primary.** The prompt asks for the relationship "across samples/modalities". Pooling includes whether an
+  intervention's modality-level ordering agrees with the corruption's, which is part of contribution validity.
+- **Within-modality guard (c).** A pooled correlation can be driven by the three modality-level means alone. Guard
+  (c) requires the proposed per-sample agreement within each modality not to be significantly worse than any
+  conventional intervention's, as G1's secondary condition did for the k-NN shift. It is checked at the medium
+  severity only, the reference severity (as noise-medium is for Table 3, G1, G4 and Table 7). That keeps it at 9
+  comparisons, like G1's primary.
+- **All three severities in (a) and (b).** The experiment defines three severities and Table 9 reports each.
+  Requiring all three avoids picking the most favorable severity after the fact.
+- **The floor 0** is the analytic null of no monotone association. It is not tuned and not estimated from data. The
+  magnitude of ρ is reported as the effect size but is not part of the gate.
+- **Spearman as the single primary statistic,** as the prompt asks. Kendall τ_b is reported alongside.
+
+### Reported alongside, not changing G5
+
+- the same rule recomputed with Kendall τ_b
+- ρ_m for every intervention, modality and severity, with rules (a) and (b) recomputed within each modality
+- proposed − random replacement, and noise mild and severe
+- the 5-seed mean ± std of ρ(I, s), where each frozen model uses its own CMC and CS
