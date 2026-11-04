@@ -48,6 +48,8 @@ SHORT_LABEL = {**LABEL, "random": "Random (ref.)"}
 NAME = {"pooled": "Pooled", "text": "Text", "audio": "Audio", "visual": "Visual"}
 SEV_NAME = {"mild": "Mild", "medium": "Medium", "severe": "Severe"}
 STAT_LABEL = {"spearman": "Spearman ρ", "kendall": "Kendall τ_b"}
+DEF_LABEL = {"cmc": "CMC", "cs": "CS", "loss": "Loss", "pooled": "Pooled", "within_modality": "Within modality",
+             "bootstrap": "Bootstrap", "wording": "Wording"}
 COLORS = {"zero": "#2a78d6", "mean": "#eb6834", "noise_medium": "#1baf7a", "proposed": "#eda100", "random": "#e87ba4"}  # P16 slots
 INK, INK_2, MUTED, GRID, AXIS, SURFACE = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7", "#fcfcfb"
 TOL = 1e-12
@@ -338,7 +340,7 @@ def write_report(path, res: dict[str, Any]) -> None:
          f"`{res['inputs']['p24_predictions']['sha256'][:12]}…`), both checked against their records. Frozen models {res['seeds']} "
          f"(primary {res['primary_seed']}). {res['bootstrap_resamples']} cluster-bootstrap resamples ({res['bootstrap_seed']}). "
          f"Run `{res['run_dir']}`, commit `{(res['git_commit'] or '')[:12]}`.", ""]
-    L += [f"- **{k.replace('_', ' ').capitalize()}:** {v}." for k, v in res["definition"].items()]
+    L += [f"- **{DEF_LABEL[k]}:** {v}." for k, v in res["definition"].items()]
     L += ["", "## Table 9 — CMC–sensitivity Spearman (pooled; estimate [95% CI]; 5-seed mean ± std)", "",
           "| Attribution method | Severity | CMC–Sensitivity Spearman ↑ | Kendall τ_b | 5 seeds (Spearman) |", "|---|---|---|---|---|"]
     for c in SHOWN:
@@ -366,7 +368,7 @@ def write_report(path, res: dict[str, Any]) -> None:
             L.append(f"| {SEV_NAME[s]} | {LABEL[v]}{'' if v in GATE_VERSUS else ' (descriptive)'} | {_diff(d['spearman'][s][v]['pooled'])} | "
                      f"{_diff(d['kendall'][s][v]['pooled'])} |")
     for st in STATS:
-        L += ["", f"## Within-modality {STAT_LABEL[st]} ρ_m(I, s) (estimate [95% CI])", "",
+        L += ["", f"## Within-modality {STAT_LABEL[st]}, per modality (estimate [95% CI])", "",
               "| Intervention | Severity | Text | Audio | Visual |", "|---|---|---|---|---|"]
         for c in CONDITIONS:
             for s in SEVERITIES:
