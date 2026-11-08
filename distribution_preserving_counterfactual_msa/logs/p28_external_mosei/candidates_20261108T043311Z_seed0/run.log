@@ -1,0 +1,14 @@
+2026-11-08T04:33:11Z INFO run candidates_20261108T043311Z_seed0 started: seed 0, device cuda, config sha256 96a041d24442, commit 145998ad611f
+2026-11-08T04:33:12Z INFO probe text -> M: alpha 1000.0, validation r 0.656
+2026-11-08T04:33:12Z INFO probe audio -> M: alpha 0.1, validation r 0.202
+2026-11-08T04:33:12Z INFO probe visual -> M: alpha 10000.0, validation r 0.230
+2026-11-08T04:34:07Z INFO text: candidates for 6530 originals
+2026-11-08T04:34:13Z INFO audio: candidates for 6530 originals
+2026-11-08T04:34:17Z INFO visual: candidates for 6530 originals
+2026-11-08T04:34:17Z INFO text   valid {'n': 1871, 'missing': 0, 'stage_share': {'S4_cross_video_no_nontarget_match': 0.9139, 'S2_cross_video': 0.0861}, 'same_video_share': 0.0, 'weak_match_share': 0.008017103153393906, 'distance_median': 28.764692, 'random_distance_median': 38.627696, 'n_eligible_median': 1542.0, 'distinct_candidates': 839, 'max_reuse': 47}
+2026-11-08T04:34:17Z INFO text   test  {'n': 4659, 'missing': 0, 'stage_share': {'S4_cross_video_no_nontarget_match': 0.9058, 'S2_cross_video': 0.0942}, 'same_video_share': 0.0, 'weak_match_share': 0.009658725048293626, 'distance_median': 28.776578, 'random_distance_median': 38.867937, 'n_eligible_median': 1542.0, 'distinct_candidates': 1510, 'max_reuse': 114}
+2026-11-08T04:34:17Z INFO audio  valid {'n': 1871, 'missing': 0, 'stage_share': {'S4_cross_video_no_nontarget_match': 0.9492, 'S2_cross_video': 0.0502, 'S5_relaxed_nuisance': 0.0005}, 'same_video_share': 0.0, 'weak_match_share': 0.021913415285943347, 'distance_median': 5.196334, 'random_distance_median': 10.577367, 'n_eligible_median': 1455.0, 'distinct_candidates': 708, 'max_reuse': 28}
+2026-11-08T04:34:17Z INFO audio  test  {'n': 4659, 'missing': 0, 'stage_share': {'S4_cross_video_no_nontarget_match': 0.935, 'S2_cross_video': 0.0646, 'S5_relaxed_nuisance': 0.0004}, 'same_video_share': 0.0, 'weak_match_share': 0.025756600128783, 'distance_median': 5.254616, 'random_distance_median': 10.644842, 'n_eligible_median': 1441.0, 'distinct_candidates': 1262, 'max_reuse': 58}
+2026-11-08T04:34:17Z INFO visual valid {'n': 1871, 'missing': 0, 'stage_share': {'S4_cross_video_no_nontarget_match': 0.9059, 'S2_cross_video': 0.093, 'S5_relaxed_nuisance': 0.0011}, 'same_video_share': 0.0, 'weak_match_share': 0.002672367717797969, 'distance_median': 3.487716, 'random_distance_median': 7.460302, 'n_eligible_median': 1430.0, 'distinct_candidates': 847, 'max_reuse': 16}
+2026-11-08T04:34:17Z INFO visual test  {'n': 4659, 'missing': 0, 'stage_share': {'S4_cross_video_no_nontarget_match': 0.9036, 'S2_cross_video': 0.0955, 'S5_relaxed_nuisance': 0.0009}, 'same_video_share': 0.0, 'weak_match_share': 0.0053659583601631256, 'distance_median': 3.5355, 'random_distance_median': 7.560065, 'n_eligible_median': 1423.0, 'distinct_candidates': 1468, 'max_reuse': 50}
+2026-11-08T04:34:17Z INFO run candidates_20261108T043311Z_seed0 completed after 66.6 s
