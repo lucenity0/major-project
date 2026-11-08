@@ -1,0 +1,7 @@
+2026-11-08T04:36:22Z INFO run evaluate_20261108T043621Z_seed0 started: seed 0, device cuda, config sha256 96a041d24442, commit b7e22085bcf6
+2026-11-08T04:36:29Z INFO R2 (G4 rule on MOSEI): PASS | PA proposed 0.833 [0.8289471989697359, 0.8368179866924232] | deltas {'zero': (0.104, 'higher'), 'mean': (0.068, 'higher'), 'noise_medium': (0.142, 'higher'), 'random': (0.062, 'higher')}
+2026-11-08T04:36:30Z INFO gating WCG (primary): {'zero': 0.217, 'mean': 0.216, 'noise_medium': 0.194, 'proposed': 0.291, 'random': 0.235}
+2026-11-08T04:36:32Z INFO attention WCG (primary): {'zero': 0.236, 'mean': 0.226, 'noise_medium': 0.194, 'proposed': 0.314, 'random': 0.251}
+2026-11-08T04:40:18Z INFO G5 rule on MOSEI (reported): FAIL | pooled rho medium {'zero': 0.346, 'mean': 0.321, 'noise_medium': 0.101, 'proposed': 0.267, 'random': 0.214}
+2026-11-08T04:40:18Z INFO Gate G6: NEEDS-JUDGEMENT (R1 = NEEDS-JUDGEMENT, R2 = PASS)
+2026-11-08T04:40:19Z INFO run evaluate_20261108T043621Z_seed0 completed after 238.0 s

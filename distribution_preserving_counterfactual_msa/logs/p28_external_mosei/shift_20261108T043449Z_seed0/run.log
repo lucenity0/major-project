@@ -1,0 +1,36 @@
+2026-11-08T04:34:50Z INFO run shift_20261108T043449Z_seed0 started: seed 0, device cuda, config sha256 96a041d24442, commit 145998ad611f
+2026-11-08T04:35:02Z INFO text   zero          MMD2 0.4468 [0.4448, 0.4492] | kNN shift +2.204 [+2.091, +2.325]
+2026-11-08T04:35:08Z INFO text   mean          MMD2 0.0508 [0.0502, 0.0516] | kNN shift -8.197 [-8.309, -8.076]
+2026-11-08T04:35:12Z INFO text   noise_mild    MMD2 0.0021 [0.0021, 0.0022] | kNN shift +3.385 [+3.364, +3.410]
+2026-11-08T04:35:14Z INFO text   noise_medium  MMD2 0.0305 [0.0304, 0.0308] | kNN shift +11.684 [+11.638, +11.734]
+2026-11-08T04:35:17Z INFO text   noise_severe  MMD2 0.2461 [0.2453, 0.2474] | kNN shift +34.370 [+34.290, +34.452]
+2026-11-08T04:35:20Z INFO text   proposed      MMD2 0.0079 [0.0076, 0.0084] | kNN shift -2.973 [-3.062, -2.877]
+2026-11-08T04:35:23Z INFO text   random        MMD2 0.0003 [0.0003, 0.0006] | kNN shift -0.305 [-0.458, -0.144]
+2026-11-08T04:35:23Z INFO text   proposed - zero         dMMD2 -0.4389 [-0.4413, -0.4368] lower | dkNN -5.177 [-5.268, -5.097] lower
+2026-11-08T04:35:23Z INFO text   proposed - mean         dMMD2 -0.0429 [-0.0437, -0.0422] lower | dkNN +5.224 [+5.133, +5.304] higher
+2026-11-08T04:35:23Z INFO text   proposed - noise_medium dMMD2 -0.0226 [-0.0230, -0.0222] lower | dkNN -14.657 [-14.737, -14.577] lower
+2026-11-08T04:35:24Z INFO text   valid-vs-test reference: MMD2 0.0005 [0.0006132307594294229, 0.0009901839651140665], kNN +0.263 [0.07168566127677112, 0.4603377553973511]
+2026-11-08T04:35:26Z INFO audio  zero          MMD2 1.5220 [1.5159, 1.5282] | kNN shift +11.314 [+11.253, +11.370]
+2026-11-08T04:35:28Z INFO audio  mean          MMD2 0.0687 [0.0667, 0.0709] | kNN shift -1.799 [-1.859, -1.743]
+2026-11-08T04:35:30Z INFO audio  noise_mild    MMD2 0.0035 [0.0035, 0.0036] | kNN shift +1.510 [+1.497, +1.524]
+2026-11-08T04:35:31Z INFO audio  noise_medium  MMD2 0.0441 [0.0435, 0.0450] | kNN shift +4.592 [+4.562, +4.620]
+2026-11-08T04:35:33Z INFO audio  noise_severe  MMD2 0.3015 [0.2983, 0.3055] | kNN shift +12.038 [+11.990, +12.091]
+2026-11-08T04:35:35Z INFO audio  proposed      MMD2 0.0033 [0.0031, 0.0037] | kNN shift -1.675 [-1.729, -1.627]
+2026-11-08T04:35:36Z INFO audio  random        MMD2 0.0007 [0.0007, 0.0012] | kNN shift -1.287 [-1.375, -1.207]
+2026-11-08T04:35:37Z INFO audio  proposed - zero         dMMD2 -1.5186 [-1.5248, -1.5124] lower | dkNN -12.989 [-13.014, -12.961] lower
+2026-11-08T04:35:37Z INFO audio  proposed - mean         dMMD2 -0.0654 [-0.0675, -0.0634] lower | dkNN +0.124 [+0.099, +0.152] higher
+2026-11-08T04:35:37Z INFO audio  proposed - noise_medium dMMD2 -0.0408 [-0.0417, -0.0399] lower | dkNN -6.266 [-6.314, -6.224] lower
+2026-11-08T04:35:37Z INFO audio  valid-vs-test reference: MMD2 0.0021 [0.0017925262714643786, 0.003166414095371217], kNN +0.060 [-0.044589201689374816, 0.16053829109055914]
+2026-11-08T04:35:40Z INFO visual zero          MMD2 0.4555 [0.4485, 0.4629] | kNN shift -3.019 [-3.042, -2.994]
+2026-11-08T04:35:41Z INFO visual mean          MMD2 0.0670 [0.0652, 0.0692] | kNN shift -0.851 [-0.875, -0.827]
+2026-11-08T04:35:43Z INFO visual noise_mild    MMD2 0.0029 [0.0028, 0.0030] | kNN shift +1.001 [+0.987, +1.015]
+2026-11-08T04:35:45Z INFO visual noise_medium  MMD2 0.0384 [0.0377, 0.0393] | kNN shift +2.986 [+2.959, +3.013]
+2026-11-08T04:35:46Z INFO visual noise_severe  MMD2 0.2753 [0.2720, 0.2792] | kNN shift +7.863 [+7.818, +7.910]
+2026-11-08T04:35:48Z INFO visual proposed      MMD2 0.0026 [0.0024, 0.0029] | kNN shift -0.919 [-0.946, -0.891]
+2026-11-08T04:35:50Z INFO visual random        MMD2 0.0008 [0.0007, 0.0013] | kNN shift -0.855 [-0.891, -0.822]
+2026-11-08T04:35:50Z INFO visual proposed - zero         dMMD2 -0.4529 [-0.4602, -0.4458] lower | dkNN +2.100 [+2.080, +2.122] higher
+2026-11-08T04:35:50Z INFO visual proposed - mean         dMMD2 -0.0645 [-0.0665, -0.0626] lower | dkNN -0.067 [-0.088, -0.045] lower
+2026-11-08T04:35:50Z INFO visual proposed - noise_medium dMMD2 -0.0358 [-0.0368, -0.0350] lower | dkNN -3.905 [-3.933, -3.877] lower
+2026-11-08T04:35:51Z INFO visual valid-vs-test reference: MMD2 0.0027 [0.002136800303431263, 0.004264221554207869], kNN +0.023 [-0.01641112993912668, 0.06597531498271188]
+2026-11-08T04:35:51Z INFO R1 (G1 rule on MOSEI): NEEDS-JUDGEMENT (9 of 9 significantly lower, 0 significantly higher; secondary ok False)
+2026-11-08T04:35:51Z INFO run shift_20261108T043449Z_seed0 completed after 61.1 s

@@ -1,0 +1,52 @@
+{
+  "run_id": "evaluate_20261108T043621Z_seed0",
+  "prompt": "P28",
+  "slug": "external_mosei",
+  "name": "evaluate",
+  "status": "completed",
+  "started": "2026-11-08T04:36:21Z",
+  "finished": "2026-11-08T04:40:19Z",
+  "duration_s": 237.987,
+  "seed": {
+    "seed": 0,
+    "deterministic": true,
+    "cublas_workspace_config": ":4096:8",
+    "pythonhashseed": null
+  },
+  "device": "cuda",
+  "config_sha256": "96a041d244420a631a7c3017b70fd580b0472910e437a25fb88a0433b7ec900e",
+  "environment": {
+    "python": "3.12.10",
+    "python_executable": "C:\\Users\\Saanvi S\\Major_Project\\distribution_preserving_counterfactual_msa\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine_fingerprint": "a4709e9c5b97ab43",
+    "recorded_fingerprint": "a4709e9c5b97ab43",
+    "git": {
+      "commit": "b7e22085bcf600e6de17fde4de1d11ceaf1856ad",
+      "branch": "p28-external-mosei",
+      "dirty": false,
+      "changed_files": []
+    },
+    "torch": {
+      "version": "2.14.1+cu130",
+      "cuda_available": true,
+      "cuda_runtime": "13.0",
+      "cudnn": 92400,
+      "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "gpu_capability": "8.6"
+    },
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.14.1+cu130",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.11.2",
+      "tqdm": "4.70.1"
+    },
+    "argv": [
+      "C:\\Users\\Saanvi S\\Major_Project\\distribution_preserving_counterfactual_msa\\experiments\\p28_external_mosei.py"
+    ]
+  }
+}
