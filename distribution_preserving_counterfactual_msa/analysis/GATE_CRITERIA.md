@@ -476,3 +476,49 @@ G5 blocks. Supervisor decision 3 (#16) exempts only G2 and G3, so FAIL or NEEDS-
 - ρ_m for every intervention, modality and severity, with rules (a) and (b) recomputed within each modality
 - proposed − random replacement, and noise mild and severe
 - the 5-seed mean ± std of ρ(I, s), where each frozen model uses its own CMC and CS
+
+---
+
+## G6 (P28): does the phenomenon reproduce on MOSEI? Pre-registered in P28
+
+Written on 2026-11-04 at the start of P28, together with `analysis/EXTERNAL_MOSEI_SPEC.md`, before any MOSEI model was
+trained and before any MOSEI intervention, prediction or statistic was computed. The only MOSEI evidence seen was the
+release audit (format, identity, training-row checks, clip durations; EXTERNAL_MOSEI_SPEC §0).
+
+- **Question** (problem statement §10, Gate 6): "Does the phenomenon reproduce on MOSEI?" If not satisfied: "Narrow
+  generalization claims."
+- **"The phenomenon"** = the two positive findings the main paper claims on CH-SIMS (supervisor decision 7, #26):
+  replacing a modality with a real training sample (i) keeps the representation closer to the natural distribution than
+  zero, mean and noise (G1), and (ii) gives more seed-stable modality rankings than they do (G4). This scope was chosen
+  by Saanvi on 2026-11-04, before any MOSEI result. The CH-SIMS G5 finding was negative; its rule is recomputed on
+  MOSEI and reported, but it does not enter G6.
+- **R1 (the G1 rule on MOSEI):** G1's criterion above, unchanged: the 9 primary paired MMD² differences
+  proposed − {zero, mean, noise-medium} per modality, and the secondary k-NN condition against zero and noise-medium,
+  on the 4,659 MOSEI test rows (EXTERNAL_MOSEI_SPEC §6). Outcome PASS / FAIL / NEEDS-JUDGEMENT exactly as G1 defines.
+- **R2 (the G4 rule on MOSEI):** G4's criterion above, unchanged: Δ_I = PA_proposed − PA_I for I ∈ {zero, mean,
+  noise-medium} and the 0.5 floor, over the 10 pairs of the 5 MOSEI concatenation seed models, on the MOSEI test rows
+  (EXTERNAL_MOSEI_SPEC §8). Outcome PASS / FAIL / NEEDS-JUDGEMENT exactly as G4 defines.
+- **Uncertainty:** the shared P28 bootstrap, 1,000 resamples of the test rows from `derive_seed(0, "bootstrap", "P28")`.
+
+### Outcome
+
+- **PASS:** R1 = PASS **and** R2 = PASS.
+- **FAIL:** R1 = FAIL **or** R2 = FAIL.
+- **NEEDS-JUDGEMENT:** anything else, for example one rule PASS and the other NEEDS-JUDGEMENT, or a rule that cannot be
+  evaluated.
+
+G6 blocks (CLAUDE.md, supervisor decision 7): FAIL or NEEDS-JUDGEMENT takes the BLOCKED path.
+
+### Why this form
+
+- Each rule is the CH-SIMS gate unchanged, so "reproduces" means the same pre-registered evidence standard on a second
+  dataset. No new threshold is introduced.
+- Both rules must pass, because the main paper claims both findings together.
+- The proposed intervention on MOSEI uses the multimodal label in place of the missing unimodal labels
+  (EXTERNAL_MOSEI_SPEC §5). G6 therefore tests the frozen intervention under that substitution, and the paper says so.
+
+### Reported alongside, not changing G6
+
+- the G5 rule on MOSEI (EXTERNAL_MOSEI_SPEC §11), with every ρ(I, s) and Δ(I, s)
+- proposed − random replacement for shift, stability and ρ (the main paper's "not distinguishable from random" claim)
+- Table 10 (WCG and CMC–corruption ρ for CH-SIMS and MOSEI), MOSEI baseline performance and the candidate stage mix

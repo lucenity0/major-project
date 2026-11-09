@@ -1,0 +1,265 @@
+{
+  "prompt": "P28",
+  "family": "gating",
+  "run_id": "train_gating_20261104T143134Z_seed0",
+  "run_dir": "logs/p28_external_mosei/train_gating_20261104T143134Z_seed0",
+  "git_commit": "320eede5cd2b98ad2789ed93bef8bddd90bf4e3b",
+  "device": "cuda",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "primary_seed": 0,
+  "model": {
+    "family": "gating",
+    "dims": [
+      768,
+      74,
+      35
+    ],
+    "in_dim": 877,
+    "modalities": [
+      "text",
+      "audio",
+      "visual"
+    ],
+    "hidden": 64,
+    "dropout": 0.3,
+    "lr": 0.0001
+  },
+  "rows": {
+    "train": 16326,
+    "valid": 1871,
+    "test": 4659
+  },
+  "protocol": {
+    "loss": "l1",
+    "batch_size": 32,
+    "max_epochs": 200,
+    "patience": 20,
+    "grid": {
+      "hidden": [
+        64,
+        128,
+        256
+      ],
+      "dropout": [
+        0.0,
+        0.3
+      ],
+      "lr": [
+        0.001,
+        0.0001
+      ]
+    }
+  },
+  "grid_summary": [
+    {
+      "config": 0,
+      "val_mae_mean": 0.18908992724693247,
+      "val_mae_std": 0.0016493857432327585
+    },
+    {
+      "config": 1,
+      "val_mae_mean": 0.18624831223833005,
+      "val_mae_std": 0.0011562105748832566
+    },
+    {
+      "config": 2,
+      "val_mae_mean": 0.18853213636255373,
+      "val_mae_std": 0.0011913940920717653
+    },
+    {
+      "config": 3,
+      "val_mae_mean": 0.184324947878806,
+      "val_mae_std": 0.0004346279208392927
+    },
+    {
+      "config": 4,
+      "val_mae_mean": 0.19021032714169972,
+      "val_mae_std": 0.0013507280978264167
+    },
+    {
+      "config": 5,
+      "val_mae_mean": 0.18814783834114088,
+      "val_mae_std": 0.0008799322380975192
+    },
+    {
+      "config": 6,
+      "val_mae_mean": 0.18892604882452083,
+      "val_mae_std": 0.0007606096069263966
+    },
+    {
+      "config": 7,
+      "val_mae_mean": 0.1847327887519143,
+      "val_mae_std": 0.0003637973198538616
+    },
+    {
+      "config": 8,
+      "val_mae_mean": 0.19241723621822596,
+      "val_mae_std": 0.0014636364559356884
+    },
+    {
+      "config": 9,
+      "val_mae_mean": 0.18860542678106468,
+      "val_mae_std": 0.0018563678102253938
+    },
+    {
+      "config": 10,
+      "val_mae_mean": 0.19088111138543715,
+      "val_mae_std": 0.0010997200485408454
+    },
+    {
+      "config": 11,
+      "val_mae_mean": 0.18552963164565814,
+      "val_mae_std": 0.000808375851684578
+    }
+  ],
+  "selected": {
+    "config": 3,
+    "hidden": 64,
+    "dropout": 0.3,
+    "lr": 0.0001
+  },
+  "best_epochs_selected": [
+    20,
+    22,
+    23,
+    17,
+    20
+  ],
+  "per_seed": {
+    "valid": [
+      {
+        "mae": 0.18482933805898064,
+        "pearson": 0.692629232262264,
+        "acc2": 0.7183324425440941,
+        "f1": 0.7107263702422337
+      },
+      {
+        "mae": 0.1838429762485558,
+        "pearson": 0.6949752762129502,
+        "acc2": 0.7177979690005345,
+        "f1": 0.7114082857102934
+      },
+      {
+        "mae": 0.18452990460067684,
+        "pearson": 0.6912411589511109,
+        "acc2": 0.7199358631747729,
+        "f1": 0.7140511474486444
+      },
+      {
+        "mae": 0.18452831118291455,
+        "pearson": 0.6917966259670728,
+        "acc2": 0.7172634954569749,
+        "f1": 0.7105281339808115
+      },
+      {
+        "mae": 0.1838942093029021,
+        "pearson": 0.6947850235674603,
+        "acc2": 0.7135221806520577,
+        "f1": 0.7062496178766696
+      }
+    ],
+    "test": [
+      {
+        "mae": 0.192407257153698,
+        "pearson": 0.72393880813953,
+        "acc2": 0.7256922086284611,
+        "f1": 0.7190180220278848
+      },
+      {
+        "mae": 0.1929802366203654,
+        "pearson": 0.7215586505763031,
+        "acc2": 0.7244043786220219,
+        "f1": 0.7183320450336411
+      },
+      {
+        "mae": 0.1913368419711491,
+        "pearson": 0.7255518679786617,
+        "acc2": 0.725262931959648,
+        "f1": 0.7188422355266121
+      },
+      {
+        "mae": 0.19287083132852553,
+        "pearson": 0.7232000010881,
+        "acc2": 0.7241897402876154,
+        "f1": 0.7173056601981768
+      },
+      {
+        "mae": 0.1912229415622983,
+        "pearson": 0.7268961479798015,
+        "acc2": 0.729770336982185,
+        "f1": 0.7237269768177943
+      }
+    ]
+  },
+  "metrics": {
+    "valid": {
+      "mae": {
+        "mean": 0.184324947878806,
+        "std": 0.0004346279208392906
+      },
+      "pearson": {
+        "mean": 0.6930854633921717,
+        "std": 0.0017124985336164967
+      },
+      "acc2": {
+        "mean": 0.7173703901656868,
+        "std": 0.0023722438290937654
+      },
+      "f1": {
+        "mean": 0.7105927110517305,
+        "std": 0.002806707930999569
+      }
+    },
+    "test": {
+      "mae": {
+        "mean": 0.19216362172720727,
+        "std": 0.0008358838828818375
+      },
+      "pearson": {
+        "mean": 0.7242290951524792,
+        "std": 0.002069871621083693
+      },
+      "acc2": {
+        "mean": 0.7258639192959863,
+        "std": 0.002268474366278632
+      },
+      "f1": {
+        "mean": 0.7194449879208218,
+        "std": 0.002484773843393824
+      }
+    }
+  },
+  "checkpoints": {
+    "seed0": {
+      "path": "results/p28_external_mosei/models/gating/seed0.pt",
+      "sha256": "be1536c3f713e60abe33bdf12edcd7aa0a82c09adb8f51b670a00d716c4ae669"
+    },
+    "seed1": {
+      "path": "results/p28_external_mosei/models/gating/seed1.pt",
+      "sha256": "8b7024754cdb48d00b7d205b2be30cd7afb4743749fba6e5d020597532410597"
+    },
+    "seed2": {
+      "path": "results/p28_external_mosei/models/gating/seed2.pt",
+      "sha256": "dcba8799ddb3dc9ffec9d8975f7bfe77a1be10c77f81095abff077308729312d"
+    },
+    "seed3": {
+      "path": "results/p28_external_mosei/models/gating/seed3.pt",
+      "sha256": "4bade926a75348daa82473a053067a4600a093ace74b7ae938e6f93155e86f5c"
+    },
+    "seed4": {
+      "path": "results/p28_external_mosei/models/gating/seed4.pt",
+      "sha256": "d2707a5ac0d28f98e068cb99f257310d0bf6ff85c9da1c972759d3470ea3ee6d"
+    }
+  },
+  "predictions_csv": {
+    "path": "results/p28_external_mosei/models/gating/predictions.csv",
+    "sha256": "83fd04ece5a96203b5c569b221510006eb4797214907fa3b2ad4b809bbe36146"
+  },
+  "feature_spec_sha256": "5417c99843344c54c11d4f99fbaee70939f223621e2341044e93b5c3dd9462db"
+}

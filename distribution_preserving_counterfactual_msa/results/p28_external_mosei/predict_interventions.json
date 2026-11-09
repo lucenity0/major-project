@@ -1,0 +1,14 @@
+{
+  "rows": 1537470,
+  "test_rows": 4659,
+  "max_abs_diff_original_vs_stored": 3.7516098017054134e-07,
+  "file": {
+    "path": "results/p28_external_mosei/predictions_interventions.csv.gz",
+    "sha256": "acf17dd7636440f78d442308534c922ca293452cdba935d79cdb5d669075211a"
+  },
+  "prompt": "P28",
+  "part": "interventions",
+  "run_id": "predict_interventions_20261108T043447Z_seed0",
+  "run_dir": "logs/p28_external_mosei/predict_interventions_20261108T043447Z_seed0",
+  "git_commit": "145998ad611faef724e95589d61d0c91a3cab3bf"
+}

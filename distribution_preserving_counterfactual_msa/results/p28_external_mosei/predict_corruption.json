@@ -1,0 +1,69 @@
+{
+  "rows": 6530,
+  "text_encoder": {
+    "repo": "google-bert/bert-base-uncased",
+    "revision": "86b5e0934494bd15c9632b12f734a8a67f723594"
+  },
+  "checks": {
+    "C1_max_abs_diff": 4.519202879493811e-05,
+    "C1_tol": 0.0001,
+    "C2_exact": true,
+    "C4_nested": true
+  },
+  "rows_with_k0_at_every_severity": {
+    "text": 21,
+    "audio": 0,
+    "visual": 225
+  },
+  "displacement": {
+    "text_mild": {
+      "mean_rms": 0.6351720105819035,
+      "rows_unchanged": 0
+    },
+    "text_medium": {
+      "mean_rms": 0.9337057860285115,
+      "rows_unchanged": 0
+    },
+    "text_severe": {
+      "mean_rms": 1.2717190447273443,
+      "rows_unchanged": 0
+    },
+    "audio_mild": {
+      "mean_rms": 0.1754119112470695,
+      "rows_unchanged": 0
+    },
+    "audio_medium": {
+      "mean_rms": 0.3197928402448349,
+      "rows_unchanged": 0
+    },
+    "audio_severe": {
+      "mean_rms": 0.5683091059304182,
+      "rows_unchanged": 0
+    },
+    "visual_mild": {
+      "mean_rms": 0.10538583421942303,
+      "rows_unchanged": 236
+    },
+    "visual_medium": {
+      "mean_rms": 0.1979087264406405,
+      "rows_unchanged": 236
+    },
+    "visual_severe": {
+      "mean_rms": 0.3219690669869664,
+      "rows_unchanged": 236
+    }
+  },
+  "file": {
+    "path": "results/p28_external_mosei/predictions_corruption.csv.gz",
+    "sha256": "1e3b74738ad7a6521895d764ed1f2d782b16523aa2d7ed17f3889149cff51098"
+  },
+  "blocks": {
+    "path": "results/p28_external_mosei/corruption_blocks.csv",
+    "sha256": "d80831933e38b1afda16e451e370805d34d920527e827b4bf1a2b9723fece91d"
+  },
+  "prompt": "P28",
+  "part": "corruption",
+  "run_id": "predict_corruption_20261104T151025Z_seed0",
+  "run_dir": "logs/p28_external_mosei/predict_corruption_20261104T151025Z_seed0",
+  "git_commit": "0f8f94b3cbb7d921f2da5bf267e25258623fd88c"
+}

@@ -1,0 +1,6 @@
+2026-11-08T04:34:47Z INFO run predict_interventions_20261108T043447Z_seed0 started: seed 0, device cuda, config sha256 96a041d24442, commit 145998ad611f
+2026-11-08T04:34:49Z INFO concat: predictions for 22 inputs x 5 seeds
+2026-11-08T04:34:52Z INFO gating: predictions for 22 inputs x 5 seeds
+2026-11-08T04:34:55Z INFO attention: predictions for 22 inputs x 5 seeds
+2026-11-08T04:35:05Z INFO interventions done: {'rows': 1537470}
+2026-11-08T04:35:05Z INFO run predict_interventions_20261108T043447Z_seed0 completed after 18.6 s

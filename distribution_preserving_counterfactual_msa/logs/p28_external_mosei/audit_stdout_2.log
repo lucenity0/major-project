@@ -1,0 +1,23 @@
+2026-11-04T14:18:20Z INFO run audit_20261104T141820Z_seed0 started: seed 0, device cuda, config sha256 96a041d24442, commit 3da711ccb996 (uncommitted changes)
+2026-11-04T14:18:37Z INFO unaligned_50.pkl sha256 ad8b23d50557045e7d47959ce6c5b955d8d983f2979c7d9b7b9226f6dd6fec1f (matches)
+2026-11-04T14:18:38Z INFO identity: {'pkl_rows': 22856, 'csv_rows': 22856, 'pkl_unique_ids': 22856, 'csv_unique_ids': 22856, 'pkl_ids_well_formed': True, 'only_in_pkl': 0, 'only_in_csv': 0, 'split_mismatch': 0, 'label_mismatch': 0, 'transcript_mismatch': 0}
+2026-11-04T14:19:48Z INFO train: text tokens {'n': 16326, 'min': 3.0, 'p50': 23.0, 'mean': 24.861876760994733, 'max': 50.0} | audio len {'n': 16326, 'min': 2.0, 'p50': 127.0, 'mean': 149.22154845032463, 'max': 500.0} | visual len {'n': 16326, 'min': 1.0, 'p50': 82.0, 'mean': 94.60100453264731, 'max': 500.0} | non-finite rows T/A/V 0/0/0 | extreme rows 0/0/0
+2026-11-04T14:19:56Z INFO valid: text tokens {'n': 1871, 'min': 3.0, 'p50': 24.0, 'mean': 25.966328166755744, 'max': 50.0} | audio len {'n': 1871, 'min': 7.0, 'p50': 138.0, 'mean': 156.3057188669161, 'max': 500.0} | visual len {'n': 1871, 'min': 1.0, 'p50': 91.0, 'mean': 100.78460716194549, 'max': 500.0} | non-finite rows T/A/V 0/0/0 | extreme rows 0/0/0
+2026-11-04T14:20:16Z INFO test: text tokens {'n': 4659, 'min': 3.0, 'p50': 23.0, 'mean': 25.009014810045073, 'max': 50.0} | audio len {'n': 4659, 'min': 6.0, 'p50': 132.0, 'mean': 153.21442369607212, 'max': 500.0} | visual len {'n': 4659, 'min': 1.0, 'p50': 83.0, 'mean': 95.66623738999786, 'max': 500.0} | non-finite rows T/A/V 0/0/0 | extreme rows 0/0/0
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 26/199 [00:00<00:00, 220.19it/s]Loading weights:  25%|██▍       | 49/199 [00:00<00:00, 195.74it/s]Loading weights:  35%|███▍      | 69/199 [00:00<00:00, 193.24it/s]Loading weights:  45%|████▍     | 89/199 [00:00<00:00, 183.59it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 392.86it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: google-bert/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+2026-11-04T14:20:29Z INFO text encoder check (20 training rows): max token |diff| 6.68e-05, max pooled |diff| 2.55e-06, min cosine 1.000000
+2026-11-04T14:21:00Z INFO raw clips: {'raw_zip_present': True, 'raw_zip_sha256': 'be5a1f6e31618d801e68a54597063abdc6bb1c796238574d592b62fbd141a94e', 'zip_members': 22856, 'zip_member_examples': ['Raw/--qXJuDtHPw/5.mp4', 'Raw/-3g5yACwYnA/10.mp4', 'Raw/-3g5yACwYnA/13.mp4', 'Raw/-3g5yACwYnA/2.mp4', 'Raw/-3g5yACwYnA/3.mp4'], 'mp4_files': 22856, 'missing_clips': 0, 'unmatched_mp4_files': 0}
+2026-11-04T14:21:00Z INFO run audit_20261104T141820Z_seed0 completed after 159.9 s

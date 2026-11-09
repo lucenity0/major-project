@@ -1,0 +1,11 @@
+2026-11-04T14:28:08Z INFO run features_20261104T142808Z_seed0 started: seed 0, device cuda, config sha256 96a041d24442, commit 96679ee30f0a
+2026-11-04T14:28:08Z INFO 22856 samples (train 16326)
+2026-11-04T14:28:22Z INFO text: dimensions dropped by the training-frame rule: []
+2026-11-04T14:28:38Z INFO audio: dimensions dropped by the training-frame rule: []
+2026-11-04T14:28:45Z INFO visual: dimensions dropped by the training-frame rule: []
+2026-11-04T14:28:57Z INFO text pooled: (22856, 768)
+2026-11-04T14:29:08Z INFO audio pooled: (22856, 74)
+2026-11-04T14:29:15Z INFO visual pooled: (22856, 35)
+2026-11-04T14:30:25Z INFO bandwidth (training median heuristic): {'text': 38.85787057004798, 'audio': 10.610262550442899, 'visual': 7.605855040381266}
+2026-11-04T14:30:26Z INFO features built: dims {'text': 768, 'audio': 74, 'visual': 35}; duplicates {'text': {'rows_sharing_r_m': 308, 'groups': 109, 'by_split': {'train': 243, 'test': 42, 'valid': 23}}, 'audio': {'rows_sharing_r_m': 0, 'groups': 0, 'by_split': {}}, 'visual': {'rows_sharing_r_m': 277, 'groups': 10, 'by_split': {'train': 183, 'test': 83, 'valid': 11}}}; counts {'rows': {'train': 16326, 'valid': 1871, 'test': 4659}, 'visual_degenerate': {'train': 14, 'valid': 1, 'test': 13}, 'missing': {'text': {'train': 0, 'valid': 0, 'test': 0}, 'audio': {'train': 0, 'valid': 0, 'test': 0}, 'visual': {'train': 0, 'valid': 0, 'test': 0}}}
+2026-11-04T14:30:26Z INFO run features_20261104T142808Z_seed0 completed after 138.3 s

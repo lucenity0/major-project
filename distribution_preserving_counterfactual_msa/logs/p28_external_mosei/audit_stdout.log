@@ -1,0 +1,31 @@
+2026-11-04T13:34:02Z INFO run audit_20261104T133402Z_seed0 started: seed 0, device cuda, config sha256 96a041d24442, commit 3da711ccb996
+2026-11-04T13:34:13Z INFO unaligned_50.pkl sha256 ad8b23d50557045e7d47959ce6c5b955d8d983f2979c7d9b7b9226f6dd6fec1f (matches)
+2026-11-04T13:34:13Z INFO unpacking the pkl to C:\Users\Saanvi S\Major_Project\distribution_preserving_counterfactual_msa\data\processed\p28_mosei\unpacked (low-memory unpickler)
+2026-11-04T13:34:40Z INFO identity: {'pkl_rows': 22856, 'csv_rows': 22856, 'pkl_unique_ids': 22856, 'csv_unique_ids': 22856, 'pkl_ids_well_formed': True, 'only_in_pkl': 0, 'only_in_csv': 0, 'split_mismatch': 0, 'label_mismatch': 0, 'transcript_mismatch': 0}
+2026-11-04T13:35:39Z INFO train: text tokens {'n': 16326, 'min': 3.0, 'p50': 23.0, 'mean': 24.861876760994733, 'max': 50.0} | audio len {'n': 16326, 'min': 2.0, 'p50': 127.0, 'mean': 149.22154845032463, 'max': 500.0} | visual len {'n': 16326, 'min': 1.0, 'p50': 82.0, 'mean': 94.60100453264731, 'max': 500.0} | non-finite rows T/A/V 0/0/0 | extreme rows 0/0/0
+2026-11-04T13:35:46Z INFO valid: text tokens {'n': 1871, 'min': 3.0, 'p50': 24.0, 'mean': 25.966328166755744, 'max': 50.0} | audio len {'n': 1871, 'min': 7.0, 'p50': 138.0, 'mean': 156.3057188669161, 'max': 500.0} | visual len {'n': 1871, 'min': 1.0, 'p50': 91.0, 'mean': 100.78460716194549, 'max': 500.0} | non-finite rows T/A/V 0/0/0 | extreme rows 0/0/0
+2026-11-04T13:36:03Z INFO test: text tokens {'n': 4659, 'min': 3.0, 'p50': 23.0, 'mean': 25.009014810045073, 'max': 50.0} | audio len {'n': 4659, 'min': 6.0, 'p50': 132.0, 'mean': 153.21442369607212, 'max': 500.0} | visual len {'n': 4659, 'min': 1.0, 'p50': 83.0, 'mean': 95.66623738999786, 'max': 500.0} | non-finite rows T/A/V 0/0/0 | extreme rows 0/0/0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Saanvi S\Major_Project\distribution_preserving_counterfactual_msa\.venv\Lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\Saanvi S\.cache\huggingface\hub\models--google-bert--bert-base-uncased. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+C:\Users\Saanvi S\Major_Project\distribution_preserving_counterfactual_msa\.venv\Lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\Saanvi S\.cache\huggingface\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 38/199 [00:00<00:00, 355.28it/s]Loading weights:  37%|███▋      | 74/199 [00:00<00:00, 334.72it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 793.73it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: google-bert/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+2026-11-04T13:37:47Z INFO text encoder check (20 training rows): max token |diff| 6.68e-05, max pooled |diff| 2.55e-06, min cosine 1.000000
+2026-11-04T13:37:47Z INFO extracting Raw.zip (22856 members) to C:\Users\Saanvi S\Major_Project\distribution_preserving_counterfactual_msa\data\raw\CMU-MOSEI
+2026-11-04T13:39:51Z INFO probing 22856 clips (22856 present)

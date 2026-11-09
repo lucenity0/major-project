@@ -1,0 +1,50 @@
+{
+  "prompt": "P28",
+  "run_id": "clip_durations_20261107T183137Z_seed0",
+  "run_dir": "logs/p28_external_mosei/clip_durations_20261107T183137Z_seed0",
+  "git_commit": "65b5e7830d3a9eaa39f2f05613ce8f1287641871",
+  "tool": "ffprobe format=duration (P01's call)",
+  "clips": 22856,
+  "probe_errors": 0,
+  "duration_s": {
+    "train": {
+      "n": 16326,
+      "min": 0.133991,
+      "p50": 6.4880105,
+      "mean": 7.642660737780228,
+      "max": 108.467
+    },
+    "valid": {
+      "n": 1871,
+      "min": 0.4,
+      "p50": 7.063997,
+      "mean": 8.009350276857296,
+      "max": 91.836003
+    },
+    "test": {
+      "n": 4659,
+      "min": 0.347,
+      "p50": 6.721029,
+      "mean": 7.877965098518995,
+      "max": 104.747005
+    }
+  },
+  "artifacts": {
+    "clip_manifest.csv": {
+      "path": "results/p28_external_mosei/clip_manifest.csv",
+      "sha256": "018c3d613bb47c4c60157642d97b823c41b6dac696c59d7b44f5d1d73c5be5b3"
+    }
+  },
+  "frame_rates_train": {
+    "audio": {
+      "steps_per_second_median_uncapped": 19.662921348314608,
+      "rows_at_cap": 138,
+      "cap": 500
+    },
+    "visual": {
+      "steps_per_second_median_uncapped": 14.703755724650332,
+      "rows_at_cap": 19,
+      "cap": 500
+    }
+  }
+}
