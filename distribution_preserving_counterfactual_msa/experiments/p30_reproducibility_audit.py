@@ -874,7 +874,7 @@ def e2(it: Item) -> None:
 
 @item("E3", "The test suite passes", "pytest passes in full")
 def e3(it: Item) -> None:
-    out = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"], cwd=PROJECT_ROOT, capture_output=True,
+    out = subprocess.run([sys.executable, "-m", "pytest", "-p", "no:cacheprovider"], cwd=PROJECT_ROOT, capture_output=True,
                          text=True, encoding="utf-8", errors="replace")
     tail = out.stdout.strip().splitlines()[-1] if out.stdout.strip() else out.stderr[-300:]
     it.add("pytest exit code 0", out.returncode == 0, summary=tail)
@@ -984,6 +984,8 @@ def f4(it: Item) -> None:
         it.add(f"canonical {rid}", ok, **detail)
         INVENTORY["runs"].append({"run_id": rid, "canonical": True, **detail})
     for rid, m in sorted(runs.items()):
+        if rid == CTX.get("self_run"):  # this audit run is still running while it checks itself
+            continue
         if m["status"] == "completed":
             if rid not in canon:
                 INVENTORY["runs"].append({"run_id": rid, "canonical": False, "status": "completed", "dirty": m["environment"]["git"]["dirty"],
