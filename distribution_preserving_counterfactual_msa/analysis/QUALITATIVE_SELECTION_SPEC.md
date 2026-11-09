@@ -152,3 +152,16 @@ error), and low Δd_5 means the replacement sits closer to the training data tha
   supervision, not a verified causal change.
 - Claude makes no content judgement of any clip or transcript (P15: human judgements are never fabricated). Reading
   and listening to the examples is left to a human with the git-ignored companion.
+
+## Implementation note (added 2026-11-09 after the trial runs, before the canonical run)
+
+The rule above is unchanged. Only its implementation of "strictly larger" in C1 was corrected.
+- **The bug.** CH-SIMS unimodal labels lie on a 0.2 grid, but floating-point label differences are not exact: |0.8 − 0.4|
+  is stored as 0.4000000000000001 and |0.6 − 0.2| as 0.39999999999999997. The trial runs compared those floats directly,
+  so 11 of the 1,371 units (text 4, audio 5, visual 2), whose target change *equals* a drift, were counted as
+  successful. That contradicts §2's "strictly larger".
+- **The fix.** The comparison is made on the label grid: the target change must exceed each drift by more than 1e-9
+  (`analysis.qualitative.LABEL_TOL`; any real difference is at least 0.2). Tested in `tests/test_qualitative.py`.
+- **Consequence.** The C1 classes, and therefore the C1 draws, differ from the trial runs' draws. The trial draws are
+  recorded in the P29 experiment log and the trial logs are kept. C2–C5 are not affected. No other part of the rule or
+  the code that selects was changed.
