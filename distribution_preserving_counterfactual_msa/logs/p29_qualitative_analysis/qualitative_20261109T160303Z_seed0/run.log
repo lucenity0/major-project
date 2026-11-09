@@ -1,0 +1,22 @@
+2026-11-09T16:03:03Z INFO run qualitative_20261109T160303Z_seed0 started: seed 0, device cuda, config sha256 96a041d24442, commit f20bcb8581e4
+2026-11-09T16:03:04Z INFO text   units built: 330 successful of 457 (P17 flip rate 0.915)
+2026-11-09T16:03:04Z INFO audio  units built: 228 successful of 457 (P17 flip rate 0.678)
+2026-11-09T16:03:04Z INFO visual units built: 328 successful of 457 (P17 flip rate 0.814)
+2026-11-09T16:03:04Z INFO checks: 86 recomputed means reproduce their owners (max |d| 5.0e-10)
+2026-11-09T16:03:04Z INFO success  text      successful: 330 in pool, drawn ['video_0045$_$0023', 'video_0002$_$0032', 'video_0023$_$0031']; unsuccessful: 127 in pool, drawn ['video_0040$_$0041', 'video_0041$_$0031', 'video_0053$_$0049']
+2026-11-09T16:03:04Z INFO success  audio     successful: 228 in pool, drawn ['video_0047$_$0042', 'video_0043$_$0004', 'video_0047$_$0054']; unsuccessful: 229 in pool, drawn ['video_0023$_$0035', 'video_0023$_$0002', 'video_0058$_$0002']
+2026-11-09T16:03:04Z INFO success  visual    successful: 328 in pool, drawn ['video_0023$_$0002', 'video_0009$_$0003', 'video_0011$_$0010']; unsuccessful: 129 in pool, drawn ['video_0041$_$0017', 'video_0046$_$0034', 'video_0001$_$0031']
+2026-11-09T16:03:04Z INFO cmc      text      high: 46 in pool, drawn ['video_0038$_$0032', 'video_0038$_$0020', 'video_0055$_$0030']; low: 46 in pool, drawn ['video_0048$_$0022', 'video_0045$_$0047', 'video_0041$_$0017']
+2026-11-09T16:03:04Z INFO cmc      audio     high: 46 in pool, drawn ['video_0054$_$0137', 'video_0006$_$0015', 'video_0024$_$0091']; low: 46 in pool, drawn ['video_0011$_$0020', 'video_0056$_$0060', 'video_0025$_$0053']
+2026-11-09T16:03:04Z INFO cmc      visual    high: 46 in pool, drawn ['video_0054$_$0040', 'video_0051$_$0038', 'video_0050$_$0010']; low: 46 in pool, drawn ['video_0045$_$0089', 'video_0053$_$0038', 'video_0009$_$0011']
+2026-11-09T16:03:04Z INFO shift    text      high: 46 in pool, drawn ['video_0023$_$0007', 'video_0027$_$0008', 'video_0037$_$0017']; low: 46 in pool, drawn ['video_0056$_$0080', 'video_0058$_$0004', 'video_0040$_$0025']
+2026-11-09T16:03:04Z INFO shift    audio     high: 46 in pool, drawn ['video_0056$_$0063', 'video_0054$_$0106', 'video_0022$_$0007']; low: 46 in pool, drawn ['video_0038$_$0042', 'video_0011$_$0017', 'video_0039$_$0005']
+2026-11-09T16:03:04Z INFO shift    visual    high: 46 in pool, drawn ['video_0026$_$0020', 'video_0041$_$0031', 'video_0054$_$0037']; low: 46 in pool, drawn ['video_0038$_$0009', 'video_0016$_$0033', 'video_0025$_$0013']
+2026-11-09T16:03:04Z INFO leakage  text      high: 46 in pool, drawn ['video_0030$_$0042', 'video_0042$_$0018', 'video_0037$_$0015']; low: 46 in pool, drawn ['video_0025$_$0033', 'video_0002$_$0032', 'video_0033$_$0010']
+2026-11-09T16:03:04Z INFO leakage  audio     high: 46 in pool, drawn ['video_0043$_$0043', 'video_0010$_$0007', 'video_0053$_$0060']; low: 46 in pool, drawn ['video_0040$_$0051', 'video_0023$_$0010', 'video_0053$_$0037']
+2026-11-09T16:03:04Z INFO leakage  visual    high: 46 in pool, drawn ['video_0025$_$0014', 'video_0021$_$0005', 'video_0027$_$0035']; low: 46 in pool, drawn ['video_0053$_$0007', 'video_0047$_$0016', 'video_0040$_$0025']
+2026-11-09T16:03:04Z INFO wcg      gating    high: 46 in pool, drawn ['video_0024$_$0082', 'video_0047$_$0044', 'video_0015$_$0035']; low: 46 in pool, drawn ['video_0010$_$0037', 'video_0003$_$0006', 'video_0025$_$0017']
+2026-11-09T16:03:04Z INFO wcg      attention high: 46 in pool, drawn ['video_0043$_$0026', 'video_0022$_$0019', 'video_0011$_$0021']; low: 46 in pool, drawn ['video_0016$_$0016', 'video_0046$_$0053', 'video_0035$_$0035']
+2026-11-09T16:03:06Z INFO main: 48 examples, 0 overlapping units/rows
+2026-11-09T16:03:08Z INFO all_rq: 84 examples, 5 overlapping units/rows
+2026-11-09T16:03:08Z INFO run qualitative_20261109T160303Z_seed0 completed after 5.7 s

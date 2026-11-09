@@ -1,0 +1,10 @@
+2026-11-09T15:57:28Z INFO run qualitative_20261109T155728Z_seed0 started: seed 0, device cuda, config sha256 96a041d24442, commit 7f24c6f666fa (uncommitted changes)
+2026-11-09T15:57:31Z ERROR run failed
+Traceback (most recent call last):
+  File "C:\Users\Saanvi S\Major_Project\distribution_preserving_counterfactual_msa\experiments\p29_qualitative_analysis.py", line 194, in main
+    close(np.mean(v), p18["main"][m][c]["leakage"][k]["estimate"], f"P18 mean leakage {c} {m}->{k}", checks)
+  File "C:\Users\Saanvi S\Major_Project\distribution_preserving_counterfactual_msa\experiments\p29_qualitative_analysis.py", line 91, in close
+    assert d <= TOL, f"{what}: {a} != {b} (|d| = {d})"
+           ^^^^^^^^
+AssertionError: P18 mean leakage proposed text->audio: 0.434337854385376 != 0.434337839500518 (|d| = 1.4884857957309094e-08)
+2026-11-09T15:57:31Z INFO run qualitative_20261109T155728Z_seed0 failed after 2.4 s
