@@ -157,6 +157,20 @@ Recorded on #16 by @lucenity0. Where they differ from earlier instructions, thes
    - Always state the G5 caveat: audio and visual occlusion barely change the error (P24), so the CMC–sensitivity
      relationship rests mostly on text.
    - G6 (P28) and every stopping rule still take the BLOCKED path.
+8. **G6 NEEDS-JUDGEMENT (P28) is recorded as is, and the generalization claim is narrowed.** This is a team decision by
+   @lucenity0 on #29, 2026-11-09, following the gate's action "Narrow generalization claims". It is not relabelled
+   PASS, and there is no re-run, exclusion or redefinition (for example, no re-run without the 119 all-zero visual
+   training rows).
+   - MOSEI claim, in these terms: on CMU-MOSEI, the primary distribution-shift result (9/9 MMD² comparisons) and
+     seed-stability (G4 rule) reproduce. The secondary k-NN check fails for visual against zero masking. The post-hoc,
+     descriptive explanation is that 119 all-zero visual training rows in the release make a zero-masked vector
+     coincide with real training points. It is a limitation of that measure on this release, not evidence that zero
+     masking is natural. Behavioral validity (G5 rule) does not reproduce.
+   - Always state that MOSEI has no unimodal labels, so the candidate rule uses the multimodal label (P28 decision 1).
+     MOSEI therefore tests a weaker variant of the method.
+   - Proposed vs random is a mixed finding: indistinguishable on CH-SIMS, but a small significant advantage on MOSEI
+     (stability +0.062, CMC–corruption ρ +0.053). Decision 7's "not distinguishable from a random training
+     replacement" applies to CH-SIMS.
 
 ## Experiment log format (`paper/experiment_log/PNN.md`)
 
