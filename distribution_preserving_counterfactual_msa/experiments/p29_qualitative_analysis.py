@@ -528,7 +528,7 @@ def figure_f9(examples: list[dict[str, Any]], cats, version: str, fig_dir: Path)
                     y += 0.6
             ax.set_xlim(-0.03, 1.62)
             ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
-            ax.set_xlabel("Learned weight w_m (filled) vs own normalized contribution C_m (hollow)", fontsize=8, color=INK_2)
+            ax.set_xlabel("Learned weight w_m (filled) vs own contribution C_m (hollow)", fontsize=8, color=INK_2)
         ax.set_ylim(y, -0.2)
         ax.set_yticks(ticks, labels_, fontsize=7.2, color=INK_2, family="monospace")
         ax.set_title(f"{spec['title']}", loc="left", fontsize=10, color=INK, pad=8)
