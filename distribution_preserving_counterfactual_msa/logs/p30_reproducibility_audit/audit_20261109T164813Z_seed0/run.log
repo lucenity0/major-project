@@ -1,0 +1,4 @@
+2026-11-09T16:48:13Z INFO run audit_20261109T164813Z_seed0 started: seed 0, device cuda, config sha256 96a041d24442, commit 9bb6dbc2fdc1 (uncommitted changes)
+2026-11-09T16:48:13Z INFO K1 Baseline-performance table matches the stored results        PASS (as found FAIL)   0.3s
+2026-11-09T16:48:13Z INFO final: {'PASS': 1, 'FAIL': 0, 'NOT APPLICABLE': 0} | as found: {'PASS': 0, 'FAIL': 1, 'NOT APPLICABLE': 0} | stopping-rule items failed: []
+2026-11-09T16:48:13Z INFO run audit_20261109T164813Z_seed0 completed after 0.8 s

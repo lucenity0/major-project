@@ -1,0 +1,10 @@
+2026-11-09T16:39:40Z INFO run audit_20261109T163940Z_seed0 started: seed 0, device cuda, config sha256 96a041d24442, commit 9bb6dbc2fdc1 (uncommitted changes)
+2026-11-09T16:39:43Z INFO K3 No result file changed after it was recorded or consumed     PASS (as found PASS)   2.6s
+2026-11-09T16:39:45Z INFO A4 CH-SIMS statistics from training rows only                   PASS (as found PASS)   1.8s
+2026-11-09T16:39:45Z INFO C1 Every candidate is a usable training row                     PASS (as found PASS)   0.3s
+2026-11-09T16:39:46Z INFO I1 Nothing refers to the excluded projects                      PASS (as found PASS)   1.0s
+2026-11-09T16:39:46Z INFO I2 Every import from an allowed source                          FAIL (as found FAIL)   0.4s
+2026-11-09T16:39:46Z INFO I4 SR6: no extra mechanism in the method                        PASS (as found PASS)   0.1s
+2026-11-09T16:39:47Z INFO K4 P15's ratings untouched (decision 1)                         FAIL (as found FAIL)   0.2s
+2026-11-09T16:39:47Z INFO final: {'PASS': 5, 'FAIL': 2, 'NOT APPLICABLE': 0} | as found: {'PASS': 5, 'FAIL': 2, 'NOT APPLICABLE': 0} | stopping-rule items failed: ['I2']
+2026-11-09T16:39:47Z INFO run audit_20261109T163940Z_seed0 completed after 6.9 s
