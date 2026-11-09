@@ -1,0 +1,50 @@
+id,category,title,status_as_found,status_final,stopping_rules,checks,failed,summary
+A1,Data leakage,Official CH-SIMS splits used unchanged,PASS,PASS,"SR1, SR2",3,0,all 3 checks pass
+A2,Data leakage,Splits disjoint at sample level; the known duplicate is handled,PASS,PASS,"SR1, SR2",4,0,all 4 checks pass
+A3,Data leakage,Test set unmodified and complete,PASS,PASS,"SR1, SR2",9,0,all 9 checks pass
+A4,Data leakage,CH-SIMS statistics from training rows only,PASS,PASS,"SR1, SR2",20,0,all 20 checks pass
+A5,Data leakage,CMU-MOSEI statistics from training rows only,PASS,PASS,"SR1, SR2",11,0,all 11 checks pass
+A6,Data leakage,"Probes fitted on training rows, alpha chosen on validation",PASS,PASS,"SR1, SR2",15,0,all 15 checks pass
+B1,Test-set tuning,Every trained model family selected on validation only,PASS,PASS,"SR2, SR3",9,0,all 9 checks pass
+B2,Test-set tuning,Pre-registration precedes the results it governs,PASS,PASS,"SR2, SR3",28,0,all 28 checks pass
+B3,Test-set tuning,SR3: intervention definitions unchanged after any result,PASS,PASS,"SR2, SR3",8,0,all 8 checks pass
+B4,Test-set tuning,Frozen models never retrained,PASS,PASS,"SR2, SR3",32,0,all 32 checks pass
+B5,Test-set tuning,MOSEI used the frozen CH-SIMS method and thresholds,PASS,PASS,"SR2, SR3",5,0,all 5 checks pass
+C1,Candidate leakage,Every candidate is a usable training row,PASS,PASS,SR2,4,0,all 4 checks pass
+C2,Candidate leakage,CH-SIMS candidate replay with the test labels scrambled,PASS,PASS,SR2,4,0,all 4 checks pass
+C3,Candidate leakage,MOSEI candidate replay with the test labels scrambled,PASS,PASS,SR2,2,0,all 2 checks pass
+C4,Candidate leakage,Reuse cut-off tau uses training and validation originals only,PASS,PASS,SR2,2,0,all 2 checks pass
+D1,Inconsistent preprocessing,Every consumer used the same frozen preprocessing,PASS,PASS,,10,0,all 10 checks pass
+D2,Inconsistent preprocessing,Frozen predictions reproduce,PASS,PASS,,1,0,all 1 checks pass
+D3,Inconsistent preprocessing,Intervention predictions reproduce from committed code (raw-space path),PASS,PASS,,13,0,all 13 checks pass
+D4,Inconsistent preprocessing,MOSEI uses the same pipeline,PASS,PASS,,6,0,all 6 checks pass
+E1,Random seeds,Every run records its seed,PASS,PASS,,3,0,all 3 checks pass
+E2,Random seeds,Seeded randomness reproduces,PASS,PASS,,2,0,all 2 checks pass
+E3,Random seeds,The test suite passes,PASS,PASS,,1,0,all 1 checks pass
+E4,Random seeds,Retraining reproducibility of the frozen models,NOT APPLICABLE,NOT APPLICABLE,,0,0,"The protocol forbids retraining the frozen baseline after P09, so it is not re-run. Determinism was shown before freezing: P00 trained twice on CPU (and on CUDA) with bit-identical weights."
+F1,Missing experiment logs,Every prompt has a complete experiment log,PASS,PASS,,31,0,all 31 checks pass
+F2,Missing experiment logs,Every prompt ran on the one machine,PASS,PASS,,4,0,all 4 checks pass
+F3,Missing experiment logs,Every results folder is complete,PASS,PASS,,31,0,all 31 checks pass
+F4,Missing experiment logs,Every canonical run is accounted for,FAIL,FAIL,,57,1,1 of 57 checks failed: canonical audit_20261104T142343Z_seed0
+F5,Missing experiment logs,Every prompt issue closed through a merged PR,PASS,PASS,,30,0,all 30 checks pass
+G1,Undocumented thresholds,Gate outcomes consistent everywhere,PASS,PASS,,15,0,all 15 checks pass
+G2,Undocumented thresholds,Every threshold documented and equal to the code,PASS,PASS,,25,0,all 25 checks pass
+G3,Undocumented thresholds,Every log documents its decisions,PASS,PASS,,31,0,all 31 checks pass
+H1,Inconsistent feature extraction,Source releases are the published files,PASS,PASS,,6,0,all 6 checks pass
+H2,Inconsistent feature extraction,CH-SIMS features rebuild exactly,PASS,PASS,,9,0,all 9 checks pass
+H3,Inconsistent feature extraction,Array hashes and dimensions consistent,PASS,PASS,,6,0,all 6 checks pass
+H4,Inconsistent feature extraction,Re-encoding checks recorded as passing,PASS,PASS,,7,0,all 7 checks pass
+H5,Inconsistent feature extraction,MOSEI data audit reproduces from committed code,PASS,PASS,,2,0,all 2 checks pass
+H6,Inconsistent feature extraction,Missing-modality imputation consistent,NOT APPLICABLE,NOT APPLICABLE,,0,0,"FEATURE_SPEC §4 imputation never fires: missing flags CH-SIMS {'text': 0, 'audio': 0, 'visual': 0}, CMU-MOSEI {'text': 0, 'audio': 0, 'visual': 0}; the H2 rebuild gives {'text': 0, 'audio': 0, 'visual': 0}."
+I1,Accidental reuse of RAMWN/TG-RAMWN artifacts,Nothing refers to the excluded projects,PASS,PASS,SR6,2,0,all 2 checks pass
+I2,Accidental reuse of RAMWN/TG-RAMWN artifacts,Every import from an allowed source,FAIL,FAIL,SR6,4,1,1 of 4 checks failed: no sys.path manipulation
+I3,Accidental reuse of RAMWN/TG-RAMWN artifacts,Every model file belongs to this study,PASS,PASS,SR6,45,0,all 45 checks pass
+I4,Accidental reuse of RAMWN/TG-RAMWN artifacts,SR6: no extra mechanism in the method,PASS,PASS,SR6,7,0,all 7 checks pass
+I5,Accidental reuse of RAMWN/TG-RAMWN artifacts,Only this study's repository is used,PASS,PASS,SR6,2,0,all 2 checks pass
+J1,Repository ground rules (issue notes),No AI attribution anywhere,PASS,PASS,,2,0,all 2 checks pass
+J2,Repository ground rules (issue notes),"No data, large files or secrets in git",PASS,PASS,,4,0,all 4 checks pass
+J3,Repository ground rules (issue notes),Every pre-registration commit stays visible,PASS,PASS,,26,0,all 26 checks pass
+K1,Transcription and integrity,Baseline-performance table matches the stored results,FAIL,PASS,,6,0,all 6 checks pass after P30's correction; as found 3 failed: paper/tables/table_02_baseline_performance.md: 70 cells; paper/experiment_log/P08.md: 32 cells; paper/checkpoints/phase-0-1.md: 32 cells
+K2,Transcription and integrity,FROZEN.md matches,PASS,PASS,,3,0,all 3 checks pass
+K3,Transcription and integrity,No result file changed after it was recorded or consumed,PASS,PASS,,2,0,all 2 checks pass
+K4,Transcription and integrity,P15's ratings untouched (decision 1),FAIL,FAIL,,2,1,1 of 2 checks failed: no existing P15 result file modified or deleted (3 modified by 688c10a). Note: evaluator_results.csv: 300 rows; every column except 'inspector' identical to the pre-closure version: True; 'inspector' changed from a personal name (not repeated here) to ['Mandarin-fluent evaluator'].

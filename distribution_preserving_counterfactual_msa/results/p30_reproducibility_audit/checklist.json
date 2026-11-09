@@ -1,0 +1,5050 @@
+{
+  "prompt": "P30",
+  "title": "Reproducibility audit",
+  "run_id": "audit_20261109T201311Z_seed0",
+  "run_dir": "logs/p30_reproducibility_audit/audit_20261109T201311Z_seed0",
+  "git_commit": "075d13a3d2bfe6589da4697ab448dc90374bf7ef",
+  "checklist_spec": "analysis/AUDIT_CHECKLIST.md",
+  "checklist_commit": "9bb6dbc",
+  "as_found_commit": "34ca8f8",
+  "partial": false,
+  "tolerances": {
+    "predictions": 1e-05,
+    "statistics": 1e-09,
+    "float32_relative": 1e-06,
+    "candidate_distance": 1e-06
+  },
+  "summary": {
+    "final": {
+      "PASS": 44,
+      "FAIL": 3,
+      "NOT APPLICABLE": 2
+    },
+    "as_found": {
+      "PASS": 43,
+      "FAIL": 4,
+      "NOT APPLICABLE": 2
+    },
+    "items": 49,
+    "checks": 551
+  },
+  "stopping_rule_items_failed": [
+    "I2"
+  ],
+  "corrections": [
+    {
+      "model": "Text",
+      "metric": "acc2",
+      "kind": "std",
+      "shown": "0.007",
+      "stored": 0.006491202176889008,
+      "abs_diff": 0.0005087978231109918,
+      "doc": "paper/tables/table_02_baseline_performance.md"
+    },
+    {
+      "model": "Text",
+      "metric": "acc2",
+      "kind": "std",
+      "shown": "0.007",
+      "stored": 0.006491202176889008,
+      "abs_diff": 0.0005087978231109918,
+      "doc": "paper/experiment_log/P08.md"
+    },
+    {
+      "model": "Text",
+      "metric": "acc2",
+      "kind": "std",
+      "shown": "0.007",
+      "stored": 0.006491202176889008,
+      "abs_diff": 0.0005087978231109918,
+      "doc": "paper/checkpoints/phase-0-1.md"
+    }
+  ],
+  "figures": [
+    "figures/p30_reproducibility_audit/checklist_overview.png",
+    "figures/p30_reproducibility_audit/preregistration_timeline.png"
+  ],
+  "items": [
+    {
+      "id": "A1",
+      "category": "Data leakage",
+      "stopping_rules": "SR1, SR2",
+      "title": "Official CH-SIMS splits used unchanged",
+      "rule": "manifest split equals label.csv mode for all 2,281 ids; sizes 1,368 / 456 / 457",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "every id in both the manifest and label.csv",
+          "ok": true,
+          "ids": 2281
+        },
+        {
+          "check": "manifest split equals the released mode",
+          "ok": true,
+          "mismatches": 0
+        },
+        {
+          "check": "split sizes 1,368 / 456 / 457",
+          "ok": true,
+          "sizes": {
+            "train": 1368,
+            "test": 457,
+            "valid": 456
+          }
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "A2",
+      "category": "Data leakage",
+      "stopping_rules": "SR1, SR2",
+      "title": "Splits disjoint at sample level; the known duplicate is handled",
+      "rule": "no id in two splits; the train copy video_0049$_$0008 is out of training and the candidate pool",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [
+        "Descriptive: source videos by the splits they occur in (official clip-level split, P01): {'test+train+valid': 58, 'test+train': 1, 'train+valid': 1}."
+      ],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "ids unique (each id in exactly one split)",
+          "ok": true,
+          "rows": 2281
+        },
+        {
+          "check": "duplicate train copy listed with scope train_and_candidate_pool",
+          "ok": true
+        },
+        {
+          "check": "duplicate train copy not a usable training row",
+          "ok": true
+        },
+        {
+          "check": "duplicate train copy never a candidate",
+          "ok": true
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "A3",
+      "category": "Data leakage",
+      "stopping_rules": "SR1, SR2",
+      "title": "Test set unmodified and complete",
+      "rule": "no exclusion touches a test row; every test-level prediction file covers exactly the 457 test ids",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "no exclusion is a test row",
+          "ok": true,
+          "exclusions": [
+            {
+              "id": "video_0027$_$0010",
+              "split": "valid"
+            },
+            {
+              "id": "video_0049$_$0008",
+              "split": "train"
+            }
+          ]
+        },
+        {
+          "check": "457 usable test rows",
+          "ok": true
+        },
+        {
+          "check": "P09 reference: every group covers exactly the 457 test ids",
+          "ok": true,
+          "groups": 5,
+          "bad_groups": []
+        },
+        {
+          "check": "P10: every group covers exactly the 457 test ids",
+          "ok": true,
+          "groups": 20,
+          "bad_groups": []
+        },
+        {
+          "check": "P11: every group covers exactly the 457 test ids",
+          "ok": true,
+          "groups": 20,
+          "bad_groups": []
+        },
+        {
+          "check": "P12: every group covers exactly the 457 test ids",
+          "ok": true,
+          "groups": 50,
+          "bad_groups": []
+        },
+        {
+          "check": "P19: every group covers exactly the 457 test ids",
+          "ok": true,
+          "groups": 110,
+          "bad_groups": []
+        },
+        {
+          "check": "P23: every group covers exactly the 457 test ids",
+          "ok": true,
+          "groups": 220,
+          "bad_groups": []
+        },
+        {
+          "check": "P24: every group covers exactly the 457 test ids",
+          "ok": true,
+          "groups": 50,
+          "bad_groups": []
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "A4",
+      "category": "Data leakage",
+      "stopping_rules": "SR1, SR2",
+      "title": "CH-SIMS statistics from training rows only",
+      "rule": "normalization, P11 means, P12 noise sigma and P13 bandwidths recomputed from the 1,367 training rows equal the stored values",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "1,367 usable training rows",
+          "ok": true
+        },
+        {
+          "check": "text: normalization mean from training rows (float32 source, relative)",
+          "ok": true,
+          "max_rel": 2.5349257575047243e-09
+        },
+        {
+          "check": "text: normalization std from training rows (float32 source, relative)",
+          "ok": true,
+          "max_rel": 4.093618616435142e-09
+        },
+        {
+          "check": "text: normalization n_train = 1,367",
+          "ok": true
+        },
+        {
+          "check": "text: P11 training means recomputed (P11's procedure: float64 mean of the stored training rows)",
+          "ok": true,
+          "max_abs": 0.0
+        },
+        {
+          "check": "text: P11 training means equal the normalization means (float32 source, relative)",
+          "ok": true,
+          "max_rel": 2.5349257575047243e-09
+        },
+        {
+          "check": "text: P13 bandwidth (median training distance, P13's procedure)",
+          "ok": true,
+          "recomputed": 38.6790244453404,
+          "stored": 38.6790244453404
+        },
+        {
+          "check": "audio: normalization mean from training rows (float32 source, relative)",
+          "ok": true,
+          "max_rel": 1.5023688640382357e-09
+        },
+        {
+          "check": "audio: normalization std from training rows (float32 source, relative)",
+          "ok": true,
+          "max_rel": 2.1997835928972416e-09
+        },
+        {
+          "check": "audio: normalization n_train = 1,367",
+          "ok": true
+        },
+        {
+          "check": "audio: P11 training means recomputed (P11's procedure: float64 mean of the stored training rows)",
+          "ok": true,
+          "max_abs": 0.0
+        },
+        {
+          "check": "audio: P11 training means equal the normalization means (float32 source, relative)",
+          "ok": true,
+          "max_rel": 1.5023688640382357e-09
+        },
+        {
+          "check": "audio: P13 bandwidth (median training distance, P13's procedure)",
+          "ok": true,
+          "recomputed": 7.692686687645675,
+          "stored": 7.692686687645675
+        },
+        {
+          "check": "visual: normalization mean from training rows (float32 source, relative)",
+          "ok": true,
+          "max_rel": 9.187306550294796e-09
+        },
+        {
+          "check": "visual: normalization std from training rows (float32 source, relative)",
+          "ok": true,
+          "max_rel": 1.7862697124168348e-08
+        },
+        {
+          "check": "visual: normalization n_train = 1,367",
+          "ok": true
+        },
+        {
+          "check": "visual: P11 training means recomputed (P11's procedure: float64 mean of the stored training rows)",
+          "ok": true,
+          "max_abs": 0.0
+        },
+        {
+          "check": "visual: P11 training means equal the normalization means (float32 source, relative)",
+          "ok": true,
+          "max_rel": 9.187306550294796e-09
+        },
+        {
+          "check": "visual: P13 bandwidth (median training distance, P13's procedure)",
+          "ok": true,
+          "recomputed": 26.710151141079855,
+          "stored": 26.710151141079855
+        },
+        {
+          "check": "P12 noise sigma is the training std of normalization_train.json",
+          "ok": true,
+          "scale_rule": "s x training std per dimension (features/normalization_train.json)"
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "A5",
+      "category": "Data leakage",
+      "stopping_rules": "SR1, SR2",
+      "title": "CMU-MOSEI statistics from training rows only",
+      "rule": "normalization and bandwidths recomputed from the 16,326 MOSEI training rows equal features/mosei/",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "16,326 usable training rows",
+          "ok": true
+        },
+        {
+          "check": "bandwidth computed on 16,326 training rows",
+          "ok": true
+        },
+        {
+          "check": "text: normalization mean (relative)",
+          "ok": true,
+          "max_rel": 8.904352113903355e-10
+        },
+        {
+          "check": "text: normalization std (relative)",
+          "ok": true,
+          "max_rel": 1.32012659916278e-09
+        },
+        {
+          "check": "text: bandwidth (median training distance, P28's procedure)",
+          "ok": true,
+          "recomputed": 38.85787057004798,
+          "stored": 38.85787057004798
+        },
+        {
+          "check": "audio: normalization mean (relative)",
+          "ok": true,
+          "max_rel": 1.8842167912318158e-09
+        },
+        {
+          "check": "audio: normalization std (relative)",
+          "ok": true,
+          "max_rel": 9.235456981274771e-09
+        },
+        {
+          "check": "audio: bandwidth (median training distance, P28's procedure)",
+          "ok": true,
+          "recomputed": 10.610262550442899,
+          "stored": 10.610262550442899
+        },
+        {
+          "check": "visual: normalization mean (relative)",
+          "ok": true,
+          "max_rel": 5.4193931741554e-10
+        },
+        {
+          "check": "visual: normalization std (relative)",
+          "ok": true,
+          "max_rel": 1.0473139439720433e-09
+        },
+        {
+          "check": "visual: bandwidth (median training distance, P28's procedure)",
+          "ok": true,
+          "recomputed": 7.605855040381266,
+          "stored": 7.605855040381266
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "A6",
+      "category": "Data leakage",
+      "stopping_rules": "SR1, SR2",
+      "title": "Probes fitted on training rows, alpha chosen on validation",
+      "rule": "refitted P14 selection probes, P18 leakage probes and P28 MOSEI selection probes give the stored alpha and coefficients",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "P14 selection probe text",
+          "ok": true,
+          "alpha": 1000.0,
+          "max_abs": 0.0
+        },
+        {
+          "check": "P14 selection probe audio",
+          "ok": true,
+          "alpha": 1000.0,
+          "max_abs": 0.0
+        },
+        {
+          "check": "P14 selection probe visual",
+          "ok": true,
+          "alpha": 100.0,
+          "max_abs": 0.0
+        },
+        {
+          "check": "P18 leakage probe text->text",
+          "ok": true,
+          "alpha": 1000.0,
+          "max_abs": 0.0
+        },
+        {
+          "check": "P18 leakage probe text->audio",
+          "ok": true,
+          "alpha": 1000.0,
+          "max_abs": 0.0
+        },
+        {
+          "check": "P18 leakage probe text->visual",
+          "ok": true,
+          "alpha": 10000.0,
+          "max_abs": 0.0
+        },
+        {
+          "check": "P18 leakage probe audio->text",
+          "ok": true,
+          "alpha": 10000.0,
+          "max_abs": 0.0
+        },
+        {
+          "check": "P18 leakage probe audio->audio",
+          "ok": true,
+          "alpha": 1000.0,
+          "max_abs": 0.0
+        },
+        {
+          "check": "P18 leakage probe audio->visual",
+          "ok": true,
+          "alpha": 100.0,
+          "max_abs": 0.0
+        },
+        {
+          "check": "P18 leakage probe visual->text",
+          "ok": true,
+          "alpha": 1000.0,
+          "max_abs": 0.0
+        },
+        {
+          "check": "P18 leakage probe visual->audio",
+          "ok": true,
+          "alpha": 1000.0,
+          "max_abs": 0.0
+        },
+        {
+          "check": "P18 leakage probe visual->visual",
+          "ok": true,
+          "alpha": 100.0,
+          "max_abs": 0.0
+        },
+        {
+          "check": "P28 MOSEI selection probe text (refitted in the C3 replay)",
+          "ok": true,
+          "alpha": 1000.0,
+          "max_abs": 0.0
+        },
+        {
+          "check": "P28 MOSEI selection probe audio (refitted in the C3 replay)",
+          "ok": true,
+          "alpha": 0.1,
+          "max_abs": 0.0
+        },
+        {
+          "check": "P28 MOSEI selection probe visual (refitted in the C3 replay)",
+          "ok": true,
+          "alpha": 10000.0,
+          "max_abs": 0.0
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "B1",
+      "category": "Test-set tuning",
+      "stopping_rules": "SR2, SR3",
+      "title": "Every trained model family selected on validation only",
+      "rule": "selected configuration = arg-min mean validation MAE (ties to grid order); no test column in any grid file",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "P05 text: selected = validation arg-min, no test column",
+          "ok": true,
+          "argmin": 3,
+          "selected": 3,
+          "configs": 12,
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "check": "P06 audio: selected = validation arg-min, no test column",
+          "ok": true,
+          "argmin": 2,
+          "selected": 2,
+          "configs": 12,
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "check": "P07 visual: selected = validation arg-min, no test column",
+          "ok": true,
+          "argmin": 2,
+          "selected": 2,
+          "configs": 12,
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "check": "P08 concatenation: selected = validation arg-min, no test column",
+          "ok": true,
+          "argmin": 2,
+          "selected": 2,
+          "configs": 12,
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "check": "P21 gating: selected = validation arg-min, no test column",
+          "ok": true,
+          "argmin": 7,
+          "selected": 7,
+          "configs": 12,
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "check": "P22 attention: selected = validation arg-min, no test column",
+          "ok": true,
+          "argmin": 11,
+          "selected": 11,
+          "configs": 12,
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "check": "P28 concatenation: selected = validation arg-min, no test column",
+          "ok": true,
+          "argmin": 7,
+          "selected": 7,
+          "configs": 12,
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "check": "P28 gating: selected = validation arg-min, no test column",
+          "ok": true,
+          "argmin": 3,
+          "selected": 3,
+          "configs": 12,
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "check": "P28 attention: selected = validation arg-min, no test column",
+          "ok": true,
+          "argmin": 3,
+          "selected": 3,
+          "configs": 12,
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "B2",
+      "category": "Test-set tuning",
+      "stopping_rules": "SR2, SR3",
+      "title": "Pre-registration precedes the results it governs",
+      "rule": "every canonical run of a governed prompt started after its first pre-registration, on a descendant commit; earlier runs only as declared definition inputs",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [
+        "Amendment 0a433e4 (P15, 2026-10-07T17:36:08Z) governs only the runs made after it: ['evaluator_package_20261015T183252Z_seed0', 'evaluator_score_20261025T094901Z_seed0', 'evaluator_score_20261025T110839Z_seed0', 'posthoc_20261008T115116Z_seed0', 'scale_check_20261102T070239Z_seed0', 'score_20261008T114907Z_seed0']",
+        "Amendment 9d07bb8 (P15, 2026-10-15T18:27:04Z) governs only the runs made after it: ['evaluator_package_20261015T183252Z_seed0', 'evaluator_score_20261025T094901Z_seed0', 'evaluator_score_20261025T110839Z_seed0', 'scale_check_20261102T070239Z_seed0']"
+      ],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "P02: governed by daee976 (P02, 2026-10-01T16:14:30Z)",
+          "ok": true,
+          "canonical_runs": 1,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P03: governed by ea69fcc (P03, 2026-10-05T15:52:57Z)",
+          "ok": true,
+          "canonical_runs": 1,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P05: governed by d45e4fa (P05, 2026-10-05T16:09:46Z)",
+          "ok": true,
+          "canonical_runs": 1,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P06: governed by d45e4fa (P06, 2026-10-05T16:09:46Z)",
+          "ok": true,
+          "canonical_runs": 1,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P07: governed by d45e4fa (P07, 2026-10-05T16:09:46Z)",
+          "ok": true,
+          "canonical_runs": 1,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P08: governed by d45e4fa (P08, 2026-10-05T16:09:46Z)",
+          "ok": true,
+          "canonical_runs": 1,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P10: governed by 885f565 (P10, 2026-10-05T16:45:56Z)",
+          "ok": true,
+          "canonical_runs": 1,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P13: governed by 56cb6e2 (P13, 2026-10-05T16:55:21Z)",
+          "ok": true,
+          "canonical_runs": 1,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P14: governed by adb8490 (P14, 2026-10-05T17:08:58Z)",
+          "ok": true,
+          "canonical_runs": 2,
+          "violations": [],
+          "declared_inputs": [
+            "spec_evidence_20261005T170630Z_seed0"
+          ]
+        },
+        {
+          "check": "P15: governed by cb03a86 (P15, 2026-10-05T17:15:04Z)",
+          "ok": true,
+          "canonical_runs": 6,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P16: governed by adb8490 (P14, 2026-10-05T17:08:58Z)",
+          "ok": true,
+          "canonical_runs": 2,
+          "violations": [],
+          "declared_inputs": [
+            "reuse_cutoff_20261102T072325Z_seed0"
+          ]
+        },
+        {
+          "check": "P16: governed by e8d3d44 (P16, 2026-11-02T07:24:07Z)",
+          "ok": true,
+          "canonical_runs": 2,
+          "violations": [],
+          "declared_inputs": [
+            "reuse_cutoff_20261102T072325Z_seed0"
+          ]
+        },
+        {
+          "check": "P17: governed by adb8490 (P14, 2026-10-05T17:08:58Z)",
+          "ok": true,
+          "canonical_runs": 1,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P17: governed by 0923796 (P17, 2026-11-03T16:36:12Z)",
+          "ok": true,
+          "canonical_runs": 1,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P18: governed by adb8490 (P14, 2026-10-05T17:08:58Z)",
+          "ok": true,
+          "canonical_runs": 1,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P18: governed by f775767 (P18, 2026-11-03T17:37:51Z)",
+          "ok": true,
+          "canonical_runs": 1,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P19: governed by 2bfd823 (P19, 2026-11-03T18:06:11Z)",
+          "ok": true,
+          "canonical_runs": 1,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P20: governed by 8cdc59b (P20, 2026-11-03T18:29:10Z)",
+          "ok": true,
+          "canonical_runs": 1,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P21: governed by 0350686 (P21, 2026-11-03T18:49:57Z)",
+          "ok": true,
+          "canonical_runs": 2,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P22: governed by 0450e65 (P22, 2026-11-03T19:09:51Z)",
+          "ok": true,
+          "canonical_runs": 1,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P23: governed by 6cce348 (P23, 2026-11-04T06:10:35Z)",
+          "ok": true,
+          "canonical_runs": 1,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P24: governed by a545c4d (P24, 2026-11-04T06:43:40Z)",
+          "ok": true,
+          "canonical_runs": 1,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P25: governed by a545c4d (P24, 2026-11-04T06:43:40Z)",
+          "ok": true,
+          "canonical_runs": 1,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P26: governed by b34e4b3 (P26, 2026-11-04T07:58:06Z)",
+          "ok": true,
+          "canonical_runs": 1,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P27: governed by 7845147 (P27, 2026-11-04T08:19:14Z)",
+          "ok": true,
+          "canonical_runs": 1,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P28: governed by 96679ee (P28, 2026-11-04T14:27:23Z)",
+          "ok": true,
+          "canonical_runs": 11,
+          "violations": [],
+          "declared_inputs": [
+            "audit_20261104T142343Z_seed0"
+          ]
+        },
+        {
+          "check": "P29: governed by 7f24c6f (P29, 2026-11-09T15:50:20Z)",
+          "ok": true,
+          "canonical_runs": 1,
+          "violations": [],
+          "declared_inputs": []
+        },
+        {
+          "check": "P30: governed by 9bb6dbc (P30, 2026-11-09T16:22:33Z)",
+          "ok": true,
+          "canonical_runs": 1,
+          "violations": [],
+          "declared_inputs": []
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "B3",
+      "category": "Test-set tuning",
+      "stopping_rules": "SR2, SR3",
+      "title": "SR3: intervention definitions unchanged after any result",
+      "rule": "the six intervention-defining files have exactly one commit; every later commit to another pre-registered spec is named in its owning prompt's log",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "interventions/counterfactual.py: one commit, never modified",
+          "ok": true,
+          "commits": [
+            "f48280c P14: add candidate-selection core and train/validation evidence script (Refs #15)"
+          ]
+        },
+        {
+          "check": "interventions/conventional.py: one commit, never modified",
+          "ok": true,
+          "commits": [
+            "9034091 P10: add conventional interventions, shared runner and zero masking (Refs #11)"
+          ]
+        },
+        {
+          "check": "interventions/CANDIDATE_SPEC.md: one commit, never modified",
+          "ok": true,
+          "commits": [
+            "adb8490 P14: pre-register candidate-selection spec, shift-metric amendment and gate criteria G1-G3 (Refs #15)"
+          ]
+        },
+        {
+          "check": "interventions/CONVENTIONAL_SPEC.md: one commit, never modified",
+          "ok": true,
+          "commits": [
+            "885f565 P10: pre-register the conventional intervention definitions (zero, mean, noise) (Refs #11)"
+          ]
+        },
+        {
+          "check": "corruption/occlusion.py: one commit, never modified",
+          "ok": true,
+          "commits": [
+            "883b319 P24: temporal-occlusion corruption, sensitivity loader, experiment and tests (Refs #25)"
+          ]
+        },
+        {
+          "check": "corruption/CORRUPTION_SPEC.md: one commit, never modified",
+          "ok": true,
+          "commits": [
+            "a545c4d P24: pre-register the controlled corruption spec and the Gate G5 criterion (Refs #25)"
+          ]
+        },
+        {
+          "check": "analysis/QUALITATIVE_SELECTION_SPEC.md: later commit fe6b71f named in P29.md",
+          "ok": true,
+          "subject": "P29: selection module, tests and experiment; spec note on the C1 label-grid comparison found in a trial run (Refs #30)"
+        },
+        {
+          "check": "analysis/SHIFT_METRICS.md: later commit 08260bf named in P16.md",
+          "ok": true,
+          "subject": "P16: fix leave-one-out self-match detection in the k-NN shift to match the SHIFT_METRICS amendment (Refs #17)"
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "B4",
+      "category": "Test-set tuning",
+      "stopping_rules": "SR2, SR3",
+      "title": "Frozen models never retrained",
+      "rule": "frozen_baseline.json checksums match; FrozenBaseline.load() passes for seeds 0-4; each checkpoint committed once; P21, P22, P28 checkpoints match their records and were committed once",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "all 15 frozen_baseline.json SHA-256 values match",
+          "ok": true,
+          "mismatches": []
+        },
+        {
+          "check": "FrozenBaseline.load() asserts pass for seeds 0-4",
+          "ok": true
+        },
+        {
+          "check": "frozen (P08) seed0: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p08_multimodal_concat_baseline/checkpoints/seed0.pt",
+          "commits": 1
+        },
+        {
+          "check": "frozen (P08) seed1: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p08_multimodal_concat_baseline/checkpoints/seed1.pt",
+          "commits": 1
+        },
+        {
+          "check": "frozen (P08) seed2: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p08_multimodal_concat_baseline/checkpoints/seed2.pt",
+          "commits": 1
+        },
+        {
+          "check": "frozen (P08) seed3: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p08_multimodal_concat_baseline/checkpoints/seed3.pt",
+          "commits": 1
+        },
+        {
+          "check": "frozen (P08) seed4: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p08_multimodal_concat_baseline/checkpoints/seed4.pt",
+          "commits": 1
+        },
+        {
+          "check": "P21 gating seed0: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p21_gating_model/checkpoints/seed0.pt",
+          "commits": 1
+        },
+        {
+          "check": "P21 gating seed1: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p21_gating_model/checkpoints/seed1.pt",
+          "commits": 1
+        },
+        {
+          "check": "P21 gating seed2: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p21_gating_model/checkpoints/seed2.pt",
+          "commits": 1
+        },
+        {
+          "check": "P21 gating seed3: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p21_gating_model/checkpoints/seed3.pt",
+          "commits": 1
+        },
+        {
+          "check": "P21 gating seed4: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p21_gating_model/checkpoints/seed4.pt",
+          "commits": 1
+        },
+        {
+          "check": "P22 attention seed0: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p22_attention_model/checkpoints/seed0.pt",
+          "commits": 1
+        },
+        {
+          "check": "P22 attention seed1: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p22_attention_model/checkpoints/seed1.pt",
+          "commits": 1
+        },
+        {
+          "check": "P22 attention seed2: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p22_attention_model/checkpoints/seed2.pt",
+          "commits": 1
+        },
+        {
+          "check": "P22 attention seed3: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p22_attention_model/checkpoints/seed3.pt",
+          "commits": 1
+        },
+        {
+          "check": "P22 attention seed4: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p22_attention_model/checkpoints/seed4.pt",
+          "commits": 1
+        },
+        {
+          "check": "P28 concatenation seed0: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p28_external_mosei/models/concat/seed0.pt",
+          "commits": 1
+        },
+        {
+          "check": "P28 concatenation seed1: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p28_external_mosei/models/concat/seed1.pt",
+          "commits": 1
+        },
+        {
+          "check": "P28 concatenation seed2: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p28_external_mosei/models/concat/seed2.pt",
+          "commits": 1
+        },
+        {
+          "check": "P28 concatenation seed3: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p28_external_mosei/models/concat/seed3.pt",
+          "commits": 1
+        },
+        {
+          "check": "P28 concatenation seed4: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p28_external_mosei/models/concat/seed4.pt",
+          "commits": 1
+        },
+        {
+          "check": "P28 gating seed0: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p28_external_mosei/models/gating/seed0.pt",
+          "commits": 1
+        },
+        {
+          "check": "P28 gating seed1: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p28_external_mosei/models/gating/seed1.pt",
+          "commits": 1
+        },
+        {
+          "check": "P28 gating seed2: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p28_external_mosei/models/gating/seed2.pt",
+          "commits": 1
+        },
+        {
+          "check": "P28 gating seed3: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p28_external_mosei/models/gating/seed3.pt",
+          "commits": 1
+        },
+        {
+          "check": "P28 gating seed4: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p28_external_mosei/models/gating/seed4.pt",
+          "commits": 1
+        },
+        {
+          "check": "P28 attention seed0: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p28_external_mosei/models/attention/seed0.pt",
+          "commits": 1
+        },
+        {
+          "check": "P28 attention seed1: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p28_external_mosei/models/attention/seed1.pt",
+          "commits": 1
+        },
+        {
+          "check": "P28 attention seed2: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p28_external_mosei/models/attention/seed2.pt",
+          "commits": 1
+        },
+        {
+          "check": "P28 attention seed3: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p28_external_mosei/models/attention/seed3.pt",
+          "commits": 1
+        },
+        {
+          "check": "P28 attention seed4: checksum matches, committed once",
+          "ok": true,
+          "path": "results/p28_external_mosei/models/attention/seed4.pt",
+          "commits": 1
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "B5",
+      "category": "Test-set tuning",
+      "stopping_rules": "SR2, SR3",
+      "title": "MOSEI used the frozen CH-SIMS method and thresholds",
+      "rule": "P28 candidates use delta = epsilon = 0.4 with the unchanged CandidateSelector; P28's pre-registration precedes its results",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "P28 candidates.json: delta = epsilon = 0.4",
+          "ok": true,
+          "delta": 0.4,
+          "epsilon": 0.4
+        },
+        {
+          "check": "P28 code constants equal P14's",
+          "ok": true
+        },
+        {
+          "check": "P28 imports the unchanged CandidateSelector",
+          "ok": true
+        },
+        {
+          "check": "interventions/counterfactual.py never modified (B3)",
+          "ok": true
+        },
+        {
+          "check": "every canonical P28 run after 96679ee or a declared data-audit input (B2)",
+          "ok": true,
+          "runs": 11
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "C1",
+      "category": "Candidate leakage",
+      "stopping_rules": "SR2",
+      "title": "Every candidate is a usable training row",
+      "rule": "every proposed and random candidate (CH-SIMS and MOSEI) is a usable training row, not the original, not validation/test, not excluded, never byte-identical to the original in the target modality",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "CH-SIMS candidate_id: usable training row, not the original, not validation/test, never identical",
+          "ok": true,
+          "rows": 6837,
+          "not_usable_train": 0,
+          "is_original": 0,
+          "identical_to_original": 0,
+          "missing": 0
+        },
+        {
+          "check": "CH-SIMS random_candidate_id: usable training row, not the original, not validation/test, never identical",
+          "ok": true,
+          "rows": 6837,
+          "not_usable_train": 0,
+          "is_original": 0,
+          "identical_to_original": 0,
+          "missing": 0
+        },
+        {
+          "check": "MOSEI candidate_id: usable training row, not the original, not validation/test, never identical",
+          "ok": true,
+          "rows": 19590,
+          "not_usable_train": 0,
+          "is_original": 0,
+          "identical_to_original": 0,
+          "missing": 0
+        },
+        {
+          "check": "MOSEI random_candidate_id: usable training row, not the original, not validation/test, never identical",
+          "ok": true,
+          "rows": 19590,
+          "not_usable_train": 0,
+          "is_original": 0,
+          "identical_to_original": 0,
+          "missing": 0
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "C2",
+      "category": "Candidate leakage",
+      "stopping_rules": "SR2",
+      "title": "CH-SIMS candidate replay with the test labels scrambled",
+      "rule": "the committed P14 code reproduces candidates.csv and selection_probes.json; scrambled test labels leave the output identical",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [
+        "Stored candidates.csv has 6837 rows (train, valid and test originals x 3 modalities)."
+      ],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "true labels: candidates.csv reproduced (6837 rows)",
+          "ok": true,
+          "byte_identical": true,
+          "identical": true,
+          "exact_column_mismatches": 0,
+          "max_abs_numeric": 0.0,
+          "rows": 6837
+        },
+        {
+          "check": "true labels: selection_probes.json reproduced",
+          "ok": true,
+          "max_abs": 0.0
+        },
+        {
+          "check": "test labels scrambled: candidates.csv reproduced (6837 rows)",
+          "ok": true,
+          "byte_identical": true,
+          "identical": true,
+          "exact_column_mismatches": 0,
+          "max_abs_numeric": 0.0,
+          "rows": 6837
+        },
+        {
+          "check": "test labels scrambled: selection_probes.json reproduced",
+          "ok": true,
+          "max_abs": 0.0
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "C3",
+      "category": "Candidate leakage",
+      "stopping_rules": "SR2",
+      "title": "MOSEI candidate replay with the test labels scrambled",
+      "rule": "the committed P28 code, with every test row's label replaced by a random value, reproduces P28's candidates.csv",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "test labels scrambled: P28 candidates.csv reproduced",
+          "ok": true,
+          "byte_identical": true,
+          "identical": true,
+          "exact_column_mismatches": 0,
+          "max_abs_numeric": 0.0,
+          "rows": 19590
+        },
+        {
+          "check": "test labels scrambled: P28 selection_probes.json reproduced",
+          "ok": true,
+          "probes": {
+            "text": {
+              "ok": true,
+              "alpha": 1000.0,
+              "max_abs": 0.0
+            },
+            "audio": {
+              "ok": true,
+              "alpha": 0.1,
+              "max_abs": 0.0
+            },
+            "visual": {
+              "ok": true,
+              "alpha": 10000.0,
+              "max_abs": 0.0
+            }
+          }
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "C4",
+      "category": "Candidate leakage",
+      "stopping_rules": "SR2",
+      "title": "Reuse cut-off tau uses training and validation originals only",
+      "rule": "tau recomputed from the train/valid rows of candidates.csv equals reuse_cutoff.json; the recorded candidates hash matches",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "recorded candidates SHA-256 matches",
+          "ok": true
+        },
+        {
+          "check": "tau recomputed (90th percentile, train + valid)",
+          "ok": true,
+          "recomputed": {
+            "audio": 0.06656912948061448,
+            "text": 0.02857142857142857,
+            "visual": 0.01978021978021978
+          },
+          "stored": {
+            "audio": 0.06656912948061448,
+            "text": 0.02857142857142857,
+            "visual": 0.01978021978021978
+          }
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "D1",
+      "category": "Inconsistent preprocessing",
+      "stopping_rules": null,
+      "title": "Every consumer used the same frozen preprocessing",
+      "rule": "every recorded SHA-256 of the normalization, manifest, exclusions and feature arrays equals the current file and the frozen record",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "data/splits/exclusions.csv: frozen record = current file",
+          "ok": true,
+          "frozen": "3f73fbfda85b445252e5c110fb9e3170c489c9c5f3ce1bf8c39474f1abc51782",
+          "current": "3f73fbfda85b445252e5c110fb9e3170c489c9c5f3ce1bf8c39474f1abc51782"
+        },
+        {
+          "check": "features/audio/ch_sims_audio_raw.npy: frozen record = current file",
+          "ok": true,
+          "frozen": "9ac86e889ce653b4583ad17c10a254df81068c4af2fb0ff7fb01952531caee73",
+          "current": "9ac86e889ce653b4583ad17c10a254df81068c4af2fb0ff7fb01952531caee73"
+        },
+        {
+          "check": "features/audio/ch_sims_audio_z.npy: frozen record = current file",
+          "ok": true,
+          "frozen": "58595089835b27b7711058389c265eb922d9f2eb54303ad8cc840ca7a0fd6a03",
+          "current": "58595089835b27b7711058389c265eb922d9f2eb54303ad8cc840ca7a0fd6a03"
+        },
+        {
+          "check": "features/manifest.csv: frozen record = current file",
+          "ok": true,
+          "frozen": "fbaab9f28baac30db9e1fcd7d1d7da7cb36b32c9de23417f427bda4d33cdc81b",
+          "current": "fbaab9f28baac30db9e1fcd7d1d7da7cb36b32c9de23417f427bda4d33cdc81b"
+        },
+        {
+          "check": "features/normalization_train.json: frozen record = current file",
+          "ok": true,
+          "frozen": "e2c824176c9370993e5ae90dfc7850b8b7da11d6bd69ecaf9e9cb498d8290130",
+          "current": "e2c824176c9370993e5ae90dfc7850b8b7da11d6bd69ecaf9e9cb498d8290130"
+        },
+        {
+          "check": "features/text/ch_sims_text_raw.npy: frozen record = current file",
+          "ok": true,
+          "frozen": "4afccf2b58912131cc45c4fa82b9a4e172fc94494338ede79af72e27a4f0380c",
+          "current": "4afccf2b58912131cc45c4fa82b9a4e172fc94494338ede79af72e27a4f0380c"
+        },
+        {
+          "check": "features/text/ch_sims_text_z.npy: frozen record = current file",
+          "ok": true,
+          "frozen": "66e95ec499ed8bf2e19ff639ced12e81ce7a989d3442b38fbf3ce90b92e33371",
+          "current": "66e95ec499ed8bf2e19ff639ced12e81ce7a989d3442b38fbf3ce90b92e33371"
+        },
+        {
+          "check": "features/visual/ch_sims_visual_raw.npy: frozen record = current file",
+          "ok": true,
+          "frozen": "e259f26996e3ac5607d8fa05d868ba1baed3a5e4169e27b515ffbf154df9b83e",
+          "current": "e259f26996e3ac5607d8fa05d868ba1baed3a5e4169e27b515ffbf154df9b83e"
+        },
+        {
+          "check": "features/visual/ch_sims_visual_z.npy: frozen record = current file",
+          "ok": true,
+          "frozen": "a41be3141b5a9f3a515a8fdec9d8a39a3aa19a495e39ef556980ce7795d4f689",
+          "current": "a41be3141b5a9f3a515a8fdec9d8a39a3aa19a495e39ef556980ce7795d4f689"
+        },
+        {
+          "check": "all 43 recorded uses in results files equal the current file",
+          "ok": true,
+          "mismatches": []
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "D2",
+      "category": "Inconsistent preprocessing",
+      "stopping_rules": null,
+      "title": "Frozen predictions reproduce",
+      "rule": "5 seeds on validation and test agree with frozen_reference_predictions.csv within 1e-5",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "max |difference| over 5 seeds x (valid + test)",
+          "ok": true,
+          "max_abs": 4.9995422357618224e-08,
+          "rows": 4560
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "D3",
+      "category": "Inconsistent preprocessing",
+      "stopping_rules": null,
+      "title": "Intervention predictions reproduce from committed code (raw-space path)",
+      "rule": "zero, mean, noise (3 severities, regenerated RNG), proposed and random rebuilt for 5 seeds x 3 modalities on test through predict_raw agree with the stored predictions within 1e-5",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "originals vs P19 stored",
+          "ok": true,
+          "max_abs": 4.9995422357618224e-08
+        },
+        {
+          "check": "zero vs P19 predictions.csv",
+          "ok": true,
+          "max_abs": 4.998950958734483e-08
+        },
+        {
+          "check": "mean vs P19 predictions.csv",
+          "ok": true,
+          "max_abs": 4.999008178241393e-08
+        },
+        {
+          "check": "noise_mild vs P19 predictions.csv",
+          "ok": true,
+          "max_abs": 4.999618530288075e-08
+        },
+        {
+          "check": "noise_medium vs P19 predictions.csv",
+          "ok": true,
+          "max_abs": 4.9998855611299575e-08
+        },
+        {
+          "check": "noise_severe vs P19 predictions.csv",
+          "ok": true,
+          "max_abs": 4.998016356339008e-08
+        },
+        {
+          "check": "proposed vs P19 predictions.csv",
+          "ok": true,
+          "max_abs": 4.9990987779913176e-08
+        },
+        {
+          "check": "random vs P19 predictions.csv",
+          "ok": true,
+          "max_abs": 4.99996185565621e-08
+        },
+        {
+          "check": "zero vs its own prompt's predictions.csv (p10_zero_masking)",
+          "ok": true,
+          "max_abs": 4.998950958734483e-08
+        },
+        {
+          "check": "mean vs its own prompt's predictions.csv (p11_mean_replacement)",
+          "ok": true,
+          "max_abs": 4.999008178241393e-08
+        },
+        {
+          "check": "noise_mild vs its own prompt's predictions.csv (p12_noise_intervention)",
+          "ok": true,
+          "max_abs": 4.999618530288075e-08
+        },
+        {
+          "check": "noise_medium vs its own prompt's predictions.csv (p12_noise_intervention)",
+          "ok": true,
+          "max_abs": 4.9998855611299575e-08
+        },
+        {
+          "check": "noise_severe vs its own prompt's predictions.csv (p12_noise_intervention)",
+          "ok": true,
+          "max_abs": 4.998016356339008e-08
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "D4",
+      "category": "Inconsistent preprocessing",
+      "stopping_rules": null,
+      "title": "MOSEI uses the same pipeline",
+      "rule": "pooling rule identical in both feature specs; MOSEI z = (raw - mu) / sigma; array SHA-256 equal features/mosei/feature_spec.json",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "pooling rule identical",
+          "ok": true,
+          "pooling": "mean over valid steps (text: attention-mask tokens incl. [CLS]/[SEP]; audio/visual: first *_lengths frames)"
+        },
+        {
+          "check": "row order rule identical",
+          "ok": true
+        },
+        {
+          "check": "6 MOSEI arrays match their recorded SHA-256 (verified on load)",
+          "ok": true
+        },
+        {
+          "check": "text: z = (raw - mu) / sigma (float32 source, relative)",
+          "ok": true,
+          "max_rel": 3.895278891768611e-07
+        },
+        {
+          "check": "audio: z = (raw - mu) / sigma (float32 source, relative)",
+          "ok": true,
+          "max_rel": 6.171406929933454e-07
+        },
+        {
+          "check": "visual: z = (raw - mu) / sigma (float32 source, relative)",
+          "ok": true,
+          "max_rel": 1.7810303237297929e-07
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "E1",
+      "category": "Random seeds",
+      "stopping_rules": null,
+      "title": "Every run records its seed",
+      "rule": "every meta.json records its seed and deterministic: true; multi-seed results use exactly seeds 0-4",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "all 87 runs record seed and deterministic = true",
+          "ok": true,
+          "runs": 87,
+          "bad": [],
+          "seeds_used": [
+            0
+          ]
+        },
+        {
+          "check": "configured seeds are 0-4",
+          "ok": true
+        },
+        {
+          "check": "every 'seeds' list in results files (17) equals [0, 1, 2, 3, 4]",
+          "ok": true,
+          "bad": []
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "E2",
+      "category": "Random seeds",
+      "stopping_rules": null,
+      "title": "Seeded randomness reproduces",
+      "rule": "P19's 21 primary CMC estimates and 95% CIs recomputed with derive_seed(0, 'bootstrap', 'P19') within 1e-9; P00 determinism smoke test PASS",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "21 P19 primary CMC estimates and CIs reproduced",
+          "ok": true,
+          "max_abs": 0.0
+        },
+        {
+          "check": "P00 smoke test: deterministic CPU and CUDA training, seeded streams",
+          "ok": true,
+          "checks": {
+            "python_version": "PASS",
+            "directory_structure": "PASS",
+            "locked_packages": "PASS",
+            "core_imports": "PASS",
+            "same_machine": "PASS",
+            "seeded_random_streams": "PASS",
+            "dataloader_shuffle_order": "PASS",
+            "deterministic_training_cpu": "PASS",
+            "deterministic_training_cuda": "PASS",
+            "config_roundtrip": "PASS",
+            "matches_previous_run": "PASS",
+            "run_logging": "PASS"
+          }
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "E3",
+      "category": "Random seeds",
+      "stopping_rules": null,
+      "title": "The test suite passes",
+      "rule": "pytest passes in full",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "pytest exit code 0",
+          "ok": true,
+          "summary": "168 passed in 18.07s"
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "E4",
+      "category": "Random seeds",
+      "stopping_rules": null,
+      "title": "Retraining reproducibility of the frozen models",
+      "rule": "N/A by protocol",
+      "status_as_found": "NOT APPLICABLE",
+      "status_final": "NOT APPLICABLE",
+      "not_applicable_reason": "The protocol forbids retraining the frozen baseline after P09, so it is not re-run. Determinism was shown before freezing: P00 trained twice on CPU (and on CUDA) with bit-identical weights.",
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [],
+      "checks_as_found": null
+    },
+    {
+      "id": "F1",
+      "category": "Missing experiment logs",
+      "stopping_rules": null,
+      "title": "Every prompt has a complete experiment log",
+      "rule": "P00-P30 logs exist with the header lines and the eight sections; '## In plain words' from P15 on",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": [],
+      "checks": [
+        {
+          "check": "P00.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P01.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P02.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P03.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P04.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P05.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P06.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P07.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P08.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P09.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P10.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P11.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P12.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P13.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P14.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P15.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P16.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P17.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P18.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P19.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P20.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P21.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P22.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P23.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P24.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P25.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P26.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P27.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P28.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P29.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P30.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        }
+      ],
+      "checks_as_found": [
+        {
+          "check": "P00.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P01.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P02.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P03.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P04.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P05.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P06.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P07.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P08.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P09.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P10.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P11.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P12.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P13.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P14.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P15.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P16.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P17.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P18.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P19.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P20.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P21.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P22.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P23.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P24.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P25.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P26.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P27.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P28.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P29.md header and sections",
+          "ok": true,
+          "title": true,
+          "issue_line": true,
+          "ran_line": true,
+          "fingerprint": "a4709e9c5b97ab43",
+          "model_line": true,
+          "missing_sections": []
+        },
+        {
+          "check": "P30.md exists",
+          "ok": true,
+          "note": "written by this prompt"
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "category": "Missing experiment logs",
+      "stopping_rules": null,
+      "title": "Every prompt ran on the one machine",
+      "rule": "every log header and every meta.json records a4709e9c5b97ab43 = ENVIRONMENT.md = this machine",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "ENVIRONMENT.md fingerprint",
+          "ok": true,
+          "recorded": "a4709e9c5b97ab43"
+        },
+        {
+          "check": "this machine now",
+          "ok": true,
+          "now": "a4709e9c5b97ab43"
+        },
+        {
+          "check": "every experiment log header",
+          "ok": true,
+          "bad": []
+        },
+        {
+          "check": "every run meta.json (87)",
+          "ok": true,
+          "bad": []
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "F3",
+      "category": "Missing experiment logs",
+      "stopping_rules": null,
+      "title": "Every results folder is complete",
+      "rule": "each of results/p00_* ... p30_* has a machine-readable file (JSON or CSV) and a report.md",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "P00: p00_create_project",
+          "ok": true
+        },
+        {
+          "check": "P01: p01_audit_ch_sims",
+          "ok": true
+        },
+        {
+          "check": "P02: p02_verify_alignment",
+          "ok": true
+        },
+        {
+          "check": "P03: p03_feature_pipeline",
+          "ok": true
+        },
+        {
+          "check": "P04: p04_feature_quality",
+          "ok": true
+        },
+        {
+          "check": "P05: p05_text_baseline",
+          "ok": true
+        },
+        {
+          "check": "P06: p06_audio_baseline",
+          "ok": true
+        },
+        {
+          "check": "P07: p07_visual_baseline",
+          "ok": true
+        },
+        {
+          "check": "P08: p08_multimodal_concat_baseline",
+          "ok": true
+        },
+        {
+          "check": "P09: p09_freeze_baseline",
+          "ok": true
+        },
+        {
+          "check": "P10: p10_zero_masking",
+          "ok": true
+        },
+        {
+          "check": "P11: p11_mean_replacement",
+          "ok": true
+        },
+        {
+          "check": "P12: p12_noise_intervention",
+          "ok": true
+        },
+        {
+          "check": "P13: p13_distribution_shift",
+          "ok": true
+        },
+        {
+          "check": "P14: p14_candidate_replacements",
+          "ok": true
+        },
+        {
+          "check": "P15: p15_manual_inspection",
+          "ok": true
+        },
+        {
+          "check": "P16: p16_compare_distribution_shift",
+          "ok": true
+        },
+        {
+          "check": "P17: p17_semantic_minimality",
+          "ok": true
+        },
+        {
+          "check": "P18: p18_cross_modal_leakage",
+          "ok": true
+        },
+        {
+          "check": "P19: p19_compute_cmc",
+          "ok": true
+        },
+        {
+          "check": "P20: p20_attribution_stability",
+          "ok": true
+        },
+        {
+          "check": "P21: p21_gating_model",
+          "ok": true
+        },
+        {
+          "check": "P22: p22_attention_model",
+          "ok": true
+        },
+        {
+          "check": "P23: p23_weight_contribution_gap",
+          "ok": true
+        },
+        {
+          "check": "P24: p24_controlled_corruption",
+          "ok": true
+        },
+        {
+          "check": "P25: p25_cmc_vs_corruption",
+          "ok": true
+        },
+        {
+          "check": "P26: p26_integrated_quality_table",
+          "ok": true
+        },
+        {
+          "check": "P27: p27_statistical_analysis",
+          "ok": true
+        },
+        {
+          "check": "P28: p28_external_mosei",
+          "ok": true
+        },
+        {
+          "check": "P29: p29_qualitative_analysis",
+          "ok": true
+        },
+        {
+          "check": "P30: written by this run (checked after writing)",
+          "ok": true,
+          "folder": "distribution_preserving_counterfactual_msa/results/p30_reproducibility_audit/"
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "F4",
+      "category": "Missing experiment logs",
+      "stopping_rules": null,
+      "title": "Every canonical run is accounted for",
+      "rule": "every canonical run exists and completed on this machine, from a clean tree or with only later-committed output files of an earlier clean run; every failed or unfinished run is named in its log or unreferenced",
+      "status_as_found": "FAIL",
+      "status_final": "FAIL",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [
+        "canonical audit_20261104T142343Z_seed0"
+      ],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "every referenced run has a meta.json",
+          "ok": true,
+          "missing": []
+        },
+        {
+          "check": "canonical alignment_20261001T172538Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "7f3d509"
+        },
+        {
+          "check": "canonical attention_20261103T191327Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "f720cec"
+        },
+        {
+          "check": "canonical audit_20261001T153642Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "25ff168"
+        },
+        {
+          "check": "canonical audit_20261104T142343Z_seed0",
+          "ok": false,
+          "status": "completed",
+          "dirty": true,
+          "commit": "3da711c",
+          "changed_files": [
+            "M distribution_preserving_counterfactual_msa/analysis/GATE_CRITERIA.md",
+            "M distribution_preserving_counterfactual_msa/experiments/p28_mosei_audit.py",
+            "?? distribution_preserving_counterfactual_msa/analysis/EXTERNAL_MOSEI_SPEC.md",
+            "?? distribution_preserving_counterfactual_msa/analysis/external.py",
+            "?? distribution_preserving_counterfactual_msa/experiments/p28_candidates.py",
+            "?? distribution_preserving_counterfactual_msa/experiments/p28_clip_durations.py",
+            "?? distribution_preserving_counterfactual_msa/experiments/p28_external_mosei.py",
+            "?? distribution_preserving_counterfactual_msa/experiments/p28_mosei_features.py",
+            "?? distribution_preserving_counterfactual_msa/experiments/p28_predict.py",
+            "?? distribution_preserving_counterfactual_msa/experiments/p28_shift.py",
+            "?? distribution_preserving_counterfactual_msa/experiments/p28_train_models.py",
+            "?? distribution_preserving_counterfactual_msa/tests/test_external.py"
+          ],
+          "uncommitted_code_or_specs": [
+            "M distribution_preserving_counterfactual_msa/analysis/GATE_CRITERIA.md",
+            "M distribution_preserving_counterfactual_msa/experiments/p28_mosei_audit.py",
+            "?? distribution_preserving_counterfactual_msa/analysis/EXTERNAL_MOSEI_SPEC.md",
+            "?? distribution_preserving_counterfactual_msa/analysis/external.py",
+            "?? distribution_preserving_counterfactual_msa/experiments/p28_candidates.py",
+            "?? distribution_preserving_counterfactual_msa/experiments/p28_clip_durations.py",
+            "?? distribution_preserving_counterfactual_msa/experiments/p28_external_mosei.py",
+            "?? distribution_preserving_counterfactual_msa/experiments/p28_mosei_features.py",
+            "?? distribution_preserving_counterfactual_msa/experiments/p28_predict.py",
+            "?? distribution_preserving_counterfactual_msa/experiments/p28_shift.py",
+            "?? distribution_preserving_counterfactual_msa/experiments/p28_train_models.py",
+            "?? distribution_preserving_counterfactual_msa/tests/test_external.py"
+          ]
+        },
+        {
+          "check": "canonical behavioral_20261104T071355Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "7f90ad7"
+        },
+        {
+          "check": "canonical build_20261005T155645Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "39fc23b"
+        },
+        {
+          "check": "canonical candidates_20261005T171133Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "1fdedd1"
+        },
+        {
+          "check": "canonical candidates_20261108T043311Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "145998a"
+        },
+        {
+          "check": "canonical clip_durations_20261107T183137Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "65b5e78"
+        },
+        {
+          "check": "canonical cmc_20261103T181215Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "c55bb9b"
+        },
+        {
+          "check": "canonical corruption_20261104T064844Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "883b319"
+        },
+        {
+          "check": "canonical evaluate_20261108T043621Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "b7e2208"
+        },
+        {
+          "check": "canonical evaluator_package_20261015T183252Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "e6b9d1a"
+        },
+        {
+          "check": "canonical evaluator_score_20261025T094901Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "fb6d9b4"
+        },
+        {
+          "check": "canonical evaluator_score_20261025T110839Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "6ebe135"
+        },
+        {
+          "check": "canonical features_20261104T142808Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "96679ee"
+        },
+        {
+          "check": "canonical freeze_20261005T164124Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "9306a1a"
+        },
+        {
+          "check": "canonical gating_20261103T185543Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "17b8f47"
+        },
+        {
+          "check": "canonical integrated_20261104T080501Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "057fc0d"
+        },
+        {
+          "check": "canonical leakage_20261103T174205Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "b303771"
+        },
+        {
+          "check": "canonical mean_20261005T165010Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "c59391e"
+        },
+        {
+          "check": "canonical noise_20261005T165233Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "0241664"
+        },
+        {
+          "check": "canonical posthoc_20261008T115116Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "57d065f"
+        },
+        {
+          "check": "canonical posthoc_gate_init_20261103T190054Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "88c447e"
+        },
+        {
+          "check": "canonical predict_corruption_20261104T151025Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": true,
+          "commit": "0f8f94b",
+          "changed_files": [
+            "?? distribution_preserving_counterfactual_msa/features/mosei/bandwidth.json",
+            "?? distribution_preserving_counterfactual_msa/features/mosei/feature_spec.json",
+            "?? distribution_preserving_counterfactual_msa/features/mosei/manifest.csv",
+            "?? distribution_preserving_counterfactual_msa/features/mosei/normalization_train.json"
+          ],
+          "uncommitted_code_or_specs": []
+        },
+        {
+          "check": "canonical predict_interventions_20261108T043447Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "145998a"
+        },
+        {
+          "check": "canonical qualitative_20261109T160303Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "f20bcb8"
+        },
+        {
+          "check": "canonical quality_20261005T160313Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "31e7721"
+        },
+        {
+          "check": "canonical reuse_cutoff_20261102T072325Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "3b64dbf"
+        },
+        {
+          "check": "canonical scale_check_20261102T070239Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "095018d"
+        },
+        {
+          "check": "canonical score_20261008T114907Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "f49418a"
+        },
+        {
+          "check": "canonical semantic_20261103T164056Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "b685b75"
+        },
+        {
+          "check": "canonical shift_20261005T165909Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "26a15e1"
+        },
+        {
+          "check": "canonical shift_20261102T073702Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "f93418a"
+        },
+        {
+          "check": "canonical shift_20261108T043449Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "145998a"
+        },
+        {
+          "check": "canonical smoke_test_20261001T143221Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "1077131"
+        },
+        {
+          "check": "canonical spec_evidence_20261005T170630Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "f48280c"
+        },
+        {
+          "check": "canonical stability_20261103T183740Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "32d7512"
+        },
+        {
+          "check": "canonical stats_20261104T083449Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "25b1969"
+        },
+        {
+          "check": "canonical train_20261005T161004Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "d45e4fa"
+        },
+        {
+          "check": "canonical train_20261005T161620Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "1427651"
+        },
+        {
+          "check": "canonical train_20261005T162456Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "aab9987"
+        },
+        {
+          "check": "canonical train_20261005T163220Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "d085a1f"
+        },
+        {
+          "check": "canonical train_attention_20261104T143134Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": true,
+          "commit": "320eede",
+          "changed_files": [
+            "?? distribution_preserving_counterfactual_msa/features/mosei/bandwidth.json",
+            "?? distribution_preserving_counterfactual_msa/features/mosei/feature_spec.json",
+            "?? distribution_preserving_counterfactual_msa/features/mosei/manifest.csv",
+            "?? distribution_preserving_counterfactual_msa/features/mosei/normalization_train.json"
+          ],
+          "uncommitted_code_or_specs": []
+        },
+        {
+          "check": "canonical train_concat_20261104T143134Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": true,
+          "commit": "320eede",
+          "changed_files": [
+            "?? distribution_preserving_counterfactual_msa/features/mosei/bandwidth.json",
+            "?? distribution_preserving_counterfactual_msa/features/mosei/feature_spec.json",
+            "?? distribution_preserving_counterfactual_msa/features/mosei/manifest.csv",
+            "?? distribution_preserving_counterfactual_msa/features/mosei/normalization_train.json"
+          ],
+          "uncommitted_code_or_specs": []
+        },
+        {
+          "check": "canonical train_gating_20261104T143134Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": true,
+          "commit": "320eede",
+          "changed_files": [
+            "?? distribution_preserving_counterfactual_msa/features/mosei/bandwidth.json",
+            "?? distribution_preserving_counterfactual_msa/features/mosei/feature_spec.json",
+            "?? distribution_preserving_counterfactual_msa/features/mosei/manifest.csv",
+            "?? distribution_preserving_counterfactual_msa/features/mosei/normalization_train.json"
+          ],
+          "uncommitted_code_or_specs": []
+        },
+        {
+          "check": "canonical wcg_20261104T062125Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "3017116"
+        },
+        {
+          "check": "canonical zero_20261005T164727Z_seed0",
+          "ok": true,
+          "status": "completed",
+          "dirty": false,
+          "commit": "9034091"
+        },
+        {
+          "check": "running run audit_20261104T133402Z_seed0",
+          "ok": true,
+          "named_in_log": false,
+          "referenced": false
+        },
+        {
+          "check": "failed run behavioral_20261104T071022Z_seed0",
+          "ok": true,
+          "named_in_log": true,
+          "referenced": false
+        },
+        {
+          "check": "running run clip_durations_20261104T141811Z_seed0",
+          "ok": true,
+          "named_in_log": false,
+          "referenced": false
+        },
+        {
+          "check": "running run clip_durations_20261107T154450Z_seed0",
+          "ok": true,
+          "named_in_log": false,
+          "referenced": false
+        },
+        {
+          "check": "failed run qualitative_20261109T155728Z_seed0",
+          "ok": true,
+          "named_in_log": true,
+          "referenced": false
+        },
+        {
+          "check": "failed run scale_check_20261102T070135Z_seed0",
+          "ok": true,
+          "named_in_log": false,
+          "referenced": false
+        },
+        {
+          "check": "failed run stats_20261104T082548Z_seed0",
+          "ok": true,
+          "named_in_log": true,
+          "referenced": false
+        },
+        {
+          "check": "failed run stats_20261104T082730Z_seed0",
+          "ok": true,
+          "named_in_log": true,
+          "referenced": false
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "F5",
+      "category": "Missing experiment logs",
+      "stopping_rules": null,
+      "title": "Every prompt issue closed through a merged PR",
+      "rule": "issues P00-P29 are closed, each by a merged PR whose body says 'Closes #issue'",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "P00 (#1) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            33
+          ]
+        },
+        {
+          "check": "P01 (#2) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            34
+          ]
+        },
+        {
+          "check": "P02 (#3) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            35
+          ]
+        },
+        {
+          "check": "P03 (#4) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            36
+          ]
+        },
+        {
+          "check": "P04 (#5) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            37
+          ]
+        },
+        {
+          "check": "P05 (#6) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            38
+          ]
+        },
+        {
+          "check": "P06 (#7) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            39
+          ]
+        },
+        {
+          "check": "P07 (#8) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            40
+          ]
+        },
+        {
+          "check": "P08 (#9) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            41
+          ]
+        },
+        {
+          "check": "P09 (#10) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            42
+          ]
+        },
+        {
+          "check": "P10 (#11) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            43
+          ]
+        },
+        {
+          "check": "P11 (#12) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            44
+          ]
+        },
+        {
+          "check": "P12 (#13) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            45
+          ]
+        },
+        {
+          "check": "P13 (#14) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            46
+          ]
+        },
+        {
+          "check": "P14 (#15) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            47
+          ]
+        },
+        {
+          "check": "P15 (#16) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            48
+          ]
+        },
+        {
+          "check": "P16 (#17) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            50
+          ]
+        },
+        {
+          "check": "P17 (#18) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            51
+          ]
+        },
+        {
+          "check": "P18 (#19) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            52
+          ]
+        },
+        {
+          "check": "P19 (#20) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            53
+          ]
+        },
+        {
+          "check": "P20 (#21) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            54
+          ]
+        },
+        {
+          "check": "P21 (#22) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            55
+          ]
+        },
+        {
+          "check": "P22 (#23) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            56
+          ]
+        },
+        {
+          "check": "P23 (#24) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            57
+          ]
+        },
+        {
+          "check": "P24 (#25) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            58
+          ]
+        },
+        {
+          "check": "P25 (#26) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            59
+          ]
+        },
+        {
+          "check": "P26 (#27) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            61
+          ]
+        },
+        {
+          "check": "P27 (#28) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            62
+          ]
+        },
+        {
+          "check": "P28 (#29) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            63
+          ]
+        },
+        {
+          "check": "P29 (#30) closed by a merged PR",
+          "ok": true,
+          "state": "CLOSED",
+          "prs": [
+            65
+          ]
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "G1",
+      "category": "Undocumented thresholds",
+      "stopping_rules": null,
+      "title": "Gate outcomes consistent everywhere",
+      "rule": "each gate's criterion is in GATE_CRITERIA.md; its outcome agrees across the owner file, P26, P27, RQ summaries and CLAUDE.md",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "SR1: criterion in GATE_CRITERIA.md",
+          "ok": true
+        },
+        {
+          "check": "SR1: recorded FAIL everywhere",
+          "ok": true,
+          "owner": "FAIL"
+        },
+        {
+          "check": "G1: criterion in GATE_CRITERIA.md",
+          "ok": true
+        },
+        {
+          "check": "G1: recorded PASS everywhere",
+          "ok": true,
+          "owner": "PASS",
+          "P26": "PASS",
+          "P27": "PASS",
+          "text": "PASS"
+        },
+        {
+          "check": "G2: criterion in GATE_CRITERIA.md",
+          "ok": true
+        },
+        {
+          "check": "G2: recorded PASS everywhere",
+          "ok": true,
+          "owner": "PASS",
+          "P26": "PASS",
+          "P27": "PASS",
+          "text": "PASS"
+        },
+        {
+          "check": "G3: criterion in GATE_CRITERIA.md",
+          "ok": true
+        },
+        {
+          "check": "G3: recorded FAIL everywhere",
+          "ok": true,
+          "owner": "FAIL",
+          "P26": "FAIL",
+          "P27": "FAIL",
+          "text": "FAIL"
+        },
+        {
+          "check": "G4: criterion in GATE_CRITERIA.md",
+          "ok": true
+        },
+        {
+          "check": "G4: recorded PASS everywhere",
+          "ok": true,
+          "owner": "PASS",
+          "P26": "PASS",
+          "P27": "PASS",
+          "text": "PASS"
+        },
+        {
+          "check": "G5: criterion in GATE_CRITERIA.md",
+          "ok": true
+        },
+        {
+          "check": "G5: recorded FAIL everywhere",
+          "ok": true,
+          "owner": "FAIL",
+          "P26": "FAIL",
+          "P27": "FAIL",
+          "text": "FAIL"
+        },
+        {
+          "check": "G6: criterion in GATE_CRITERIA.md",
+          "ok": true
+        },
+        {
+          "check": "G6: recorded NEEDS-JUDGEMENT everywhere",
+          "ok": true,
+          "owner": "NEEDS-JUDGEMENT",
+          "text": "NEEDS-JUDGEMENT"
+        },
+        {
+          "check": "CLAUDE.md decision 7 keeps G5 FAIL",
+          "ok": true
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "G2",
+      "category": "Undocumented thresholds",
+      "stopping_rules": null,
+      "title": "Every threshold documented and equal to the code",
+      "rule": "each inventory threshold is stated in its spec with the split it was chosen on and equals the value the code uses",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "SR1 I2 transcript similarity",
+          "ok": true,
+          "code_value": "0.9",
+          "documented_value": "0.9",
+          "spec": "analysis/GATE_CRITERIA.md",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "a priori (P02 pre-registration)"
+        },
+        {
+          "check": "SR1 I4 capped-audio minimum frames",
+          "ok": true,
+          "code_value": "360",
+          "documented_value": "360",
+          "spec": "analysis/GATE_CRITERIA.md",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "a priori"
+        },
+        {
+          "check": "SR1 I5 margin / minimum",
+          "ok": true,
+          "code_value": "(0.2, 0.7)",
+          "documented_value": "(0.2, 0.7)",
+          "spec": "analysis/GATE_CRITERIA.md",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "a priori"
+        },
+        {
+          "check": "SR1 I6 recall / margin / minimum",
+          "ok": true,
+          "code_value": "(0.5, 0.3, 0.6)",
+          "documented_value": "(0.5, 0.3, 0.6)",
+          "spec": "analysis/GATE_CRITERIA.md",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "a priori"
+        },
+        {
+          "check": "Visual dimension drop |value| > 1e6",
+          "ok": true,
+          "code_value": "1000000.0",
+          "documented_value": "1000000.0",
+          "spec": "features/FEATURE_SPEC.md",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "training split"
+        },
+        {
+          "check": "Normalization std floor",
+          "ok": true,
+          "code_value": "1e-08",
+          "documented_value": "1e-08",
+          "spec": "features/FEATURE_SPEC.md",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "a priori"
+        },
+        {
+          "check": "Baseline grid hidden / dropout / lr",
+          "ok": true,
+          "code_value": "([64, 128, 256], [0.0, 0.3], [0.001, 0.0001])",
+          "documented_value": "([64, 128, 256], [0.0, 0.3], [0.001, 0.0001])",
+          "spec": "config.yaml",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "validation MAE (selection)"
+        },
+        {
+          "check": "Early stopping patience / max epochs",
+          "ok": true,
+          "code_value": "(20, 200)",
+          "documented_value": "(20, 200)",
+          "spec": "config.yaml",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "a priori (validation MAE monitored)"
+        },
+        {
+          "check": "Bootstrap resamples",
+          "ok": true,
+          "code_value": "1000",
+          "documented_value": "1000",
+          "spec": "analysis/STATISTICAL_ANALYSIS_PLAN.md",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "a priori (problem statement §7)"
+        },
+        {
+          "check": "Noise severities s",
+          "ok": true,
+          "code_value": "(0.5, 1.0, 2.0)",
+          "documented_value": "(0.5, 1.0, 2.0)",
+          "spec": "interventions/CONVENTIONAL_SPEC.md",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "a priori; sigma from training split"
+        },
+        {
+          "check": "k-NN neighbours",
+          "ok": true,
+          "code_value": "5",
+          "documented_value": "5",
+          "spec": "analysis/SHIFT_METRICS.md",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "a priori"
+        },
+        {
+          "check": "MMD bandwidth rule",
+          "ok": true,
+          "code_value": "median heuristic",
+          "documented_value": "median heuristic",
+          "spec": "analysis/SHIFT_METRICS.md",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "training split"
+        },
+        {
+          "check": "Candidate delta (attribute change)",
+          "ok": true,
+          "code_value": "0.4",
+          "documented_value": "0.4",
+          "spec": "interventions/CANDIDATE_SPEC.md",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "a priori"
+        },
+        {
+          "check": "Candidate epsilon (non-target)",
+          "ok": true,
+          "code_value": "0.4",
+          "documented_value": "0.4",
+          "spec": "interventions/CANDIDATE_SPEC.md",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "validation coverage (training + validation evidence)"
+        },
+        {
+          "check": "Candidate nuisance ratio bounds",
+          "ok": true,
+          "code_value": "(0.5, 2.0)",
+          "documented_value": "(0.5, 2.0)",
+          "spec": "interventions/CANDIDATE_SPEC.md",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "a priori"
+        },
+        {
+          "check": "Probe alpha grid",
+          "ok": true,
+          "code_value": "(0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0)",
+          "documented_value": "(0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0)",
+          "spec": "interventions/CANDIDATE_SPEC.md",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "validation MSE (selection)"
+        },
+        {
+          "check": "MOSEI delta / epsilon (frozen)",
+          "ok": true,
+          "code_value": "(0.4, 0.4)",
+          "documented_value": "(0.4, 0.4)",
+          "spec": "analysis/EXTERNAL_MOSEI_SPEC.md",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "frozen from CH-SIMS"
+        },
+        {
+          "check": "P15 soundness bands",
+          "ok": true,
+          "code_value": "('sound', 'NEEDS-JUDGEMENT', 'NEEDS-JUDGEMENT', 'unsound')",
+          "documented_value": "('sound', 'NEEDS-JUDGEMENT', 'NEEDS-JUDGEMENT', 'unsound')",
+          "spec": "interventions/INSPECTION_PROTOCOL.md",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "a priori"
+        },
+        {
+          "check": "Reuse cut-off percentile",
+          "ok": true,
+          "code_value": "90",
+          "documented_value": "90",
+          "spec": "analysis/GATE_CRITERIA.md",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "training + validation originals"
+        },
+        {
+          "check": "G4 chance level of pairwise agreement",
+          "ok": true,
+          "code_value": "0.5",
+          "documented_value": "0.5",
+          "spec": "analysis/STABILITY_SPEC.md",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "a priori"
+        },
+        {
+          "check": "Corruption severities",
+          "ok": true,
+          "code_value": "(0.25, 0.5, 0.75)",
+          "documented_value": "(0.25, 0.5, 0.75)",
+          "spec": "corruption/CORRUPTION_SPEC.md",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "a priori"
+        },
+        {
+          "check": "Significance level",
+          "ok": true,
+          "code_value": "0.05",
+          "documented_value": "0.05",
+          "spec": "analysis/STATISTICAL_ANALYSIS_PLAN.md",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "a priori"
+        },
+        {
+          "check": "P29 tails K = ceil(N/10), k = 3 per pole",
+          "ok": true,
+          "code_value": "(10, 3)",
+          "documented_value": "(10, 3)",
+          "spec": "analysis/QUALITATIVE_SELECTION_SPEC.md",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "test pool (illustration only; tunes nothing)"
+        },
+        {
+          "check": "P29 label-grid tolerance",
+          "ok": true,
+          "code_value": "1e-09",
+          "documented_value": "1e-09",
+          "spec": "analysis/QUALITATIVE_SELECTION_SPEC.md",
+          "documented": true,
+          "code_equals_spec": true,
+          "chosen_on": "a priori"
+        },
+        {
+          "check": "only P29's illustration thresholds use the test pool",
+          "ok": true,
+          "test_based": [
+            "P29 tails K = ceil(N/10), k = 3 per pole"
+          ]
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "G3",
+      "category": "Undocumented thresholds",
+      "stopping_rules": null,
+      "title": "Every log documents its decisions",
+      "rule": "every experiment log has a non-empty '## Decisions and thresholds' section",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "P00",
+          "ok": true,
+          "lines": 28
+        },
+        {
+          "check": "P01",
+          "ok": true,
+          "lines": 10
+        },
+        {
+          "check": "P02",
+          "ok": true,
+          "lines": 10
+        },
+        {
+          "check": "P03",
+          "ok": true,
+          "lines": 19
+        },
+        {
+          "check": "P04",
+          "ok": true,
+          "lines": 3
+        },
+        {
+          "check": "P05",
+          "ok": true,
+          "lines": 11
+        },
+        {
+          "check": "P06",
+          "ok": true,
+          "lines": 6
+        },
+        {
+          "check": "P07",
+          "ok": true,
+          "lines": 2
+        },
+        {
+          "check": "P08",
+          "ok": true,
+          "lines": 3
+        },
+        {
+          "check": "P09",
+          "ok": true,
+          "lines": 9
+        },
+        {
+          "check": "P10",
+          "ok": true,
+          "lines": 7
+        },
+        {
+          "check": "P11",
+          "ok": true,
+          "lines": 2
+        },
+        {
+          "check": "P12",
+          "ok": true,
+          "lines": 4
+        },
+        {
+          "check": "P13",
+          "ok": true,
+          "lines": 7
+        },
+        {
+          "check": "P14",
+          "ok": true,
+          "lines": 18
+        },
+        {
+          "check": "P15",
+          "ok": true,
+          "lines": 19
+        },
+        {
+          "check": "P16",
+          "ok": true,
+          "lines": 18
+        },
+        {
+          "check": "P17",
+          "ok": true,
+          "lines": 13
+        },
+        {
+          "check": "P18",
+          "ok": true,
+          "lines": 16
+        },
+        {
+          "check": "P19",
+          "ok": true,
+          "lines": 17
+        },
+        {
+          "check": "P20",
+          "ok": true,
+          "lines": 18
+        },
+        {
+          "check": "P21",
+          "ok": true,
+          "lines": 19
+        },
+        {
+          "check": "P22",
+          "ok": true,
+          "lines": 25
+        },
+        {
+          "check": "P23",
+          "ok": true,
+          "lines": 25
+        },
+        {
+          "check": "P24",
+          "ok": true,
+          "lines": 41
+        },
+        {
+          "check": "P25",
+          "ok": true,
+          "lines": 20
+        },
+        {
+          "check": "P26",
+          "ok": true,
+          "lines": 19
+        },
+        {
+          "check": "P27",
+          "ok": true,
+          "lines": 16
+        },
+        {
+          "check": "P28",
+          "ok": true,
+          "lines": 29
+        },
+        {
+          "check": "P29",
+          "ok": true,
+          "lines": 22
+        },
+        {
+          "check": "P30",
+          "ok": true,
+          "lines": 18
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "H1",
+      "category": "Inconsistent feature extraction",
+      "stopping_rules": null,
+      "title": "Source releases are the published files",
+      "rule": "unaligned_39.pkl and unaligned_50.pkl match the published MMSA SHA-256; label.csv and Raw.zip match P01/P28 records",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "CH-SIMS unaligned_39.pkl = published",
+          "ok": true,
+          "sha256": "c9e20c13ec0454d98bb9c1e520e490c75146bfa2dfeeea78d84de047dbdd442f"
+        },
+        {
+          "check": "CH-SIMS label.csv = P01 record",
+          "ok": true,
+          "sha256": "c7cdb97d9270b8cd975fd01cbf9b79e3526162be73634a50e0c622acdf16ae15"
+        },
+        {
+          "check": "CH-SIMS Raw.zip = P01 record",
+          "ok": true,
+          "sha256": "350095692dfbe434cf0908d4f6d1cfa076af85f34dbab06d5e9f150a17e50470"
+        },
+        {
+          "check": "MOSEI unaligned_50.pkl = published",
+          "ok": true
+        },
+        {
+          "check": "MOSEI label.csv = P28 record",
+          "ok": true
+        },
+        {
+          "check": "MOSEI Raw.zip = P28 record",
+          "ok": true
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "H2",
+      "category": "Inconsistent feature extraction",
+      "stopping_rules": null,
+      "title": "CH-SIMS features rebuild exactly",
+      "rule": "re-pooling the release with the committed P03 code reproduces the 6 arrays bit for bit, the manifest and the normalization; dropped dims [288, 289, 290]",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "dropped visual dimensions (training rule)",
+          "ok": true,
+          "dropped": [
+            288,
+            289,
+            290
+          ]
+        },
+        {
+          "check": "text_raw bit-identical",
+          "ok": true,
+          "shape": [
+            2281,
+            768
+          ]
+        },
+        {
+          "check": "text_z bit-identical",
+          "ok": true,
+          "shape": [
+            2281,
+            768
+          ]
+        },
+        {
+          "check": "audio_raw bit-identical",
+          "ok": true,
+          "shape": [
+            2281,
+            33
+          ]
+        },
+        {
+          "check": "audio_z bit-identical",
+          "ok": true,
+          "shape": [
+            2281,
+            33
+          ]
+        },
+        {
+          "check": "visual_raw bit-identical",
+          "ok": true,
+          "shape": [
+            2281,
+            706
+          ]
+        },
+        {
+          "check": "visual_z bit-identical",
+          "ok": true,
+          "shape": [
+            2281,
+            706
+          ]
+        },
+        {
+          "check": "manifest.csv identical",
+          "ok": true
+        },
+        {
+          "check": "normalization_train.json identical",
+          "ok": true
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "H3",
+      "category": "Inconsistent feature extraction",
+      "stopping_rules": null,
+      "title": "Array hashes and dimensions consistent",
+      "rule": "the 12 feature arrays match their feature specs; model input dims 1,507 and 877 equal the sums of modality dims",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "CH-SIMS: 6 arrays match the feature spec",
+          "ok": true,
+          "mismatches": []
+        },
+        {
+          "check": "CH-SIMS: array shapes equal the spec",
+          "ok": true
+        },
+        {
+          "check": "MOSEI: 6 arrays match the feature spec",
+          "ok": true,
+          "mismatches": []
+        },
+        {
+          "check": "MOSEI: array shapes equal the spec",
+          "ok": true
+        },
+        {
+          "check": "CH-SIMS model input 1,507 = 768 + 33 + 706",
+          "ok": true
+        },
+        {
+          "check": "MOSEI model input 877 = 768 + 74 + 35",
+          "ok": true
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "H4",
+      "category": "Inconsistent feature extraction",
+      "stopping_rules": null,
+      "title": "Re-encoding checks recorded as passing",
+      "rule": "P02 I3, P24 C1-C3 and P28's text-encoder and C1/C2 checks are recorded as passing",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "P02 I3: stored text features = bert-base-chinese for all 2,281 samples",
+          "ok": true,
+          "counts": {
+            "OK": 2281
+          },
+          "key_stat": "median cos_own 1.0000 vs median max control 0.5245"
+        },
+        {
+          "check": "P24 C1 text re-encoding within tolerance",
+          "ok": true,
+          "value": 1.2429555257043035e-05
+        },
+        {
+          "check": "P24 C2 audio/visual pooling exact",
+          "ok": true
+        },
+        {
+          "check": "P24 C3 originals = P09 reference",
+          "ok": true
+        },
+        {
+          "check": "P28 C1 text re-encoding within tolerance",
+          "ok": true,
+          "value": 4.519202879493811e-05
+        },
+        {
+          "check": "P28 C2 audio/visual pooling exact",
+          "ok": true
+        },
+        {
+          "check": "P28 bert-base-uncased reproduces stored text features (20 training rows)",
+          "ok": true,
+          "min_cosine": 0.9999999999949603
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "H5",
+      "category": "Inconsistent feature extraction",
+      "stopping_rules": null,
+      "title": "MOSEI data audit reproduces from committed code",
+      "rule": "the committed p28_mosei_audit.py re-run into a scratch folder gives the stored audit.json apart from the run fields",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "audit.json equal apart from run_id, run_dir, git_commit",
+          "ok": true,
+          "differing_keys": [],
+          "keys": 9
+        },
+        {
+          "check": "replay ran on committed code",
+          "ok": true
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "H6",
+      "category": "Inconsistent feature extraction",
+      "stopping_rules": null,
+      "title": "Missing-modality imputation consistent",
+      "rule": "N/A: the imputation never fires",
+      "status_as_found": "NOT APPLICABLE",
+      "status_final": "NOT APPLICABLE",
+      "not_applicable_reason": "FEATURE_SPEC §4 imputation never fires: missing flags CH-SIMS {'text': 0, 'audio': 0, 'visual': 0}, CMU-MOSEI {'text': 0, 'audio': 0, 'visual': 0}; the H2 rebuild gives {'text': 0, 'audio': 0, 'visual': 0}.",
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [],
+      "checks_as_found": null
+    },
+    {
+      "id": "I1",
+      "category": "Accidental reuse of RAMWN/TG-RAMWN artifacts",
+      "stopping_rules": "SR6",
+      "title": "Nothing refers to the excluded projects",
+      "rule": "no tracked code, configuration or result file mentions RAMWN, TG-RAMWN, major-project-phase-2 or 'Modality Reweighting'; documentation mentions are prohibitions only",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [
+        "37 documentation mentions, all listed in checklist.json."
+      ],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "no mention in tracked code, configuration or result files",
+          "ok": true,
+          "hits": []
+        },
+        {
+          "check": "documentation mentions (37) are prohibitions or exclusions",
+          "ok": true,
+          "unclear": [],
+          "mentions": [
+            "CLAUDE.md:22: 3. **Standalone study.** Do not import, copy, read or reuse anything from RAMWN / TG-RAMWN,",
+            "CLAUDE.md:24: the sibling repo `major-project-phase-2` or older \"Adaptive Framework … Modality Reweighting\" repos.",
+            "CLAUDE.md:66: - SR6 Do not add RAMWN/TG-RAMWN components or stack reliability, uncertainty, trust, GNN, or multiple auxiliary mechanisms into the proposed method.",
+            "CLAUDE.md:71: RAMWN/TG-RAMWN components · reliability/uncertainty/trust gates · GNN/hypergraph modules for novelty ·",
+            "RUNBOOK.md:85: - Never let Claude use anything from the old RAMWN / TG-RAMWN projects.",
+            "distribution_preserving_counterfactual_msa/README.md:7: **Standalone.** Nothing from RAMWN / TG-RAMWN is imported, copied or reused: no code, checkpoints,",
+            "distribution_preserving_counterfactual_msa/analysis/AUDIT_CHECKLIST.md:130: ### I. Accidental reuse of RAMWN / TG-RAMWN artifacts",
+            "distribution_preserving_counterfactual_msa/analysis/AUDIT_CHECKLIST.md:134: | I1 | Nothing refers to the excluded projects. | No tracked code, configuration or result file mentions RAMWN, TG-RAMWN, `major-project-phase-2` or \"Modality R",
+            "distribution_preserving_counterfactual_msa/models/ATTENTION_SPEC.md:53: scaling, multi-head or cross-modal attention, transformers, GNNs, RAMWN/TG-RAMWN components, or any other adaptive",
+            "distribution_preserving_counterfactual_msa/models/GATING_SPEC.md:44: RAMWN/TG-RAMWN components, or any other adaptive module. If the gate concentrates on one modality, that is",
+            "docs/experiment_protocol.md:4: **Purpose.** This protocol is written as a sequence of executable prompts that a student can give to an AI coding assistant or use as a development checklist. T",
+            "docs/experiment_protocol.md:14: or previous results from RAMWN or TG-RAMWN.\\",
+            "docs/experiment_protocol.md:251: of previous RAMWN/TG-RAMWN artifacts.\\",
+            "docs/experiment_protocol.md:267: - Do not add RAMWN/TG-RAMWN components or stack reliability, uncertainty, trust, GNN, or multiple auxiliary mechanisms into the proposed method.",
+            "docs/problem_statement.md:6: Standalone study. Do not reuse RAMWN, TG-RAMWN, previous reliability/uncertainty/trust scores, checkpoints, or previous experimental results.",
+            "docs/problem_statement.md:100: | Create a new standalone project. Do not use any previous RAMWN/TG-RAMWN code or results. Download and inspect CH-SIMS. Verify official train/validation/test s",
+            "docs/problem_statement.md:380: - RAMWN/TG-RAMWN components",
+            "paper/checkpoints/phase-3.md:20: ŷ_CF,m. No generative model is involved, and nothing is added from RAMWN/TG-RAMWN (SR6).",
+            "paper/checkpoints/phase-8.md:96: | I. Accidental reuse of RAMWN/TG-RAMWN artifacts | I1–I5 | 4 PASS, **1 FAIL (I2)** |",
+            "paper/experiment_log/P00.md:141: No decision gate in P00. **SR6:** the project contains only newly written infrastructure. No RAMWN/TG-RAMWN code,",
+            "paper/experiment_log/P14.md:116: - **SR6:** not violated. There is no generative model, no RAMWN piece, and no stacked auxiliary mechanism.",
+            "paper/experiment_log/P21.md:205: There is no reliability, uncertainty, trust gate, auxiliary loss, GNN or RAMWN/TG-RAMWN component. The gating model",
+            "paper/experiment_log/P22.md:229: temperature, multi-head or cross-modal attention, GNN or RAMWN/TG-RAMWN component. The attention model is a",
+            "paper/experiment_log/P30.md:9: records, and any reuse of the earlier RAMWN projects. The 49 checks were written down and published before",
+            "paper/experiment_log/P30.md:104: | I1 | No code, config or result mentions RAMWN / TG-RAMWN; 33 doc mentions, all prohibitions | PASS | **PASS** |",
+            "paper/experiment_log/P30.md:281: | SR6 nothing from RAMWN, no stacking | I1, I3, I4, I5 PASS. **I2 FAIL** is a `sys.path` insert of the project's own folder in a report script. Nothing is impor",
+            "prompts/P00_create_project.md:9: > or previous results from RAMWN or TG-RAMWN.\\",
+            "prompts/P00_create_project.md:37: - **SR6.** Do not add RAMWN/TG-RAMWN components or stack reliability, uncertainty, trust, GNN, or multiple auxiliary mechanisms into the proposed method.",
+            "prompts/P01_audit_ch_sims.md:26: > Create a new standalone project. Do not use any previous RAMWN/TG-RAMWN code or results. Download and inspect CH-SIMS. Verify official train/validation/test s",
+            "prompts/P02_verify_alignment.md:24: > Create a new standalone project. Do not use any previous RAMWN/TG-RAMWN code or results. Download and inspect CH-SIMS. Verify official train/validation/test s",
+            "prompts/P08_multimodal_concat_baseline.md:33: - **SR6.** Do not add RAMWN/TG-RAMWN components or stack reliability, uncertainty, trust, GNN, or multiple auxiliary mechanisms into the proposed method.",
+            "prompts/P14_candidate_replacements.md:35: - Keep the mechanism simple: no generative models stacked for complexity, no RAMWN/TG-RAMWN pieces.",
+            "prompts/P14_candidate_replacements.md:42: - **SR6.** Do not add RAMWN/TG-RAMWN components or stack reliability, uncertainty, trust, GNN, or multiple auxiliary mechanisms into the proposed method.",
+            "prompts/P21_gating_model.md:32: - **SR6.** Do not add RAMWN/TG-RAMWN components or stack reliability, uncertainty, trust, GNN, or multiple auxiliary mechanisms into the proposed method.",
+            "prompts/P22_attention_model.md:31: - **SR6.** Do not add RAMWN/TG-RAMWN components or stack reliability, uncertainty, trust, GNN, or multiple auxiliary mechanisms into the proposed method.",
+            "prompts/P30_reproducibility_audit.md:10: > of previous RAMWN/TG-RAMWN artifacts.\\",
+            "prompts/P30_reproducibility_audit.md:35: - **SR6.** Do not add RAMWN/TG-RAMWN components or stack reliability, uncertainty, trust, GNN, or multiple auxiliary mechanisms into the proposed method."
+          ]
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "I2",
+      "category": "Accidental reuse of RAMWN/TG-RAMWN artifacts",
+      "stopping_rules": "SR6",
+      "title": "Every import from an allowed source",
+      "rule": "imports resolve to the standard library, requirements.txt packages or this project's packages; no sys.path change; no absolute path outside the repository",
+      "status_as_found": "FAIL",
+      "status_final": "FAIL",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [
+        "no sys.path manipulation"
+      ],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "117 Python files: every import allowed",
+          "ok": true,
+          "disallowed": [],
+          "third_party_allowed": [
+            "matplotlib",
+            "numpy",
+            "pandas",
+            "pytest",
+            "scipy",
+            "sklearn",
+            "torch",
+            "tqdm",
+            "transformers",
+            "yaml"
+          ]
+        },
+        {
+          "check": "no sys.path manipulation",
+          "ok": false,
+          "files": [
+            "paper/supervisor/build_p15_inspection_report.py: sys.path.insert(0, str(DPC))"
+          ]
+        },
+        {
+          "check": "no absolute path outside the repository in code",
+          "ok": true,
+          "files": []
+        },
+        {
+          "check": "no absolute path in configuration files",
+          "ok": true,
+          "files": []
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "I3",
+      "category": "Accidental reuse of RAMWN/TG-RAMWN artifacts",
+      "stopping_rules": "SR6",
+      "title": "Every model file belongs to this study",
+      "rule": "every tracked .pt is recorded (path, SHA-256) by a results file written by a logged run on this machine",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "results/p05_text_baseline/checkpoints/seed0.pt",
+          "ok": true,
+          "recorded_in": [
+            "frozen_baseline.json",
+            "results/p05_text_baseline/results.json"
+          ]
+        },
+        {
+          "check": "results/p05_text_baseline/checkpoints/seed1.pt",
+          "ok": true,
+          "recorded_in": [
+            "frozen_baseline.json",
+            "results/p05_text_baseline/results.json"
+          ]
+        },
+        {
+          "check": "results/p05_text_baseline/checkpoints/seed2.pt",
+          "ok": true,
+          "recorded_in": [
+            "frozen_baseline.json",
+            "results/p05_text_baseline/results.json"
+          ]
+        },
+        {
+          "check": "results/p05_text_baseline/checkpoints/seed3.pt",
+          "ok": true,
+          "recorded_in": [
+            "frozen_baseline.json",
+            "results/p05_text_baseline/results.json"
+          ]
+        },
+        {
+          "check": "results/p05_text_baseline/checkpoints/seed4.pt",
+          "ok": true,
+          "recorded_in": [
+            "frozen_baseline.json",
+            "results/p05_text_baseline/results.json"
+          ]
+        },
+        {
+          "check": "results/p06_audio_baseline/checkpoints/seed0.pt",
+          "ok": true,
+          "recorded_in": [
+            "frozen_baseline.json",
+            "results/p06_audio_baseline/results.json"
+          ]
+        },
+        {
+          "check": "results/p06_audio_baseline/checkpoints/seed1.pt",
+          "ok": true,
+          "recorded_in": [
+            "frozen_baseline.json",
+            "results/p06_audio_baseline/results.json"
+          ]
+        },
+        {
+          "check": "results/p06_audio_baseline/checkpoints/seed2.pt",
+          "ok": true,
+          "recorded_in": [
+            "frozen_baseline.json",
+            "results/p06_audio_baseline/results.json"
+          ]
+        },
+        {
+          "check": "results/p06_audio_baseline/checkpoints/seed3.pt",
+          "ok": true,
+          "recorded_in": [
+            "frozen_baseline.json",
+            "results/p06_audio_baseline/results.json"
+          ]
+        },
+        {
+          "check": "results/p06_audio_baseline/checkpoints/seed4.pt",
+          "ok": true,
+          "recorded_in": [
+            "frozen_baseline.json",
+            "results/p06_audio_baseline/results.json"
+          ]
+        },
+        {
+          "check": "results/p07_visual_baseline/checkpoints/seed0.pt",
+          "ok": true,
+          "recorded_in": [
+            "frozen_baseline.json",
+            "results/p07_visual_baseline/results.json"
+          ]
+        },
+        {
+          "check": "results/p07_visual_baseline/checkpoints/seed1.pt",
+          "ok": true,
+          "recorded_in": [
+            "frozen_baseline.json",
+            "results/p07_visual_baseline/results.json"
+          ]
+        },
+        {
+          "check": "results/p07_visual_baseline/checkpoints/seed2.pt",
+          "ok": true,
+          "recorded_in": [
+            "frozen_baseline.json",
+            "results/p07_visual_baseline/results.json"
+          ]
+        },
+        {
+          "check": "results/p07_visual_baseline/checkpoints/seed3.pt",
+          "ok": true,
+          "recorded_in": [
+            "frozen_baseline.json",
+            "results/p07_visual_baseline/results.json"
+          ]
+        },
+        {
+          "check": "results/p07_visual_baseline/checkpoints/seed4.pt",
+          "ok": true,
+          "recorded_in": [
+            "frozen_baseline.json",
+            "results/p07_visual_baseline/results.json"
+          ]
+        },
+        {
+          "check": "results/p08_multimodal_concat_baseline/checkpoints/seed0.pt",
+          "ok": true,
+          "recorded_in": [
+            "frozen_baseline.json",
+            "results/p08_multimodal_concat_baseline/results.json"
+          ]
+        },
+        {
+          "check": "results/p08_multimodal_concat_baseline/checkpoints/seed1.pt",
+          "ok": true,
+          "recorded_in": [
+            "frozen_baseline.json",
+            "results/p08_multimodal_concat_baseline/results.json"
+          ]
+        },
+        {
+          "check": "results/p08_multimodal_concat_baseline/checkpoints/seed2.pt",
+          "ok": true,
+          "recorded_in": [
+            "frozen_baseline.json",
+            "results/p08_multimodal_concat_baseline/results.json"
+          ]
+        },
+        {
+          "check": "results/p08_multimodal_concat_baseline/checkpoints/seed3.pt",
+          "ok": true,
+          "recorded_in": [
+            "frozen_baseline.json",
+            "results/p08_multimodal_concat_baseline/results.json"
+          ]
+        },
+        {
+          "check": "results/p08_multimodal_concat_baseline/checkpoints/seed4.pt",
+          "ok": true,
+          "recorded_in": [
+            "frozen_baseline.json",
+            "results/p08_multimodal_concat_baseline/results.json"
+          ]
+        },
+        {
+          "check": "results/p21_gating_model/checkpoints/seed0.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p21_gating_model/gating_record.json",
+            "results/p21_gating_model/results.json"
+          ]
+        },
+        {
+          "check": "results/p21_gating_model/checkpoints/seed1.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p21_gating_model/gating_record.json",
+            "results/p21_gating_model/results.json"
+          ]
+        },
+        {
+          "check": "results/p21_gating_model/checkpoints/seed2.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p21_gating_model/gating_record.json",
+            "results/p21_gating_model/results.json"
+          ]
+        },
+        {
+          "check": "results/p21_gating_model/checkpoints/seed3.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p21_gating_model/gating_record.json",
+            "results/p21_gating_model/results.json"
+          ]
+        },
+        {
+          "check": "results/p21_gating_model/checkpoints/seed4.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p21_gating_model/gating_record.json",
+            "results/p21_gating_model/results.json"
+          ]
+        },
+        {
+          "check": "results/p22_attention_model/checkpoints/seed0.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p22_attention_model/attention_record.json",
+            "results/p22_attention_model/results.json"
+          ]
+        },
+        {
+          "check": "results/p22_attention_model/checkpoints/seed1.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p22_attention_model/attention_record.json",
+            "results/p22_attention_model/results.json"
+          ]
+        },
+        {
+          "check": "results/p22_attention_model/checkpoints/seed2.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p22_attention_model/attention_record.json",
+            "results/p22_attention_model/results.json"
+          ]
+        },
+        {
+          "check": "results/p22_attention_model/checkpoints/seed3.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p22_attention_model/attention_record.json",
+            "results/p22_attention_model/results.json"
+          ]
+        },
+        {
+          "check": "results/p22_attention_model/checkpoints/seed4.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p22_attention_model/attention_record.json",
+            "results/p22_attention_model/results.json"
+          ]
+        },
+        {
+          "check": "results/p28_external_mosei/models/attention/seed0.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p28_external_mosei/models/attention/record.json"
+          ]
+        },
+        {
+          "check": "results/p28_external_mosei/models/attention/seed1.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p28_external_mosei/models/attention/record.json"
+          ]
+        },
+        {
+          "check": "results/p28_external_mosei/models/attention/seed2.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p28_external_mosei/models/attention/record.json"
+          ]
+        },
+        {
+          "check": "results/p28_external_mosei/models/attention/seed3.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p28_external_mosei/models/attention/record.json"
+          ]
+        },
+        {
+          "check": "results/p28_external_mosei/models/attention/seed4.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p28_external_mosei/models/attention/record.json"
+          ]
+        },
+        {
+          "check": "results/p28_external_mosei/models/concat/seed0.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p28_external_mosei/models/concat/record.json"
+          ]
+        },
+        {
+          "check": "results/p28_external_mosei/models/concat/seed1.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p28_external_mosei/models/concat/record.json"
+          ]
+        },
+        {
+          "check": "results/p28_external_mosei/models/concat/seed2.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p28_external_mosei/models/concat/record.json"
+          ]
+        },
+        {
+          "check": "results/p28_external_mosei/models/concat/seed3.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p28_external_mosei/models/concat/record.json"
+          ]
+        },
+        {
+          "check": "results/p28_external_mosei/models/concat/seed4.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p28_external_mosei/models/concat/record.json"
+          ]
+        },
+        {
+          "check": "results/p28_external_mosei/models/gating/seed0.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p28_external_mosei/models/gating/record.json"
+          ]
+        },
+        {
+          "check": "results/p28_external_mosei/models/gating/seed1.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p28_external_mosei/models/gating/record.json"
+          ]
+        },
+        {
+          "check": "results/p28_external_mosei/models/gating/seed2.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p28_external_mosei/models/gating/record.json"
+          ]
+        },
+        {
+          "check": "results/p28_external_mosei/models/gating/seed3.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p28_external_mosei/models/gating/record.json"
+          ]
+        },
+        {
+          "check": "results/p28_external_mosei/models/gating/seed4.pt",
+          "ok": true,
+          "recorded_in": [
+            "results/p28_external_mosei/models/gating/record.json"
+          ]
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "I4",
+      "category": "Accidental reuse of RAMWN/TG-RAMWN artifacts",
+      "stopping_rules": "SR6",
+      "title": "SR6: no extra mechanism in the method",
+      "rule": "no reliability, uncertainty, trust, GNN or hypergraph identifiers in the method code; no graph-learning package required",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [
+        "networkx (a graph-analysis library, no learning component) is in requirements-lock.txt only as a transitive dependency of PyTorch (pip: 'Required-by: torch'); no project file imports it."
+      ],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "interventions/counterfactual.py: no such identifier",
+          "ok": true,
+          "hits": []
+        },
+        {
+          "check": "interventions/conventional.py: no such identifier",
+          "ok": true,
+          "hits": []
+        },
+        {
+          "check": "analysis/cmc.py: no such identifier",
+          "ok": true,
+          "hits": []
+        },
+        {
+          "check": "models/frozen.py: no such identifier",
+          "ok": true,
+          "hits": []
+        },
+        {
+          "check": "models/mlp.py: no such identifier",
+          "ok": true,
+          "hits": []
+        },
+        {
+          "check": "no graph-learning package in requirements-lock.txt",
+          "ok": true,
+          "found": []
+        },
+        {
+          "check": "no graph library imported by any project file",
+          "ok": true,
+          "files": []
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "I5",
+      "category": "Accidental reuse of RAMWN/TG-RAMWN artifacts",
+      "stopping_rules": "SR6",
+      "title": "Only this study's repository is used",
+      "rule": "one remote (this study's), no submodules",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "one remote: lucenity0/major-project",
+          "ok": true,
+          "remotes": [
+            "https://github.com/lucenity0/major-project.git"
+          ]
+        },
+        {
+          "check": "no submodules",
+          "ok": true
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "J1",
+      "category": "Repository ground rules (issue notes)",
+      "stopping_rules": null,
+      "title": "No AI attribution anywhere",
+      "rule": "check_attribution.sh --all prints OK; no PR title or body matches attribution_patterns.txt",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "check_attribution.sh --all",
+          "ok": true,
+          "output": "no-ai-attribution: OK (236 commit(s) checked)"
+        },
+        {
+          "check": "33 merged PR titles and bodies",
+          "ok": true,
+          "hits": []
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "J2",
+      "category": "Repository ground rules (issue notes)",
+      "stopping_rules": null,
+      "title": "No data, large files or secrets in git",
+      "rule": "nothing under data/raw or data/processed, no .npy/.npz/.pkl, no blob over 50 MB in history; no token-like secret tracked",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [
+        "Largest blob in history: 12.9 MB."
+      ],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "1895 objects in history: no blob over 50 MB",
+          "ok": true,
+          "big": []
+        },
+        {
+          "check": "no file under data/raw or data/processed ever committed",
+          "ok": true,
+          "files": []
+        },
+        {
+          "check": "no .npy/.npz/.pkl ever committed",
+          "ok": true,
+          "files": []
+        },
+        {
+          "check": "no token-like secret in tracked files",
+          "ok": true,
+          "files": []
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "J3",
+      "category": "Repository ground rules (issue notes)",
+      "stopping_rules": null,
+      "title": "Every pre-registration commit stays visible",
+      "rule": "every pre-registration commit is reachable from main (or HEAD for P30)",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "daee976 P02: reachable from origin/main",
+          "ok": true,
+          "subject": "P02: pre-register SR1 alignment criteria (Refs #3)"
+        },
+        {
+          "check": "ea69fcc P03: reachable from origin/main",
+          "ok": true,
+          "subject": "P03: pre-register the fixed feature pipeline specification (Refs #4)"
+        },
+        {
+          "check": "d45e4fa P05: reachable from origin/main",
+          "ok": true,
+          "subject": "config.yaml: baseline training protocol (P05-P08)"
+        },
+        {
+          "check": "d45e4fa P06: reachable from origin/main",
+          "ok": true,
+          "subject": "config.yaml: baseline training protocol (P05-P08)"
+        },
+        {
+          "check": "d45e4fa P07: reachable from origin/main",
+          "ok": true,
+          "subject": "config.yaml: baseline training protocol (P05-P08)"
+        },
+        {
+          "check": "d45e4fa P08: reachable from origin/main",
+          "ok": true,
+          "subject": "config.yaml: baseline training protocol (P05-P08)"
+        },
+        {
+          "check": "885f565 P10: reachable from origin/main",
+          "ok": true,
+          "subject": "P10: pre-register the conventional intervention definitions (zero, mean, noise) (Refs #11)"
+        },
+        {
+          "check": "56cb6e2 P13: reachable from origin/main",
+          "ok": true,
+          "subject": "P13: pre-register distribution-shift metric definitions (MMD, k-NN distance) (Refs #14)"
+        },
+        {
+          "check": "adb8490 P14: reachable from origin/main",
+          "ok": true,
+          "subject": "P14: pre-register candidate-selection spec, shift-metric amendment and gate criteria G1-G3 (Refs #15)"
+        },
+        {
+          "check": "cb03a86 P15: reachable from origin/main",
+          "ok": true,
+          "subject": "P15: pre-register the manual inspection protocol, criteria and soundness rule (Refs #16)"
+        },
+        {
+          "check": "0a433e4 P15: reachable from origin/main",
+          "ok": true,
+          "subject": "P15: pre-register protocol amendment 1 (supervisor decision: visual C1-C4, audio non-semantic aspects only, text not inspected) (Refs #16)"
+        },
+        {
+          "check": "9d07bb8 P15: reachable from origin/main",
+          "ok": true,
+          "subject": "P15: pre-register protocol amendment 2 (Mandarin-fluent evaluator, all 300 pairs, original rule) (Refs #16)"
+        },
+        {
+          "check": "e8d3d44 P16: reachable from origin/main",
+          "ok": true,
+          "subject": "P16: pre-register the highly-reused candidate cut-off (train/valid only) and P16 reporting (Refs #17)"
+        },
+        {
+          "check": "0923796 P17: reachable from origin/main",
+          "ok": true,
+          "subject": "P17: pre-register descriptive reporting for semantic minimality (Refs #18)"
+        },
+        {
+          "check": "f775767 P18: reachable from origin/main",
+          "ok": true,
+          "subject": "P18: pre-register the leakage probes and reporting before any P18 statistic (Refs #19)"
+        },
+        {
+          "check": "2bfd823 P19: reachable from origin/main",
+          "ok": true,
+          "subject": "P19: pre-register CMC definitions, normalization and reporting (Refs #20)"
+        },
+        {
+          "check": "8cdc59b P20: reachable from origin/main",
+          "ok": true,
+          "subject": "P20: pre-register stability definitions and the Gate G4 criterion (Refs #21)"
+        },
+        {
+          "check": "0350686 P21: reachable from origin/main",
+          "ok": true,
+          "subject": "P21: pre-register the gating model specification (Refs #22)"
+        },
+        {
+          "check": "0450e65 P22: reachable from origin/main",
+          "ok": true,
+          "subject": "P22: pre-register the attention model specification (Refs #23)"
+        },
+        {
+          "check": "6cce348 P23: reachable from origin/main",
+          "ok": true,
+          "subject": "P23: pre-register the weight-contribution comparison (Refs #24)"
+        },
+        {
+          "check": "a545c4d P24: reachable from origin/main",
+          "ok": true,
+          "subject": "P24: pre-register the controlled corruption spec and the Gate G5 criterion (Refs #25)"
+        },
+        {
+          "check": "b34e4b3 P26: reachable from origin/main",
+          "ok": true,
+          "subject": "P26: pre-register the integrated table's statistics, layout and markers (Refs #27)"
+        },
+        {
+          "check": "7845147 P27: reachable from origin/main",
+          "ok": true,
+          "subject": "P27: pre-register the statistical analysis plan (p-values, multiplicity, effect sizes, verdict rule) (Refs #28)"
+        },
+        {
+          "check": "96679ee P28: reachable from origin/main",
+          "ok": true,
+          "subject": "P28: pre-register the MOSEI application of the frozen method and the Gate G6 criterion (Refs #29)"
+        },
+        {
+          "check": "7f24c6f P29: reachable from origin/main",
+          "ok": true,
+          "subject": "P29: pre-register the qualitative example selection rule (Refs #30)"
+        },
+        {
+          "check": "9bb6dbc P30: reachable from HEAD",
+          "ok": true,
+          "subject": "P30: pre-register the reproducibility audit checklist and its PASS/FAIL/N/A rules (Refs #31)"
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "K1",
+      "category": "Transcription and integrity",
+      "stopping_rules": null,
+      "title": "Baseline-performance table matches the stored results",
+      "rule": "every copy (Table 2, P08 log, Phase 0-1 checkpoint, P27 log and reports) matches P05-P08 results.json to the precision shown",
+      "status_as_found": "FAIL",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": [
+        "paper/tables/table_02_baseline_performance.md: 70 cells",
+        "paper/experiment_log/P08.md: 32 cells",
+        "paper/checkpoints/phase-0-1.md: 32 cells"
+      ],
+      "checks": [
+        {
+          "check": "paper/tables/table_02_baseline_performance.md: 70 cells",
+          "ok": true,
+          "cells": 70,
+          "mismatches": []
+        },
+        {
+          "check": "paper/experiment_log/P08.md: 32 cells",
+          "ok": true,
+          "cells": 32,
+          "mismatches": []
+        },
+        {
+          "check": "paper/checkpoints/phase-0-1.md: 32 cells",
+          "ok": true,
+          "cells": 32,
+          "mismatches": []
+        },
+        {
+          "check": "paper/experiment_log/P27.md: 32 cells",
+          "ok": true,
+          "cells": 32,
+          "mismatches": []
+        },
+        {
+          "check": "distribution_preserving_counterfactual_msa/results/p27_statistical_analysis/report.md: 32 cells",
+          "ok": true,
+          "cells": 32,
+          "mismatches": []
+        },
+        {
+          "check": "distribution_preserving_counterfactual_msa/results/p27_statistical_analysis/all_rq/report.md: 32 cells",
+          "ok": true,
+          "cells": 32,
+          "mismatches": []
+        }
+      ],
+      "checks_as_found": [
+        {
+          "check": "paper/tables/table_02_baseline_performance.md: 70 cells",
+          "ok": false,
+          "cells": 70,
+          "mismatches": [
+            {
+              "model": "Text",
+              "metric": "acc2",
+              "kind": "std",
+              "shown": "0.007",
+              "stored": 0.006491202176889008,
+              "abs_diff": 0.0005087978231109918,
+              "doc": "paper/tables/table_02_baseline_performance.md"
+            }
+          ]
+        },
+        {
+          "check": "paper/experiment_log/P08.md: 32 cells",
+          "ok": false,
+          "cells": 32,
+          "mismatches": [
+            {
+              "model": "Text",
+              "metric": "acc2",
+              "kind": "std",
+              "shown": "0.007",
+              "stored": 0.006491202176889008,
+              "abs_diff": 0.0005087978231109918,
+              "doc": "paper/experiment_log/P08.md"
+            }
+          ]
+        },
+        {
+          "check": "paper/checkpoints/phase-0-1.md: 32 cells",
+          "ok": false,
+          "cells": 32,
+          "mismatches": [
+            {
+              "model": "Text",
+              "metric": "acc2",
+              "kind": "std",
+              "shown": "0.007",
+              "stored": 0.006491202176889008,
+              "abs_diff": 0.0005087978231109918,
+              "doc": "paper/checkpoints/phase-0-1.md"
+            }
+          ]
+        },
+        {
+          "check": "paper/experiment_log/P27.md: 32 cells",
+          "ok": true,
+          "cells": 32,
+          "mismatches": []
+        },
+        {
+          "check": "distribution_preserving_counterfactual_msa/results/p27_statistical_analysis/report.md: 32 cells",
+          "ok": true,
+          "cells": 32,
+          "mismatches": []
+        },
+        {
+          "check": "distribution_preserving_counterfactual_msa/results/p27_statistical_analysis/all_rq/report.md: 32 cells",
+          "ok": true,
+          "cells": 32,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "id": "K2",
+      "category": "Transcription and integrity",
+      "stopping_rules": null,
+      "title": "FROZEN.md matches",
+      "rule": "FROZEN.md's reference performance equals freeze.json",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "valid: 8 numbers",
+          "ok": true,
+          "max_abs_diff": 4.710040180067043e-05
+        },
+        {
+          "check": "test: 8 numbers",
+          "ok": true,
+          "max_abs_diff": 3.8336292104868e-05
+        },
+        {
+          "check": "reproduction max |difference| 9.1e-07 as stated",
+          "ok": true
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "K3",
+      "category": "Transcription and integrity",
+      "stopping_rules": null,
+      "title": "No result file changed after it was recorded or consumed",
+      "rule": "every recorded (path, SHA-256) pair in results/**/*.json and every input-checksum record of P16-P29 matches the current file",
+      "status_as_found": "PASS",
+      "status_final": "PASS",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [],
+      "failed_checks": [],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "248 recorded checksums",
+          "ok": true,
+          "mismatches": [],
+          "verified": 241,
+          "sources": 7
+        },
+        {
+          "check": "P27 inputs (5) unchanged",
+          "ok": true
+        }
+      ],
+      "checks_as_found": null
+    },
+    {
+      "id": "K4",
+      "category": "Transcription and integrity",
+      "stopping_rules": null,
+      "title": "P15's ratings untouched (decision 1)",
+      "rule": "no file under results/p15_manual_inspection/ modified or deleted after the closure decision on 2026-10-27",
+      "status_as_found": "FAIL",
+      "status_final": "FAIL",
+      "not_applicable_reason": null,
+      "error": null,
+      "notes": [
+        "evaluator_results.csv: 300 rows; every column except 'inspector' identical to the pre-closure version: True; 'inspector' changed from a personal name (not repeated here) to ['Mandarin-fluent evaluator'].",
+        "Added after 2026-10-27 (post-hoc scale-direction check): ['scale_direction_check.json', 'scale_direction_check.md']"
+      ],
+      "failed_checks": [
+        "no existing P15 result file modified or deleted (3 modified by 688c10a)"
+      ],
+      "failed_checks_as_found": null,
+      "checks": [
+        {
+          "check": "no existing P15 result file modified or deleted (3 modified by 688c10a)",
+          "ok": false,
+          "baseline_commit": "2896f8f",
+          "changed": [
+            "distribution_preserving_counterfactual_msa/results/p15_manual_inspection/evaluator_report.md",
+            "distribution_preserving_counterfactual_msa/results/p15_manual_inspection/evaluator_results.csv",
+            "distribution_preserving_counterfactual_msa/results/p15_manual_inspection/evaluator_summary.json"
+          ],
+          "commits": [
+            "688c10a P15: replace the evaluator's name with \"Mandarin-fluent evaluator\" (consent not confirmed) (Refs #16)"
+          ]
+        },
+        {
+          "check": "P15 summary outcome still 'unsound'",
+          "ok": true
+        }
+      ],
+      "checks_as_found": null
+    }
+  ]
+}
