@@ -1,0 +1,8 @@
+2026-11-09T16:47:03Z INFO run audit_20261109T164703Z_seed0 started: seed 0, device cuda, config sha256 96a041d24442, commit 9bb6dbc2fdc1 (uncommitted changes)
+2026-11-09T16:47:06Z INFO K3 No result file changed after it was recorded or consumed     PASS (as found PASS)   2.7s
+2026-11-09T16:47:07Z INFO C1 Every candidate is a usable training row                     PASS (as found PASS)   1.0s
+2026-11-09T16:47:07Z INFO E4 Retraining reproducibility of the frozen models              NOT APPLICABLE (as found NOT APPLICABLE)   0.0s
+2026-11-09T16:47:08Z INFO F1 Every prompt has a complete experiment log                   FAIL (as found PASS)   1.3s
+2026-11-09T16:47:09Z INFO K1 Baseline-performance table matches the stored results        PASS (as found FAIL)   0.3s
+2026-11-09T16:47:09Z INFO final: {'PASS': 3, 'FAIL': 1, 'NOT APPLICABLE': 1} | as found: {'PASS': 3, 'FAIL': 1, 'NOT APPLICABLE': 1} | stopping-rule items failed: []
+2026-11-09T16:47:09Z INFO run audit_20261109T164703Z_seed0 completed after 5.9 s

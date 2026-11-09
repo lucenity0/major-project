@@ -54,10 +54,12 @@ validation MAE. The test set was evaluated once per model, after selection.
 
 | Model (test, 5 seeds) | MAE ↓ | Pearson ↑ | Acc-2 | F1 |
 |---|---|---|---|---|
-| Text | 0.450 ± 0.005 | 0.573 ± 0.011 | 0.754 ± 0.007 | 0.756 ± 0.007 |
+| Text | 0.450 ± 0.005 | 0.573 ± 0.011 | 0.754 ± 0.006 | 0.756 ± 0.007 |
 | Audio | 0.557 ± 0.003 | 0.184 ± 0.017 | 0.645 ± 0.010 | 0.608 ± 0.012 |
 | Visual | 0.509 ± 0.004 | 0.468 ± 0.006 | 0.759 ± 0.011 | 0.752 ± 0.013 |
 | **T+A+V (plain concatenation)** | **0.399 ± 0.004** | **0.668 ± 0.008** | **0.804 ± 0.012** | **0.805 ± 0.012** |
+
+Corrected in P30 (2026-11-09): text Acc-2 std was shown as 0.007. The stored value is 0.00649 (`distribution_preserving_counterfactual_msa/results/p05_text_baseline/results.json`, test acc2 std over seeds 0–4), which rounds to 0.006. Only the rounding of this one cell changed.
 
 - **Frozen (P09).** The T+A+V model is frozen in `distribution_preserving_counterfactual_msa/FROZEN.md` and
   `frozen_baseline.json`. All 5 seeds are frozen; the primary is seed 0, with test MAE 0.392 and r 0.680.

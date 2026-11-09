@@ -1,0 +1,44 @@
+2026-11-09T16:35:36Z INFO run audit_20261109T163536Z_seed0 started: seed 0, device cuda, config sha256 96a041d24442, commit 9bb6dbc2fdc1 (uncommitted changes)
+2026-11-09T16:35:39Z INFO K3 No result file changed after it was recorded or consumed     PASS (as found PASS)   2.6s
+2026-11-09T16:35:42Z INFO B2 Pre-registration precedes the results it governs             PASS (as found PASS)   2.9s
+2026-11-09T16:35:42Z INFO A1 Official CH-SIMS splits used unchanged                       PASS (as found PASS)   0.6s
+2026-11-09T16:35:42Z INFO A2 Splits disjoint at sample level; the known duplicate is hand PASS (as found PASS)   0.0s
+2026-11-09T16:35:42Z INFO A3 Test set unmodified and complete                             PASS (as found PASS)   0.3s
+2026-11-09T16:35:44Z INFO A4 CH-SIMS statistics from training rows only                   FAIL (as found FAIL)   1.4s
+2026-11-09T16:35:44Z INFO B1 Every trained model family selected on validation only       PASS (as found PASS)   0.0s
+2026-11-09T16:35:45Z INFO B3 SR3: intervention definitions unchanged after any result     PASS (as found PASS)   1.0s
+2026-11-09T16:35:49Z INFO B4 Frozen models never retrained                                PASS (as found PASS)   4.2s
+2026-11-09T16:35:49Z INFO B5 MOSEI used the frozen CH-SIMS method and thresholds          PASS (as found PASS)   0.0s
+2026-11-09T16:35:49Z INFO C1 Every candidate is a usable training row                     FAIL (as found FAIL)   0.0s  ERROR TypeError: Item.add() got multiple values for argument 'self'
+2026-11-09T16:36:08Z INFO C2 CH-SIMS candidate replay with the test labels scrambled      PASS (as found PASS)  18.9s
+2026-11-09T16:36:08Z INFO C4 Reuse cut-off tau uses training and validation originals onl PASS (as found PASS)   0.0s
+2026-11-09T16:36:08Z INFO D1 Every consumer used the same frozen preprocessing            PASS (as found PASS)   0.0s
+2026-11-09T16:36:08Z INFO D2 Frozen predictions reproduce                                 PASS (as found PASS)   0.2s
+2026-11-09T16:36:10Z INFO D3 Intervention predictions reproduce from committed code (raw- PASS (as found PASS)   1.6s
+2026-11-09T16:36:11Z INFO D4 MOSEI uses the same pipeline                                 PASS (as found PASS)   0.6s
+2026-11-09T16:36:11Z INFO E1 Every run records its seed                                   PASS (as found PASS)   0.0s
+2026-11-09T16:36:11Z INFO E2 Seeded randomness reproduces                                 PASS (as found PASS)   0.5s
+2026-11-09T16:36:11Z INFO E4 Retraining reproducibility of the frozen models              NOT APPLICABLE (as found NOT APPLICABLE)   0.0s
+2026-11-09T16:36:12Z INFO F1 Every prompt has a complete experiment log                   FAIL (as found PASS)   1.2s
+2026-11-09T16:36:13Z INFO F2 Every prompt ran on the one machine                          PASS (as found PASS)   0.4s
+2026-11-09T16:36:13Z INFO F3 Every results folder is complete                             PASS (as found PASS)   0.0s
+2026-11-09T16:36:13Z INFO F4 Every canonical run is accounted for                         FAIL (as found FAIL)   0.0s
+2026-11-09T16:36:16Z INFO F5 Every prompt issue closed through a merged PR                PASS (as found PASS)   3.5s
+2026-11-09T16:36:16Z INFO G1 Gate outcomes consistent everywhere                          PASS (as found PASS)   0.0s
+2026-11-09T16:36:16Z INFO G2 Every threshold documented and equal to the code             PASS (as found PASS)   0.0s
+2026-11-09T16:36:16Z INFO G3 Every log documents its decisions                            FAIL (as found FAIL)   0.0s
+2026-11-09T16:36:16Z INFO H3 Array hashes and dimensions consistent                       PASS (as found PASS)   0.0s
+2026-11-09T16:36:16Z INFO H4 Re-encoding checks recorded as passing                       PASS (as found PASS)   0.0s
+2026-11-09T16:36:16Z INFO H6 Missing-modality imputation consistent                       NOT APPLICABLE (as found NOT APPLICABLE)   0.0s
+2026-11-09T16:36:17Z INFO I1 Nothing refers to the excluded projects                      FAIL (as found FAIL)   1.2s
+2026-11-09T16:36:18Z INFO I2 Every import from an allowed source                          FAIL (as found FAIL)   0.4s
+2026-11-09T16:36:18Z INFO I3 Every model file belongs to this study                       PASS (as found PASS)   0.0s
+2026-11-09T16:36:18Z INFO I4 SR6: no extra mechanism in the method                        FAIL (as found FAIL)   0.0s
+2026-11-09T16:36:20Z INFO I5 Only this study's repository is used                         PASS (as found PASS)   1.6s
+2026-11-09T16:36:57Z INFO J1 No AI attribution anywhere                                   PASS (as found PASS)  37.8s
+2026-11-09T16:36:58Z INFO J3 Every pre-registration commit stays visible                  PASS (as found PASS)   1.0s
+2026-11-09T16:36:59Z INFO K1 Baseline-performance table matches the stored results        FAIL (as found FAIL)   0.3s
+2026-11-09T16:36:59Z INFO K2 FROZEN.md matches                                            PASS (as found PASS)   0.0s
+2026-11-09T16:36:59Z INFO K4 P15's ratings untouched (decision 1)                         FAIL (as found FAIL)   0.1s
+2026-11-09T16:36:59Z INFO final: {'PASS': 29, 'FAIL': 10, 'NOT APPLICABLE': 2} | as found: {'PASS': 30, 'FAIL': 9, 'NOT APPLICABLE': 2} | stopping-rule items failed: ['A4', 'C1', 'I1', 'I2', 'I4']
+2026-11-09T16:36:59Z INFO run audit_20261109T163536Z_seed0 completed after 83.4 s

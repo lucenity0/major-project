@@ -1,0 +1,25 @@
+threshold,code_value,documented_value,spec,documented,code_equals_spec,chosen_on
+SR1 I2 transcript similarity,0.9,0.9,analysis/GATE_CRITERIA.md,True,True,a priori (P02 pre-registration)
+SR1 I4 capped-audio minimum frames,360,360,analysis/GATE_CRITERIA.md,True,True,a priori
+SR1 I5 margin / minimum,"(0.2, 0.7)","(0.2, 0.7)",analysis/GATE_CRITERIA.md,True,True,a priori
+SR1 I6 recall / margin / minimum,"(0.5, 0.3, 0.6)","(0.5, 0.3, 0.6)",analysis/GATE_CRITERIA.md,True,True,a priori
+Visual dimension drop |value| > 1e6,1000000.0,1000000.0,features/FEATURE_SPEC.md,True,True,training split
+Normalization std floor,1e-08,1e-08,features/FEATURE_SPEC.md,True,True,a priori
+Baseline grid hidden / dropout / lr,"([64, 128, 256], [0.0, 0.3], [0.001, 0.0001])","([64, 128, 256], [0.0, 0.3], [0.001, 0.0001])",config.yaml,True,True,validation MAE (selection)
+Early stopping patience / max epochs,"(20, 200)","(20, 200)",config.yaml,True,True,a priori (validation MAE monitored)
+Bootstrap resamples,1000,1000,analysis/STATISTICAL_ANALYSIS_PLAN.md,True,True,a priori (problem statement §7)
+Noise severities s,"(0.5, 1.0, 2.0)","(0.5, 1.0, 2.0)",interventions/CONVENTIONAL_SPEC.md,True,True,a priori; sigma from training split
+k-NN neighbours,5,5,analysis/SHIFT_METRICS.md,True,True,a priori
+MMD bandwidth rule,median heuristic,median heuristic,analysis/SHIFT_METRICS.md,True,True,training split
+Candidate delta (attribute change),0.4,0.4,interventions/CANDIDATE_SPEC.md,True,True,a priori
+Candidate epsilon (non-target),0.4,0.4,interventions/CANDIDATE_SPEC.md,True,True,validation coverage (training + validation evidence)
+Candidate nuisance ratio bounds,"(0.5, 2.0)","(0.5, 2.0)",interventions/CANDIDATE_SPEC.md,True,True,a priori
+Probe alpha grid,"(0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0)","(0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0)",interventions/CANDIDATE_SPEC.md,True,True,validation MSE (selection)
+MOSEI delta / epsilon (frozen),"(0.4, 0.4)","(0.4, 0.4)",analysis/EXTERNAL_MOSEI_SPEC.md,True,True,frozen from CH-SIMS
+P15 soundness bands,"('sound', 'NEEDS-JUDGEMENT', 'NEEDS-JUDGEMENT', 'unsound')","('sound', 'NEEDS-JUDGEMENT', 'NEEDS-JUDGEMENT', 'unsound')",interventions/INSPECTION_PROTOCOL.md,True,True,a priori
+Reuse cut-off percentile,90,90,analysis/GATE_CRITERIA.md,True,True,training + validation originals
+G4 chance level of pairwise agreement,0.5,0.5,analysis/STABILITY_SPEC.md,True,True,a priori
+Corruption severities,"(0.25, 0.5, 0.75)","(0.25, 0.5, 0.75)",corruption/CORRUPTION_SPEC.md,True,True,a priori
+Significance level,0.05,0.05,analysis/STATISTICAL_ANALYSIS_PLAN.md,True,True,a priori
+"P29 tails K = ceil(N/10), k = 3 per pole","(10, 3)","(10, 3)",analysis/QUALITATIVE_SELECTION_SPEC.md,True,True,test pool (illustration only; tunes nothing)
+P29 label-grid tolerance,1e-09,1e-09,analysis/QUALITATIVE_SELECTION_SPEC.md,True,True,a priori
