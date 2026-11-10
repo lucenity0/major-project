@@ -1,0 +1,116 @@
+{
+  "status": "post-hoc, not pre-registered; cannot change G5 (FAIL) or any verdict",
+  "rows": 457,
+  "original_predictions_identical_in_P19_and_P24": true,
+  "signed_delta_spearman_pooled": {
+    "zero": {
+      "mild": 0.0725,
+      "medium": 0.1311,
+      "severe": 0.1126
+    },
+    "mean": {
+      "mild": 0.1432,
+      "medium": 0.228,
+      "severe": 0.3248
+    },
+    "noise_medium": {
+      "mild": 0.0675,
+      "medium": 0.0464,
+      "severe": 0.0367
+    },
+    "proposed": {
+      "mild": 0.1189,
+      "medium": 0.1933,
+      "severe": 0.2771
+    },
+    "random": {
+      "mild": 0.0947,
+      "medium": 0.1543,
+      "severe": 0.257
+    }
+  },
+  "same_direction_share_vs_severe": {
+    "zero": 0.5615,
+    "mean": 0.5996,
+    "noise_medium": 0.5124,
+    "proposed": 0.5747,
+    "random": 0.5769
+  },
+  "text_pull_toward_middle_corr": {
+    "zero": -0.9483,
+    "mean": -0.8861,
+    "noise_medium": -0.0066,
+    "proposed": -0.7209,
+    "random": -0.6218,
+    "occlusion_severe": -0.5597
+  },
+  "within_modality_size_spearman_vs_severe": {
+    "zero": {
+      "text": 0.2346,
+      "audio": -0.1051,
+      "visual": 0.1935
+    },
+    "mean": {
+      "text": 0.2322,
+      "audio": 0.0726,
+      "visual": -0.022
+    },
+    "noise_medium": {
+      "text": 0.036,
+      "audio": -0.0205,
+      "visual": 0.0669
+    },
+    "proposed": {
+      "text": 0.2245,
+      "audio": 0.1123,
+      "visual": -0.0391
+    },
+    "random": {
+      "text": 0.0883,
+      "audio": 0.0951,
+      "visual": 0.0779
+    }
+  },
+  "mean_abs_delta": {
+    "zero": {
+      "text": 0.4099,
+      "audio": 0.4424,
+      "visual": 1.5429
+    },
+    "mean": {
+      "text": 0.3746,
+      "audio": 0.0615,
+      "visual": 0.1995
+    },
+    "noise_medium": {
+      "text": 0.2016,
+      "audio": 0.0488,
+      "visual": 0.1168
+    },
+    "proposed": {
+      "text": 0.5567,
+      "audio": 0.0649,
+      "visual": 0.2901
+    },
+    "random": {
+      "text": 0.5244,
+      "audio": 0.0885,
+      "visual": 0.2751
+    },
+    "occlusion_mild": {
+      "text": 0.1859,
+      "audio": 0.0121,
+      "visual": 0.0299
+    },
+    "occlusion_medium": {
+      "text": 0.291,
+      "audio": 0.0209,
+      "visual": 0.0593
+    },
+    "occlusion_severe": {
+      "text": 0.3825,
+      "audio": 0.035,
+      "visual": 0.0918
+    }
+  }
+}
