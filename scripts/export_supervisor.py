@@ -9,6 +9,7 @@ prompt and is git-ignored, so never edit the Word files by hand.
 Usage (from the repo root, any machine, standard library only):
     python3 scripts/export_supervisor.py            # writes paper/supervisor_export/
     python3 scripts/export_supervisor.py --out D:/  # e.g. straight onto the pen drive
+    python3 scripts/export_supervisor.py --github   # also the GitHub discussion history (needs gh, logged in)
 """
 from __future__ import annotations
 
@@ -17,6 +18,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import zipfile
 from datetime import date
 from pathlib import Path
@@ -220,9 +222,11 @@ def safe(title: str) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, default=ROOT / "paper" / "supervisor_export")
+    ap.add_argument("--github", action="store_true", help="also export every GitHub issue and PR (needs gh, logged in)")
+    ap.add_argument("--redact", action="append", default=[], help="with --github: a name to replace with [evaluator]")
     args = ap.parse_args()
 
-    manifest = {p["number"]: p for p in json.loads((ROOT / "prompts" / "manifest.json").read_text())["prompts"]}
+    manifest = {p["number"]: p for p in json.loads((ROOT / "prompts" / "manifest.json").read_text(encoding="utf-8"))["prompts"]}
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     stamp = f"Generated from the study repository at commit {commit or 'unknown'} on {date.today().isoformat()}. " \
             "Regenerate with scripts/export_supervisor.py; do not edit by hand."
@@ -265,8 +269,21 @@ def main() -> None:
     for c in ckpts:
         write_docx(out / "07_Checkpoints" / f"Checkpoint_{c.stem}.docx", markdown_to_body(c.read_text(encoding="utf-8")), stamp)
     readme.append(f"| 07_Checkpoints | Supervisor-checkpoint summaries | {len(ckpts)} files |")
+    notes = sorted((ROOT / "paper" / "posthoc_notes").glob("*.md"))
+    for n in notes:
+        write_docx(out / "08_Posthoc_Notes" / f"{n.stem}.docx", markdown_to_body(n.read_text(encoding="utf-8")), stamp)
+    readme.append(f"| 08_Posthoc_Notes | Explanations written after the results (not pre-registered; they change nothing) "
+                  f"and follow-up options | {len(notes)} files |")
+    if args.github:
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "export_github_history.py"),
+                        "--out", str(out / "09_GitHub_Discussion"), *[f"--redact={n}" for n in args.redact]], check=True)
+        readme.append("| 09_GitHub_Discussion | Every issue and pull request with all comments: the reasoning behind each "
+                      "decision | see INDEX.docx |")
+    start = ROOT / "paper" / "START_HERE.md"
+    if start.exists():
+        write_docx(out / "00_START_HERE.docx", markdown_to_body(start.read_text(encoding="utf-8")), stamp)
     write_docx(out / "00_README.docx", markdown_to_body("\n".join(readme)), stamp)
-    print(f"Wrote {count} prompt documents and {len(ckpts)} checkpoint documents to {out}")
+    print(f"Wrote {count} prompt documents, {len(ckpts)} checkpoint documents and {len(notes)} post-hoc notes to {out}")
 
 
 if __name__ == "__main__":
