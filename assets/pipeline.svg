@@ -47,6 +47,12 @@
 <text x="1022" y="494" font-family="Charter, 'Bitstream Charter', 'Iowan Old Style', Georgia, 'Times New Roman', serif" font-size="14" fill="#161513">occlusion agreement</text>
 <text x="1022" y="510" font-family="ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" fill="#85806F">ρ(CMC, occlusion) · G5</text>
 <path d="M1135 320 V366" stroke="#161513" stroke-width="1.4" fill="none" marker-end="url(#arr)"/>
+<circle r="4" fill="#161513"><animateMotion dur="3.6s" begin="0.0s" repeatCount="indefinite" path="M206 316 C 250 316, 250 172, 296 172"/></circle>
+<circle r="4" fill="#161513"><animateMotion dur="3.6s" begin="0.3s" repeatCount="indefinite" path="M206 316 C 250 316, 250 370, 296 370"/></circle>
+<circle r="4" fill="#161513"><animateMotion dur="3.6s" begin="0.6s" repeatCount="indefinite" path="M740 160 C 770 160, 770 250, 796 250"/></circle>
+<circle r="4" fill="#161513"><animateMotion dur="3.6s" begin="0.9s" repeatCount="indefinite" path="M740 370 C 770 370, 770 286, 796 286"/></circle>
+<circle r="4" fill="#161513"><animateMotion dur="3.6s" begin="1.2s" repeatCount="indefinite" path="M980 268 H1026"/></circle>
+<circle r="4" fill="#161513"><animateMotion dur="3.6s" begin="1.5s" repeatCount="indefinite" path="M1135 320 V366"/></circle>
 <line x1="40" y1="526" x2="1260" y2="526" stroke="#C9C6BD" stroke-width="1"/>
 <text x="40" y="546" font-family="ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#85806F">Every criterion was committed before its result. 1,000 paired bootstrap resamples, Holm correction. Method frozen after CH-SIMS, then re-run on CMU-MOSEI.</text>
 </svg>
