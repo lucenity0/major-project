@@ -4,6 +4,7 @@ Everything needed to write the paper accumulates here as prompts complete.
 
 | Folder | Contents | Written by |
 |---|---|---|
+| `manuscript/` | The paper (v4, .docx) and its five figures, as written by the authors | the authors |
 | `experiment_log/PNN.md` | One log per prompt: what was done, key results, decisions and thresholds (with the split they were chosen on), deviations, negative results, gate outcome, notes for the paper, machine/model | `/run-prompt` at the end of each prompt |
 | `tables/` | Paper Tables 1–10 (problem statement §8) and supplementary S1–S4, as markdown skeletons whose rows are filled by the owning prompt | owning prompts (see each file's header) |
 | `checkpoints/phase-*.md` | Supervisor-checkpoint evidence summaries (protocol), also posted on the tracker issue | `/run-prompt` on P09, P13, P16, P18, P20, P23, P26, P30 |
